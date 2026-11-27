@@ -134,6 +134,11 @@ body { font-family: var(--sans); background: var(--bg); color: var(--fg); line-h
 }
 .msg.bot .msg-bubble { background: var(--bg2); border: 1px solid var(--border); color: var(--fg); border-radius: 4px 16px 16px 16px; }
 .msg.user .msg-bubble { background: var(--teal); color: #fff; border-radius: 16px 4px 16px 16px; }
+.src-box { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 12px; line-height: 1.6; color: var(--fg); opacity: .9; }
+.src-box a { color: var(--teal); text-decoration: underline; word-break: break-word; }
+.src-title { font-weight: 600; }
+.src-date { opacity: .7; }
+.src-disc { margin-top: 6px; font-size: 11px; opacity: .65; line-height: 1.5; }
 .msg-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; margin-top: 2px; }
 .msg.bot .msg-icon { background: linear-gradient(135deg, var(--teal), var(--accent)); }
 .msg.user .msg-icon { background: var(--bg2); border: 1px solid var(--border); }
@@ -684,7 +689,7 @@ async function sendMessage() {
     removeLoading(loadingId);
 
     if (data.answer) {
-      addMessage('bot', data.answer);
+      addMessage('bot', data.answer, data);
     } else if (data.error) {
       addMessage('bot', '⚠️ 出现错误：' + data.error);
     }
@@ -697,7 +702,7 @@ async function sendMessage() {
   input.focus();
 }
 
-function addMessage(role, text) {
+function addMessage(role, text, extra) {
   const container = document.getElementById('chatMessages');
   const div = document.createElement('div');
   div.className = 'msg ' + role;
@@ -705,6 +710,45 @@ function addMessage(role, text) {
     <div class="msg-icon">${role === 'bot' ? '🎋' : '👤'}</div>
     <div class="msg-bubble">${escapeHtml(text).replace(/\n/g, '<br>')}</div>
   `;
+  if (role === 'bot' && extra) {
+    const bubble = div.querySelector('.msg-bubble');
+    const srcs = Array.isArray(extra.sources) ? extra.sources : [];
+    if (srcs.length || extra.source_note) {
+      const box = document.createElement('div');
+      box.className = 'src-box';
+      if (srcs.length) {
+        const t = document.createElement('div');
+        t.className = 'src-title';
+        t.textContent = '来源';
+        box.appendChild(t);
+        srcs.forEach(s => {
+          // 只放行 ATO 官网的 https 链接
+          if (typeof s.url !== 'string' || s.url.indexOf('https://www.ato.gov.au/') !== 0) return;
+          const row = document.createElement('div');
+          const a = document.createElement('a');
+          a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.textContent = s.label || s.url;
+          row.appendChild(a);
+          if (s.checked) {
+            const d = document.createElement('span');
+            d.className = 'src-date';
+            d.textContent = ' （核对于 ' + s.checked + '）';
+            row.appendChild(d);
+          }
+          box.appendChild(row);
+        });
+      } else {
+        box.textContent = extra.source_note;
+      }
+      bubble.appendChild(box);
+    }
+    if (extra.disclaimer) {
+      const disc = document.createElement('div');
+      disc.className = 'src-disc';
+      disc.textContent = extra.disclaimer;
+      bubble.appendChild(disc);
+    }
+  }
   container.appendChild(div);
   container.scrollTop = container.scrollHeight;
 }
