@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>STP — Zhu Digital</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap">
+<style>
+:root{--bg:#0D1B2A;--bg2:#0F1F30;--surface:#152233;--surface2:#1A2B3F;--border:rgba(59,130,246,.13);--border2:rgba(59,130,246,.22);--fg:#F1F5F9;--fg2:#94A3B8;--fg3:#475569;--accent:#60A5FA;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#34D399;--green-bg:rgba(52,211,153,.08);--yellow:#FCD34D;--yellow-bg:rgba(252,211,77,.08);--red:#F87171;--red-bg:rgba(248,113,113,.08);--purple:#A78BFA;--purple-bg:rgba(167,139,250,.08);--serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}}
+:root[data-theme="light"]{--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--fg);line-height:1.7}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;background:rgba(13,27,42,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .nav{background:rgba(240,244,250,.93)}}
+:root[data-theme="light"] .nav{background:rgba(240,244,250,.93)}
+.nav-brand{text-decoration:none;color:var(--accent);font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.nav-brand span{color:var(--fg2);font-weight:400;font-size:13px}
+.nav-back{font-size:12px;color:var(--fg3);text-decoration:none;border:1px solid var(--border);padding:6px 14px;border-radius:20px;transition:color .2s,border-color .2s}
+.nav-back:hover{color:var(--accent);border-color:var(--accent)}
+.hero{max-width:760px;margin:0 auto;padding:56px 24px 40px}
+.breadcrumb{font-size:12px;color:var(--fg3);margin-bottom:20px}
+.breadcrumb a{color:var(--fg3);text-decoration:none}
+.breadcrumb a:hover{color:var(--accent)}
+.hero-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-size:clamp(26px,5vw,42px);line-height:1.2;text-wrap:balance;margin-bottom:16px}
+.hero-sub{font-size:15px;color:var(--fg2);line-height:1.8;max-width:580px;margin-bottom:28px}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap}
+.meta-pill{font-size:11px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:5px 14px;color:var(--fg2)}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px 56px}
+.section-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
+.section-title{font-family:var(--serif);font-size:clamp(20px,3.5vw,30px);text-wrap:balance;margin-bottom:8px}
+.section-sub{font-size:14px;color:var(--fg2);line-height:1.8;margin-bottom:32px}
+.divider{border:none;border-top:1px solid var(--border);margin:0 0 48px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:40px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 16px}
+.stat-val{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;margin-bottom:4px}
+.stat-label{font-size:12px;color:var(--fg2);line-height:1.5}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:32px}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+.info-card-icon{font-size:24px;margin-bottom:10px}
+.info-card-title{font-weight:600;font-size:15px;margin-bottom:6px}
+.info-card-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.checklist{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.check-item{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.check-num{width:28px;height:28px;border-radius:50%;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.25);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-variant-numeric:tabular-nums}
+.check-title{font-weight:600;font-size:14px;margin-bottom:4px}
+.check-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.check-link{display:inline-block;margin-top:6px;font-size:12px;color:var(--accent);text-decoration:none}
+.check-link:hover{text-decoration:underline}
+.warn-box{background:rgba(252,211,77,.06);border:1px solid rgba(252,211,77,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:24px}
+.warn-box strong{color:var(--yellow)}
+.good-box{background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:16px}
+.good-box strong{color:var(--green)}
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;min-width:400px}
+thead th{background:var(--surface2);padding:13px 16px;font-size:12px;font-weight:600;color:var(--fg2);text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:13px 16px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+.row-label{font-weight:600;font-size:13px;color:var(--fg2)}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px}
+.chip-green{background:var(--green-bg);color:var(--green)}
+.chip-yellow{background:var(--yellow-bg);color:var(--yellow)}
+.chip-red{background:var(--red-bg);color:var(--red)}
+.cta-strip{background:var(--surface);border-top:1px solid var(--border);padding:40px 24px;text-align:center}
+.cta-strip h2{font-family:var(--serif);font-size:clamp(18px,3vw,26px);margin-bottom:10px}
+.cta-strip p{font-size:14px;color:var(--fg2);margin-bottom:24px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:background .2s}
+.btn-primary:hover{background:var(--blue-lit)}
+.btn-ghost{background:none;color:var(--fg2);padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--border);cursor:pointer;transition:color .2s,border-color .2s}
+.btn-ghost:hover{color:var(--accent);border-color:var(--accent)}
+.footer{text-align:center;padding:28px 24px;font-size:11px;color:var(--fg3);line-height:2}
+.footer a{color:var(--fg3);text-decoration:none}
+.footer a:hover{color:var(--accent)}
+
+.mm{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 18px;margin-bottom:8px}
+.mm-center{text-align:center;margin:0 auto 18px;max-width:520px;background:rgba(96,165,250,.1);border:1px solid var(--border2);border-radius:14px;padding:14px 18px}
+.mm-center b{display:block;font-family:var(--serif);font-size:20px;color:var(--accent);margin-bottom:2px}
+.mm-center span{font-size:13px;color:var(--fg2)}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mm-branch{border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 12px 12px 0;padding:12px 14px;min-width:0}
+.mm-branch h3{font-size:14px;margin-bottom:6px}
+.mm-branch ul{list-style:none;font-size:12.5px;color:var(--fg2);line-height:1.65}
+.mm-branch li{padding-left:14px;position:relative;margin:2px 0}
+.mm-branch li::before{content:"›";position:absolute;left:2px;color:var(--accent)}
+.b1{border-color:#60A5FA}.b2{border-color:#34D399}.b3{border-color:#FCD34D}.b4{border-color:#F87171}.b5{border-color:#A78BFA}.b6{border-color:#22D3EE}
+.src-list{font-size:13px;color:var(--fg2);line-height:1.9;margin-top:6px}
+.src-list a{color:var(--accent);text-decoration:none}
+.src-list a:hover{text-decoration:underline}
+.term{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:6px 16px;font-size:13px;line-height:1.7}
+.term dt{font-weight:600;color:var(--accent)}
+.term dd{color:var(--fg2)}
+@media(max-width:520px){.term{grid-template-columns:1fr}.term dt{margin-top:8px}}
+</style>
+</head><body>
+<nav class="nav">
+  <a href="consultant_en.html" class="nav-brand">🎋 Zhu Digital <span>· Study Notes</span></a>
+  <a href="consultant_en.html" class="nav-back">← Back</a>
+</nav>
+
+<div class="hero">
+  <div class="breadcrumb"><a href="consultant_en.html">Study Notes</a> › STP</div>
+  <div class="hero-eyebrow">Employer Obligations · Single Touch Payroll</div>
+  <h1>STP: Telling the ATO about pay<br>every time you pay your staff</h1>
+  <p class="hero-sub">Single Touch Payroll (STP) means that each time you pay your employees, your payroll software sends the pay details to the ATO. This page explains what that means, step by step, in plain English.</p>
+  <div class="hero-meta">
+    <span class="meta-pill">📝 Personal study notes — verify against the official source</span>
+    <span class="meta-pill">🕐 7 min read</span>
+    <span class="meta-pill">✅ Checked against the ATO: 27 Nov 2026</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <p class="section-label">Mind Map</p>
+  <h2 class="section-title">STP on one page</h2>
+  <p class="section-sub">Start here. The rest of the page explains each branch.</p>
+  <div class="mm">
+    <div class="mm-center"><b>STP</b><span>Single Touch Payroll</span></div>
+    <div class="mm-grid">
+      <div class="mm-branch b1"><h3>1. What it is</h3><ul><li>You pay staff → your payroll software tells the ATO</li><li>You report through STP-enabled software</li></ul></div>
+      <div class="mm-branch b2"><h3>2. When</h3><ul><li>On or before pay day</li><li>Extra payments: on or before the day paid, or in your next regular pay</li><li>Year-end: finalise by 14 July</li></ul></div>
+      <div class="mm-branch b3"><h3>3. What you report</h3><ul><li>Gross pay, allowances, deductions</li><li>Tax withheld (PAYG withholding)</li><li>Super (or ordinary time earnings)</li><li>Every worker has a TFN or ABN</li></ul></div>
+      <div class="mm-branch b4"><h3>4. Fixing mistakes</h3><ul><li>Fix within 14 days of spotting it</li><li>Or in your next regular pay if your pay cycle is longer than 14 days</li><li>After finalising: send an update</li></ul></div>
+      <div class="mm-branch b5"><h3>5. Can't report on time?</h3><ul><li>Apply for a deferral or exemption</li><li>Apply online, or phone 13 28 66</li></ul></div>
+      <div class="mm-branch b6"><h3>6. What your employees see</h3><ul><li>An income statement in myGov</li><li>The ATO says it is the equivalent of a payment summary</li><li>Pre-filled in myTax after year-end</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" style="margin:0 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Key Numbers</p>
+  <h2 class="section-title">STP at a glance</h2>
+  <p class="section-sub">Source: ATO · checked 27 Nov 2026</p>
+  <div class="stats">
+    <div class="stat"><div class="stat-val" style="color:var(--accent);font-size:20px">On or before</div><div class="stat-label">pay day — when you must<br>report each pay</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--green)">14 July</div><div class="stat-label">Year-end "finalisation"<br>due date</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--yellow)">14 days</div><div class="stat-label">To fix an error after<br>you spot it</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--purple)">W1 &amp; W2</div><div class="stat-label">Two BAS boxes: gross pay<br>and tax withheld</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--accent);font-size:20px">Up to 3 months</div><div class="stat-label">Possible start-up deferral for<br>new businesses</div></div>
+  </div>
+</div>
+
+<hr class="divider" style="margin:0 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">In Plain English</p>
+  <h2 class="section-title">What is STP, really?</h2>
+  <p class="section-sub">No jargon. Here is the whole idea in four lines.</p>
+  <div class="info-grid">
+    <div class="info-card"><div class="info-card-icon">💵</div><div class="info-card-title">You pay your staff</div><div class="info-card-body">On pay day you pay your employees as usual.</div></div>
+    <div class="info-card"><div class="info-card-icon">📡</div><div class="info-card-title">Your software tells the ATO</div><div class="info-card-body">Your payroll software sends the pay details to the ATO. The ATO calls this a "pay event". You must do this <strong>on or before the pay day</strong>.</div></div>
+    <div class="info-card"><div class="info-card-icon">🧾</div><div class="info-card-title">What gets sent</div><div class="info-card-body">How much each person was paid, how much tax you withheld, and their super.</div></div>
+    <div class="info-card"><div class="info-card-icon">📱</div><div class="info-card-title">Your staff see it</div><div class="info-card-body">Each employee can see their income statement in myGov. The ATO says it is the equivalent of a payment summary.</div></div>
+  </div>
+  <div class="warn-box"><strong>⚠️ Who has to do this?</strong> The ATO's STP guidelines are written for employers who report through STP-enabled software. Whether your business is covered depends on your situation, so check the ATO's STP pages or ask a registered tax agent.</div>
+</div>
+
+<hr class="divider" style="margin:0 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Step by Step</p>
+  <h2 class="section-title">A pay day, from start to finish</h2>
+  <p class="section-sub">What to do, in order.</p>
+  <div class="checklist">
+    <div class="check-item"><div class="check-num">1</div><div><div class="check-title">Run your payroll in STP-enabled software</div><div class="check-body">Work out each employee's pay and the tax to withhold, as you normally do, in your payroll software.</div></div></div>
+    <div class="check-item"><div class="check-num">2</div><div><div class="check-title">Report the pay event on or before pay day</div><div class="check-body">The ATO says you must report on or before the pay day. "Pay day" is the payment date you give your bank, or, if you did not give one, the date you intend to pay the employee's bank account.</div><a href="https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/single-touch-payroll/in-detail/single-touch-payroll-employer-reporting-guidelines/rules-of-reporting-through-stp" target="_blank" class="check-link">→ ATO: Rules of reporting through STP</a></div></div>
+    <div class="check-item"><div class="check-num">3</div><div><div class="check-title">Check that everyone is included</div><div class="check-body">Every employee who had an amount subject to withholding in that pay must be in the report. Every worker needs a tax file number (TFN) or an ABN on record.</div></div></div>
+    <div class="check-item"><div class="check-num">4</div><div><div class="check-title">Fix any mistake quickly</div><div class="check-body">If you find an error, the ATO says to correct it within 14 days of finding it, or by your next regular pay if your pay cycle is longer than 14 days.</div></div></div>
+    <div class="check-item"><div class="check-num">5</div><div><div class="check-title">At year-end, finalise by 14 July</div><div class="check-body">"Finalising" means telling the ATO that your reporting for each employee for the financial year is complete. It is due by 14 July each year.</div><a href="https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/single-touch-payroll/finalising-your-stp-data" target="_blank" class="check-link">→ ATO: Finalising your STP data</a></div></div>
+  </div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">What Goes in the Report</p>
+  <h2 class="section-title">The items, in plain words</h2>
+  <p class="section-sub">Each report covers year-to-date (YTD) amounts, which means the running total from 1 July.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Item</th><th>Plain meaning</th></tr></thead>
+      <tbody>
+        <tr><td class="row-label">Gross salary or wages (YTD)</td><td>Total pay so far this financial year, before tax. Can be zero, but not negative.</td></tr>
+        <tr><td class="row-label">Allowances, other payments, deductions (YTD)</td><td>Extra payments on top of wages, and amounts taken out.</td></tr>
+        <tr><td class="row-label">PAYG withholding (YTD)</td><td>The tax you held back from pay and send to the ATO.</td></tr>
+        <tr><td class="row-label">Super (YTD)</td><td>Your super liability for the employee, or, if you can't report that, their ordinary time earnings (OTE).</td></tr>
+        <tr><td class="row-label">W1 and W2 for this pay</td><td>The gross pay (W1) and tax withheld (W2) for the pay run. These should generally match your accounting records for that pay run.</td></tr>
+        <tr><td class="row-label">TFN or ABN</td><td>Every payee must have one. If there is no TFN, the ATO has TFN exemption codes.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Special Situations</p>
+  <h2 class="section-title">When pay isn't the usual pay</h2>
+  <p class="section-sub">Four cases that come up often.</p>
+  <div class="info-grid">
+    <div class="info-card"><div class="info-card-icon">🎁</div><div class="info-card-title">Extra payments (out-of-cycle)</div><div class="info-card-body">For example a bonus paid outside your normal pay run. You can report it in its own pay event on or before the day you pay it, or include it in your next regular pay event. If your next regular pay falls in the next financial year, report it by 30 June of the year you paid it, before you finalise.</div></div>
+    <div class="info-card"><div class="info-card-icon">👋</div><div class="info-card-title">An employee leaves</div><div class="info-card-body">You can finalise during the year, for example when an employee leaves. But pre-fill does not happen until after year-end, so the employee may need to lodge a part-year return.</div></div>
+    <div class="info-card"><div class="info-card-icon">🔁</div><div class="info-card-title">You expect to pay them again</div><div class="info-card-body">If you expect to pay the same employee again in the same year, for example if you rehire them, remove the finalisation indicator and finalise at year-end.</div></div>
+    <div class="info-card"><div class="info-card-icon">⏳</div><div class="info-card-title">You can't report on time</div><div class="info-card-body">The ATO has deferrals and exemptions: a transitional deferral for new businesses (up to 3 months), an operational deferral for special circumstances, a recurring deferral if something regularly stops you reporting on time (up to three business days per report), and an option to tell the ATO you have no withholding obligation for a period (for example, a seasonal employer).<br><br>Apply online through Online services for business under "Employees" then "STP deferrals or exemptions", or phone 13 28 66 if you can't apply online.</div></div>
+  </div>
+  <div class="good-box"><strong>✓ Good to know:</strong> Payments you did not report and finalise through STP still need a payment summary.</div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Super and STP</p>
+  <h2 class="section-title">STP and Payday Super</h2>
+  <p class="section-sub">Super and STP are now linked.</p>
+  <div class="warn-box" style="margin-top:0"><strong>⚠️ Please check the ATO for the latest.</strong> The ATO says super guarantee must be paid on payday from 1 July 2026, even if you start reporting "qualifying earnings" (QE) later. From 1 July 2027, the ATO says reports without QE and super liability will be rejected, and penalties may apply. These details were on an ATO page last updated 15 October 2026, so confirm them before you rely on them.</div>
+  <div class="warn-box"><strong>⚠️ Penalties:</strong> The pages I checked do not state penalty amounts for reporting late or wrongly. Check the ATO or ask a registered tax agent for the current position.</div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Words You'll See</p>
+  <h2 class="section-title">Plain-English glossary</h2>
+  <p class="section-sub">The ATO's terms, explained.</p>
+  <dl class="term">
+    <dt>Pay event</dt><dd>The report you send to the ATO each time you pay your employees.</dd>
+    <dt>Update event</dt><dd>A report that fixes something you already sent, for example after finalising.</dd>
+    <dt>YTD (year-to-date)</dt><dd>The running total since 1 July.</dd>
+    <dt>PAYG withholding</dt><dd>Tax you hold back from pay and send to the ATO on your employee's behalf.</dd>
+    <dt>W1 / W2</dt><dd>Two boxes on the business activity statement: W1 is gross pay, W2 is the tax withheld.</dd>
+    <dt>OTE</dt><dd>Ordinary time earnings. The pay that super is usually worked out on.</dd>
+    <dt>Finalisation</dt><dd>Telling the ATO that your reporting for an employee for the financial year is complete.</dd>
+    <dt>Income statement</dt><dd>What your employee sees in myGov. The ATO says it is the equivalent of a payment summary.</dd>
+    <dt>Payroll ID</dt><dd>A number that identifies an employee's pay record in your payroll system. Each report can have only one record per employee per payroll ID.</dd>
+    <dt>TFN</dt><dd>Tax file number. A person's reference number in the tax system.</dd>
+  </dl>
+</div>
+
+<div class="cta-strip">
+  <h2>Official sources</h2>
+  <p class="src-list">
+    <a href="https://www.ato.gov.au/business/single-touch-payroll/what-is-stp-/" target="_blank">ATO — What is STP</a><br>
+    <a href="https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/single-touch-payroll/in-detail/single-touch-payroll-employer-reporting-guidelines/rules-of-reporting-through-stp" target="_blank">ATO — Rules of reporting through STP</a><br>
+    <a href="https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/single-touch-payroll/finalising-your-stp-data" target="_blank">ATO — Finalising your STP data</a><br>
+    <a href="https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/single-touch-payroll/deferrals-and-exemptions/deferrals-stp-reporting" target="_blank">ATO — Deferrals and exemptions</a>
+  </p>
+  <div class="cta-btns" style="margin-top:20px">
+    <a href="consultant_en.html" class="btn-primary">← All study notes</a>
+    <a href="consultant_en.html#chat" class="btn-ghost">Ask Xiao Zhu →</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div>🎋 Zhu Digital · Melbourne, Victoria</div>
+  <div style="margin-top:4px">Source: ATO — Single Touch Payroll · checked 27 Nov 2026 · Personal study notes. General information for learning only, not tax or legal advice. Please check ato.gov.au or ask a registered tax agent.</div>
+</footer>
+</body></html>
