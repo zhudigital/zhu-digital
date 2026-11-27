@@ -46,4 +46,28 @@
       nav.insertBefore(g, last);
     }
   } catch (e) {}
+  /* 从聊天点进解释池：记住回去的地址；子页面左下角出现“回到小竹”按钮 */
+  try {
+    var home = zh ? 'consultant_cn.html' : 'consultant_en.html';
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a.gl') : null;
+      if (a && document.getElementById('chatMessages')) {
+        try { sessionStorage.setItem('zdReturn', location.pathname.split('/').pop() + '#chat'); } catch (e) {}
+      }
+    }, true);
+    if (!document.getElementById('chatMessages')) {
+      var ret = null;
+      try { ret = sessionStorage.getItem('zdReturn'); } catch (e) {}
+      if (ret) {
+        var st2 = document.createElement('style');
+        st2.textContent = '#zdBack{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:9998;' +
+          'background:var(--accent,#60A5FA);color:var(--bg,#0D1B2A);border-radius:999px;padding:10px 16px;font:600 14px/1 var(--sans,system-ui,sans-serif);text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}';
+        document.head.appendChild(st2);
+        var back = document.createElement('a');
+        back.id = 'zdBack'; back.href = ret; back.className = 'no-arrow';
+        back.textContent = zh ? '\u2190 回到小竹' : '\u2190 Return to Xiao Zhu';
+        document.body.appendChild(back);
+      }
+    }
+  } catch (e) {}
 })();
