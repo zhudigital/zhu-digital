@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TPAR — Zhu Digital</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap">
+<style>
+:root{--bg:#0D1B2A;--bg2:#0F1F30;--surface:#152233;--surface2:#1A2B3F;--border:rgba(59,130,246,.13);--border2:rgba(59,130,246,.22);--fg:#F1F5F9;--fg2:#94A3B8;--fg3:#475569;--accent:#60A5FA;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#34D399;--green-bg:rgba(52,211,153,.08);--yellow:#FCD34D;--yellow-bg:rgba(252,211,77,.08);--red:#F87171;--red-bg:rgba(248,113,113,.08);--purple:#A78BFA;--purple-bg:rgba(167,139,250,.08);--serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}}
+:root[data-theme="light"]{--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--fg);line-height:1.7}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;background:rgba(13,27,42,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .nav{background:rgba(240,244,250,.93)}}
+:root[data-theme="light"] .nav{background:rgba(240,244,250,.93)}
+.nav-brand{text-decoration:none;color:var(--accent);font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.nav-brand span{color:var(--fg2);font-weight:400;font-size:13px}
+.nav-back{font-size:12px;color:var(--fg3);text-decoration:none;border:1px solid var(--border);padding:6px 14px;border-radius:20px;transition:color .2s,border-color .2s}
+.nav-back:hover{color:var(--accent);border-color:var(--accent)}
+.hero{max-width:760px;margin:0 auto;padding:56px 24px 40px}
+.breadcrumb{font-size:12px;color:var(--fg3);margin-bottom:20px}
+.breadcrumb a{color:var(--fg3);text-decoration:none}
+.breadcrumb a:hover{color:var(--accent)}
+.hero-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-size:clamp(26px,5vw,42px);line-height:1.2;text-wrap:balance;margin-bottom:16px}
+.hero-sub{font-size:15px;color:var(--fg2);line-height:1.8;max-width:580px;margin-bottom:28px}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap}
+.meta-pill{font-size:11px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:5px 14px;color:var(--fg2)}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px 56px}
+.section-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
+.section-title{font-family:var(--serif);font-size:clamp(20px,3.5vw,30px);text-wrap:balance;margin-bottom:8px}
+.section-sub{font-size:14px;color:var(--fg2);line-height:1.8;margin-bottom:32px}
+.divider{border:none;border-top:1px solid var(--border);margin:0 0 48px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:40px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 16px}
+.stat-val{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;margin-bottom:4px}
+.stat-label{font-size:12px;color:var(--fg2);line-height:1.5}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:32px}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+.info-card-icon{font-size:24px;margin-bottom:10px}
+.info-card-title{font-weight:600;font-size:15px;margin-bottom:6px}
+.info-card-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.checklist{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.check-item{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.check-num{width:28px;height:28px;border-radius:50%;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.25);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-variant-numeric:tabular-nums}
+.check-title{font-weight:600;font-size:14px;margin-bottom:4px}
+.check-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.check-link{display:inline-block;margin-top:6px;font-size:12px;color:var(--accent);text-decoration:none}
+.check-link:hover{text-decoration:underline}
+.warn-box{background:rgba(252,211,77,.06);border:1px solid rgba(252,211,77,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:24px}
+.warn-box strong{color:var(--yellow)}
+.good-box{background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:16px}
+.good-box strong{color:var(--green)}
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;min-width:400px}
+thead th{background:var(--surface2);padding:13px 16px;font-size:12px;font-weight:600;color:var(--fg2);text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:13px 16px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+.row-label{font-weight:600;font-size:13px;color:var(--fg2)}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px}
+.chip-green{background:var(--green-bg);color:var(--green)}
+.chip-yellow{background:var(--yellow-bg);color:var(--yellow)}
+.chip-red{background:var(--red-bg);color:var(--red)}
+.cta-strip{background:var(--surface);border-top:1px solid var(--border);padding:40px 24px;text-align:center}
+.cta-strip h2{font-family:var(--serif);font-size:clamp(18px,3vw,26px);margin-bottom:10px}
+.cta-strip p{font-size:14px;color:var(--fg2);margin-bottom:24px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:background .2s}
+.btn-primary:hover{background:var(--blue-lit)}
+.btn-ghost{background:none;color:var(--fg2);padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--border);cursor:pointer;transition:color .2s,border-color .2s}
+.btn-ghost:hover{color:var(--accent);border-color:var(--accent)}
+.footer{text-align:center;padding:28px 24px;font-size:11px;color:var(--fg3);line-height:2}
+.footer a{color:var(--fg3);text-decoration:none}
+.footer a:hover{color:var(--accent)}
+
+.mm{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 18px;margin-bottom:8px}
+.mm-center{text-align:center;margin:0 auto 18px;max-width:520px;background:rgba(96,165,250,.1);border:1px solid var(--border2);border-radius:14px;padding:14px 18px}
+.mm-center b{display:block;font-family:var(--serif);font-size:20px;color:var(--accent);margin-bottom:2px}
+.mm-center span{font-size:13px;color:var(--fg2)}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mm-branch{border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 12px 12px 0;padding:12px 14px;min-width:0}
+.mm-branch h3{font-size:14px;margin-bottom:6px}
+.mm-branch ul{list-style:none;font-size:12.5px;color:var(--fg2);line-height:1.65}
+.mm-branch li{padding-left:14px;position:relative;margin:2px 0}
+.mm-branch li::before{content:"›";position:absolute;left:2px;color:var(--accent)}
+.b1{border-color:#60A5FA}.b2{border-color:#34D399}.b3{border-color:#FCD34D}.b4{border-color:#F87171}.b5{border-color:#A78BFA}.b6{border-color:#22D3EE}
+.src-list{font-size:13px;color:var(--fg2);line-height:1.9;margin-top:6px}
+.src-list a{color:var(--accent);text-decoration:none}
+.src-list a:hover{text-decoration:underline}
+.term{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:6px 16px;font-size:13px;line-height:1.7}
+.term dt{font-weight:600;color:var(--accent)}
+.term dd{color:var(--fg2)}
+@media(max-width:520px){.term{grid-template-columns:1fr}.term dt{margin-top:8px}}
+.gl{color:inherit;border-bottom:1px dotted var(--accent);text-decoration:none}.gl:hover{color:var(--accent)}
+</style>
+</head><body>
+<nav class="nav">
+  <a href="consultant_en.html" class="nav-brand">🎋 Zhu Digital <span>· Study Notes</span></a>
+  <a href="consultant_en.html" class="nav-back">← Back</a>
+</nav>
+
+<div class="hero">
+  <div class="breadcrumb"><a href="consultant_en.html">Study Notes</a> › TPAR</div>
+  <div class="hero-eyebrow">Employer Obligations · Contractor Payments</div>
+  <h1>TPAR: tell the ATO each year<br>what you paid contractors</h1>
+  <p class="hero-sub">A TPAR (taxable payments annual report) is a yearly report, due 28 August, for businesses that pay contractors for certain types of services. This page explains it step by step, in plain English.</p>
+  <div class="hero-meta"><span class="meta-pill">📝 Personal study notes — verify against the official source</span><span class="meta-pill">🕐 8 min read</span><span class="meta-pill">✅ Checked against the ATO: 27 Nov 2026</span></div>
+</div>
+
+<div class="wrap">
+  <p class="section-label">Mind map</p>
+  <h2 class="section-title">TPAR on one page</h2>
+  <p class="section-sub">Start here, then read each part in detail below.</p>
+<div class="mm"><div class="mm-center"><b>TPAR</b><span>Taxable payments annual report: tell the ATO each year what you paid contractors</span></div><div class="mm-grid"><div class="mm-branch b1"><h3>1. What it is</h3><ul><li>Taxable payments annual report (TPAR)</li><li>Reports what you paid contractors in the year</li><li>Lets the ATO cross-check contractors' income</li></ul></div><div class="mm-branch b2"><h3>2. Who lodges</h3><ul><li>Businesses paying contractors for five types of services</li><li>Cleaning, courier and road freight, IT, security: 10% or more of business income</li><li>Building and construction: 50% test</li></ul></div><div class="mm-branch b3"><h3>3. What to report</h3><ul><li>Contractor's ABN, name, address</li><li>Total paid in the year (incl. GST, whole dollars)</li><li>Total GST; tax withheld if no ABN</li></ul></div><div class="mm-branch b4"><h3>4. When</h3><ul><li>By 28 August each year</li><li>Financial year is 1 July to 30 June</li></ul></div><div class="mm-branch b5"><h3>5. How</h3><ul><li>Online services for business</li><li>ATO app</li><li>SBR-enabled software, or a registered agent</li><li>Paper forms not accepted after 28 Aug 2025</li></ul></div><div class="mm-branch b6"><h3>6. If you're late</h3><ul><li>Failure to lodge on time (FTL) penalty</li><li>1 penalty unit per 28 days, up to 5</li><li>Multipliers for medium and large entities</li></ul></div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Key numbers</p>
+  <h2 class="section-title">TPAR at a glance</h2>
+  <p class="section-sub">Source: ATO · checked 27 Nov 2026</p>
+<div class="stats"><div class="stat"><div class="stat-val" style="color:var(--accent);font-size:20px">28 August</div><div class="stat-label">Due every year</div></div><div class="stat"><div class="stat-val" style="color:var(--green)">5</div><div class="stat-label">Types of services<br>covered</div></div><div class="stat"><div class="stat-val" style="color:var(--yellow)">10%</div><div class="stat-label">Cleaning, courier, IT, security:<br>share of business income</div></div><div class="stat"><div class="stat-val" style="color:var(--purple)">50%</div><div class="stat-label">Building and construction:<br>test used instead</div></div><div class="stat"><div class="stat-val" style="color:var(--red)">28 days</div><div class="stat-label">Each 28 days late<br>counts as one period</div></div><div class="stat"><div class="stat-val" style="color:var(--accent)">5 units</div><div class="stat-label">Maximum base<br>penalty units</div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">In plain English</p>
+  <h2 class="section-title">What is a TPAR?</h2>
+  <p class="section-sub">Four short points.</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">📮</div><div class="info-card-title">In one line</div><div class="info-card-body">A <a class="gl" href="glossary-en.html#tpar">TPAR</a> (taxable payments annual report) tells the ATO, once a year, how much you paid which contractors.</div></div><div class="info-card"><div class="info-card-icon">🔍</div><div class="info-card-title">Why it exists</div><div class="info-card-body">The ATO uses it to check that contractors have declared that income.</div></div><div class="info-card"><div class="info-card-icon">🏗️</div><div class="info-card-title">Not every business lodges</div><div class="info-card-body">Only businesses that pay contractors for certain types of services. See how to work it out below.</div></div><div class="info-card"><div class="info-card-icon">👷</div><div class="info-card-title">Employees are separate</div><div class="info-card-body">Wages paid to employees are not in a TPAR; they are reported through <a href='stp-en.html' style='color:var(--accent)'>STP</a>.</div></div></div><div class="warn-box"><strong>⚠️ Page dates:</strong>The ATO's “work out if you need to lodge” page was last updated on 20 October 2026; the building and construction page on 23 April 2024. Rules may change, so please re-check before relying on this.</div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Work it out</p>
+  <h2 class="section-title">Do I need to lodge a TPAR?</h2>
+  <p class="section-sub">The ATO's method, step by step.</p>
+<div class="checklist"><div class="check-item"><div class="check-num">1</div><div><div class="check-title">Did you pay contractors?</div><div class="check-body">A TPAR looks at payments to contractors, not employees.</div><a href="https://www.ato.gov.au/Business/Reports-and-returns/Taxable-payments-annual-report/Work-out-if-you-need-to-lodge-a-TPAR/" target="_blank" class="check-link">→ ATO: Work out if you need to lodge a TPAR</a></div></div><div class="check-item"><div class="check-num">2</div><div><div class="check-title">Were the payments for one of five types of services?</div><div class="check-body">The ATO lists: building and construction, cleaning, courier and road freight, information technology (IT), and security, investigation or surveillance. Together these are the taxable payments reporting system (TPRS) services.</div></div></div><div class="check-item"><div class="check-num">3</div><div><div class="check-title">Cleaning, courier and road freight, IT, security: the 10% rule</div><div class="check-body">The ATO says you need to lodge if <strong>10% or more of your business income</strong> for the financial year comes from the relevant service, and you paid contractors for that service during the year. Under 10%, you don't need to lodge. The ATO page says courier and road freight payments are combined.</div></div></div><div class="check-item"><div class="check-num">4</div><div><div class="check-title">Building and construction: the 50% test</div><div class="check-body">This type doesn't use the 10% rule. The ATO treats you as primarily in building and construction if any of these apply: 50% or more of your business income this financial year is from building and construction services; 50% or more of your business activity this year relates to them; or 50% or more of your business income last financial year was from them.</div><a href="https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/taxable-payments-annual-report/work-out-if-you-need-to-lodge-a-tpar/building-and-construction-services" target="_blank" class="check-link">→ ATO: Building and construction services</a></div></div><div class="check-item"><div class="check-num">5</div><div><div class="check-title">Neither applies</div><div class="check-body">Then you probably don't need to lodge this year, but the ATO's page ends by saying that if your circumstances aren't fully covered, contact the ATO or seek professional advice.</div></div></div></div><div class="good-box"><strong>Made-up example (only to show the maths):</strong>A cleaning business earns $500,000 in a year, $60,000 of it from cleaning services. $60,000 ÷ $500,000 = 12%, which is at least 10%. So if it paid contractors for cleaning that year, it falls within the reporting rule.</div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Building examples</p>
+  <h2 class="section-title">What counts as building and construction</h2>
+  <p class="section-sub">Examples from the ATO page.</p>
+<div class="table-wrap"><table><thead><tr><th>Counts</th><th>Doesn't count</th></tr></thead><tbody><tr><td class="row-label">Bricklaying, plumbing, electrical, roofing and guttering, painting, tiling</td><td>Payments to employees</td></tr><tr><td class="row-label">Installing hot water systems, windows, doors</td><td>Testing and tagging of electrical equipment and tools</td></tr><tr><td class="row-label">Cabinet making and joinery, including off-site fabrication for a building site</td><td>Equipment hire without an operator (“dry hire”), treated as rental of goods</td></tr><tr><td class="row-label">Architectural work, drafting, design, surveying, project management</td><td>A retailer arranging minor installations, not primarily in building</td></tr><tr><td class="row-label">Equipment hire with an operator (“wet hire”)</td><td>A business not primarily in building hiring a contractor for infrastructure (e.g. a mining company)</td></tr></tbody></table></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Step by step</p>
+  <h2 class="section-title">What to do each year</h2>
+  <p class="section-sub">In time order.</p>
+<div class="checklist"><div class="check-item"><div class="check-num">1</div><div><div class="check-title">Keep records of contractor payments all year</div><div class="check-body">The ATO wants full-year totals, not each payment. So record who you paid, how much, and how much GST.</div></div></div><div class="check-item"><div class="check-num">2</div><div><div class="check-title">Collect contractor details</div><div class="check-body">ABN (if known), name (business or individual) and address. If a contractor's ABN changed during the year, report each one.</div><a href="https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/taxable-payments-annual-report/lodge-your-tpar/tpar-contractor-details-to-report" target="_blank" class="check-link">→ ATO: TPAR contractor details to report</a></div></div><div class="check-item"><div class="check-num">3</div><div><div class="check-title">Work out three totals per contractor</div><div class="check-body">Gross amount paid (including GST and tax withheld), total GST you paid, and tax withheld where no ABN was quoted. Use whole dollars, no cents.</div></div></div><div class="check-item"><div class="check-num">4</div><div><div class="check-title">Lodge by 28 August</div><div class="check-body">Use Online services for business (needs an ABN and Digital ID), the ATO app, SBR-enabled business software, or a registered tax or BAS agent. You can save a draft and come back.</div><a href="https://ato.gov.au/business/reports-and-returns/taxable-payments-annual-report/lodge-your-tpar" target="_blank" class="check-link">→ ATO: Lodge your TPAR</a></div></div><div class="check-item"><div class="check-num">5</div><div><div class="check-title">Keep the receipt</div><div class="check-body">After lodging online, you can see past lodgments and receipt IDs under “History”.</div></div></div><div class="check-item"><div class="check-num">6</div><div><div class="check-title">If you made a mistake</div><div class="check-body">Use the ATO's “Amend a lodged TPAR” guidance. The lodge page doesn't describe the steps, so go to that page.</div></div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">What to report</p>
+  <h2 class="section-title">Details for each contractor</h2>
+  <p class="section-sub">The ATO's list.</p>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Notes</th></tr></thead><tbody><tr><td class="row-label">ABN</td><td>If known. Report each one if it changed in the year</td></tr><tr><td class="row-label">Name</td><td>Business name or individual's name</td></tr><tr><td class="row-label">Address</td><td>The contractor's address</td></tr><tr><td class="row-label">Gross amount paid</td><td>Including GST and tax withheld, whole dollars</td></tr><tr><td class="row-label">Total GST you paid</td><td>Full-year total</td></tr><tr><td class="row-label">Tax withheld</td><td>Only where the contractor didn't quote an ABN; report the year's total</td></tr></tbody></table></div><div class="warn-box"><strong>⚠️ Contractors with no ABN:</strong>The ATO page says to report the total tax withheld where no ABN was quoted. How much to withhold isn't covered here; see the ATO's PAYG withholding pages, which we will cover separately.</div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">If you're late</p>
+  <h2 class="section-title">Consequences of lodging late</h2>
+  <p class="section-sub">Source: ATO's failure to lodge penalty page.</p>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>What the ATO says</th></tr></thead><tbody><tr><td class="row-label">What's the penalty called</td><td>Failure to lodge on time (FTL) penalty. The ATO page lists taxable payments annual reports as covered</td></tr><tr><td class="row-label">How it's worked out</td><td><a class="gl" href="glossary-en.html#penalty-unit">1 penalty unit</a> for each 28 days (or part of 28 days) overdue, up to a maximum of 5 penalty units. This is the base amount for individuals and small withholders</td></tr><tr><td class="row-label">Larger entities</td><td>Medium withholders: base amount × 2. Large withholders: × 5. Significant global entities: × 500</td></tr><tr><td class="row-label">Any exception?</td><td>The ATO says the usual exception for late returns that end in a refund or nil result does <strong>not</strong> protect third-party data reports like the TPAR</td></tr><tr><td class="row-label">What the ATO is doing</td><td>A 4 March 2026 ATO article says penalties apply to businesses that haven't lodged for 2025 or earlier years, or that received three reminder letters; the ATO issued just over $5 million in penalties last year</td></tr></tbody></table></div><div class="good-box"><strong>How much is a penalty unit?</strong>The ATO page doesn't state a dollar amount. I previously checked that from 1 July 2026 a penalty unit is $364, so the base maximum is 5 × $364 = $1,820, with medium at 2× and large at 5×. <strong>That figure is my own calculation, not on the page; please check the ATO's penalty unit page.</strong></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Common mix-ups</p>
+  <h2 class="section-title">Easy things to get wrong</h2>
+  <p class="section-sub">Each point follows the ATO page's wording.</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“My business made no profit, so no TPAR”</div><div class="info-card-body">The page has no “no profit” exemption. The tests are whether you paid contractors for the relevant services and the 10% or 50% share.</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“The contractor is an individual, so I don't report”</div><div class="info-card-body">The page tests payments to contractors for certain services; it doesn't exclude individuals.</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“I also report payments to employees”</div><div class="info-card-body">No. Employee wages aren't in a TPAR.</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“Building and construction is also 10%”</div><div class="info-card-body">No. Building and construction uses the 50% test; the other four use 10%.</div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Words you'll see</p>
+  <h2 class="section-title">Plain-English glossary</h2>
+  <p class="section-sub">ATO terms, explained simply.</p>
+<dl class="term"><dt><a class="gl" href="glossary-en.html#tpar">TPAR</a></dt><dd>Taxable payments annual report.</dd><dt><a class="gl" href="glossary-en.html#tprs">TPRS</a></dt><dd>Taxable payments reporting system.</dd><dt><a class="gl" href="glossary-en.html#contractor">Contractor</a></dt><dd>Someone running their own business and providing services to others; not an employee.</dd><dt><a class="gl" href="glossary-en.html#abn">ABN</a></dt><dd>Australian Business Number.</dd><dt><a class="gl" href="glossary-en.html#gst">GST</a></dt><dd>Goods and Services Tax.</dd><dt><a class="gl" href="glossary-en.html#wet-dry-hire">Wet / dry hire</a></dt><dd>Wet hire: equipment hired with an operator, counts as building services. Dry hire: equipment only, doesn't count.</dd><dt><a class="gl" href="glossary-en.html#ftl">FTL penalty</a></dt><dd>Failure to lodge on time penalty.</dd><dt><a class="gl" href="glossary-en.html#penalty-unit">Penalty unit</a></dt><dd>The unit the law uses to work out penalty amounts.</dd></dl>
+</div>
+
+
+<div class="cta-strip">
+  <h2>Official sources</h2>
+  <p class="src-list">
+    <a href="https://www.ato.gov.au/Business/Reports-and-returns/Taxable-payments-annual-report/Work-out-if-you-need-to-lodge-a-TPAR/" target="_blank">ATO — Work out if you need to lodge a TPAR</a><br><a href="https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/taxable-payments-annual-report/lodge-your-tpar/tpar-contractor-details-to-report" target="_blank">ATO — TPAR contractor details to report</a><br><a href="https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/taxable-payments-annual-report/work-out-if-you-need-to-lodge-a-tpar/building-and-construction-services" target="_blank">ATO — Building and construction services</a><br><a href="https://ato.gov.au/business/reports-and-returns/taxable-payments-annual-report/lodge-your-tpar" target="_blank">ATO — Lodge your TPAR</a><br><a href="https://www.ato.gov.au/individuals-and-families/paying-the-ato/interest-and-penalties/penalties/failure-to-lodge-on-time-penalty" target="_blank">ATO — Failure to lodge on time penalty</a><br><a href="https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/is-your-tpar-overdue-lodge-now-to-avoid-penalties" target="_blank">ATO — Is your TPAR overdue?</a>
+  </p>
+  <div class="cta-btns" style="margin-top:20px">
+    <a href="consultant_en.html" class="btn-primary">← All study notes</a>
+    <a href="consultant_en.html#chat" class="btn-ghost">Ask Xiao Zhu →</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div>🎋 Zhu Digital · Melbourne, Victoria</div>
+  <div style="margin-top:4px">Source: ATO — TPAR · checked 27 Nov 2026 · Personal study notes. General information for learning only, not tax or legal advice. Please check ato.gov.au or ask a registered tax agent.</div>
+</footer>
+</body></html>

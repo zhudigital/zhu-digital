@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head>
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TPAR — 竹 Digital</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap">
+<style>
+:root{--bg:#0D1B2A;--bg2:#0F1F30;--surface:#152233;--surface2:#1A2B3F;--border:rgba(59,130,246,.13);--border2:rgba(59,130,246,.22);--fg:#F1F5F9;--fg2:#94A3B8;--fg3:#475569;--accent:#60A5FA;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#34D399;--green-bg:rgba(52,211,153,.08);--yellow:#FCD34D;--yellow-bg:rgba(252,211,77,.08);--red:#F87171;--red-bg:rgba(248,113,113,.08);--purple:#A78BFA;--purple-bg:rgba(167,139,250,.08);--serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}}
+:root[data-theme="light"]{--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--fg);line-height:1.7}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;background:rgba(13,27,42,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .nav{background:rgba(240,244,250,.93)}}
+:root[data-theme="light"] .nav{background:rgba(240,244,250,.93)}
+.nav-brand{text-decoration:none;color:var(--accent);font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.nav-brand span{color:var(--fg2);font-weight:400;font-size:13px}
+.nav-back{font-size:12px;color:var(--fg3);text-decoration:none;border:1px solid var(--border);padding:6px 14px;border-radius:20px;transition:color .2s,border-color .2s}
+.nav-back:hover{color:var(--accent);border-color:var(--accent)}
+.hero{max-width:760px;margin:0 auto;padding:56px 24px 40px}
+.breadcrumb{font-size:12px;color:var(--fg3);margin-bottom:20px}
+.breadcrumb a{color:var(--fg3);text-decoration:none}
+.breadcrumb a:hover{color:var(--accent)}
+.hero-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-size:clamp(26px,5vw,42px);line-height:1.2;text-wrap:balance;margin-bottom:16px}
+.hero-sub{font-size:15px;color:var(--fg2);line-height:1.8;max-width:580px;margin-bottom:28px}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap}
+.meta-pill{font-size:11px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:5px 14px;color:var(--fg2)}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px 56px}
+.section-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
+.section-title{font-family:var(--serif);font-size:clamp(20px,3.5vw,30px);text-wrap:balance;margin-bottom:8px}
+.section-sub{font-size:14px;color:var(--fg2);line-height:1.8;margin-bottom:32px}
+.divider{border:none;border-top:1px solid var(--border);margin:0 0 48px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:40px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 16px}
+.stat-val{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;margin-bottom:4px}
+.stat-label{font-size:12px;color:var(--fg2);line-height:1.5}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:32px}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+.info-card-icon{font-size:24px;margin-bottom:10px}
+.info-card-title{font-weight:600;font-size:15px;margin-bottom:6px}
+.info-card-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.checklist{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.check-item{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.check-num{width:28px;height:28px;border-radius:50%;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.25);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-variant-numeric:tabular-nums}
+.check-title{font-weight:600;font-size:14px;margin-bottom:4px}
+.check-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.check-link{display:inline-block;margin-top:6px;font-size:12px;color:var(--accent);text-decoration:none}
+.check-link:hover{text-decoration:underline}
+.warn-box{background:rgba(252,211,77,.06);border:1px solid rgba(252,211,77,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:24px}
+.warn-box strong{color:var(--yellow)}
+.good-box{background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:16px}
+.good-box strong{color:var(--green)}
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;min-width:400px}
+thead th{background:var(--surface2);padding:13px 16px;font-size:12px;font-weight:600;color:var(--fg2);text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:13px 16px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+.row-label{font-weight:600;font-size:13px;color:var(--fg2)}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px}
+.chip-green{background:var(--green-bg);color:var(--green)}
+.chip-yellow{background:var(--yellow-bg);color:var(--yellow)}
+.chip-red{background:var(--red-bg);color:var(--red)}
+.cta-strip{background:var(--surface);border-top:1px solid var(--border);padding:40px 24px;text-align:center}
+.cta-strip h2{font-family:var(--serif);font-size:clamp(18px,3vw,26px);margin-bottom:10px}
+.cta-strip p{font-size:14px;color:var(--fg2);margin-bottom:24px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:background .2s}
+.btn-primary:hover{background:var(--blue-lit)}
+.btn-ghost{background:none;color:var(--fg2);padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--border);cursor:pointer;transition:color .2s,border-color .2s}
+.btn-ghost:hover{color:var(--accent);border-color:var(--accent)}
+.footer{text-align:center;padding:28px 24px;font-size:11px;color:var(--fg3);line-height:2}
+.footer a{color:var(--fg3);text-decoration:none}
+.footer a:hover{color:var(--accent)}
+
+.mm{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 18px;margin-bottom:8px}
+.mm-center{text-align:center;margin:0 auto 18px;max-width:520px;background:rgba(96,165,250,.1);border:1px solid var(--border2);border-radius:14px;padding:14px 18px}
+.mm-center b{display:block;font-family:var(--serif);font-size:20px;color:var(--accent);margin-bottom:2px}
+.mm-center span{font-size:13px;color:var(--fg2)}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mm-branch{border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 12px 12px 0;padding:12px 14px;min-width:0}
+.mm-branch h3{font-size:14px;margin-bottom:6px}
+.mm-branch ul{list-style:none;font-size:12.5px;color:var(--fg2);line-height:1.65}
+.mm-branch li{padding-left:14px;position:relative;margin:2px 0}
+.mm-branch li::before{content:"›";position:absolute;left:2px;color:var(--accent)}
+.b1{border-color:#60A5FA}.b2{border-color:#34D399}.b3{border-color:#FCD34D}.b4{border-color:#F87171}.b5{border-color:#A78BFA}.b6{border-color:#22D3EE}
+.src-list{font-size:13px;color:var(--fg2);line-height:1.9;margin-top:6px}
+.src-list a{color:var(--accent);text-decoration:none}
+.src-list a:hover{text-decoration:underline}
+.term{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:6px 16px;font-size:13px;line-height:1.7}
+.term dt{font-weight:600;color:var(--accent)}
+.term dd{color:var(--fg2)}
+@media(max-width:520px){.term{grid-template-columns:1fr}.term dt{margin-top:8px}}
+.gl{color:inherit;border-bottom:1px dotted var(--accent);text-decoration:none}.gl:hover{color:var(--accent)}
+</style>
+</head><body>
+<nav class="nav">
+  <a href="consultant_cn.html" class="nav-brand">🎋 竹 Digital <span>· 学习笔记</span></a>
+  <a href="consultant_cn.html" class="nav-back">← 返回</a>
+</nav>
+
+<div class="hero">
+  <div class="breadcrumb"><a href="consultant_cn.html">学习笔记</a> › TPAR</div>
+  <div class="hero-eyebrow">雇主义务 · 承包商付款报告</div>
+  <h1>TPAR：付了多少钱给承包商，<br>每年向 ATO 报一次</h1>
+  <p class="hero-sub">TPAR（Taxable payments annual report，承包商付款年度报告）的意思是：如果你的生意付钱给承包商做某几类服务，每年 8 月 28 日前要向 ATO 报一次全年的付款。这一页用大白话，一步一步讲清楚。</p>
+  <div class="hero-meta"><span class="meta-pill">📝 个人学习笔记——请以官方为准</span><span class="meta-pill">🕐 约 8 分钟</span><span class="meta-pill">✅ 已对照 ATO 核对：2026-11-27</span></div>
+</div>
+
+<div class="wrap">
+  <p class="section-label">思维导图</p>
+  <h2 class="section-title">一页看懂 TPAR</h2>
+  <p class="section-sub">先看这里，下面每一块再详细讲。</p>
+<div class="mm"><div class="mm-center"><b>TPAR</b><span>承包商付款年度报告：你付了多少钱给承包商，每年向 ATO 报一次</span></div><div class="mm-grid"><div class="mm-branch b1"><h3>1. 是什么</h3><ul><li>Taxable payments annual report（TPAR）</li><li>报告你全年付给承包商的钱</li><li>让 ATO 核对承包商有没有申报收入</li></ul></div><div class="mm-branch b2"><h3>2. 谁要报</h3><ul><li>付钱给承包商做五类服务的生意</li><li>清洁、快递和公路货运、IT、保安/调查/监控：收入占 10% 或以上</li><li>建筑业：用 50% 测试</li></ul></div><div class="mm-branch b3"><h3>3. 报什么</h3><ul><li>承包商的 ABN、名称、地址</li><li>全年总付款（含 GST，整数元）</li><li>GST 总额；没有 ABN 时扣的税</li></ul></div><div class="mm-branch b4"><h3>4. 什么时候</h3><ul><li>每年 8 月 28 日前</li><li>财政年度是 7 月 1 日到次年 6 月 30 日</li></ul></div><div class="mm-branch b5"><h3>5. 怎么交</h3><ul><li>Online services for business</li><li>ATO 手机应用</li><li>适配的会计软件，或注册税务代理</li><li>纸质表格 2025 年 8 月 28 日起不再接受</li></ul></div><div class="mm-branch b6"><h3>6. 晚了会怎样</h3><ul><li>迟交罚款（FTL penalty）</li><li>每拖 28 天罚 1 个罚款单位，最多 5 个</li><li>中型、大型单位有倍数</li></ul></div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">关键数字</p>
+  <h2 class="section-title">TPAR 一眼看完</h2>
+  <p class="section-sub">来源：ATO · 核对日期 2026-11-27</p>
+<div class="stats"><div class="stat"><div class="stat-val" style="color:var(--accent);font-size:20px">8月28日</div><div class="stat-label">每年的截止日</div></div><div class="stat"><div class="stat-val" style="color:var(--green)">5类</div><div class="stat-label">要报的服务<br>（行业）</div></div><div class="stat"><div class="stat-val" style="color:var(--yellow)">10%</div><div class="stat-label">清洁等四类：服务收入<br>占生意收入的比例</div></div><div class="stat"><div class="stat-val" style="color:var(--purple)">50%</div><div class="stat-label">建筑业：用这个<br>比例来判断</div></div><div class="stat"><div class="stat-val" style="color:var(--red)">28天</div><div class="stat-label">每拖 28 天算<br>一次罚款</div></div><div class="stat"><div class="stat-val" style="color:var(--accent)">5个</div><div class="stat-label">罚款单位，<br>最多罚这么多</div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">说人话</p>
+  <h2 class="section-title">TPAR 到底是什么？</h2>
+  <p class="section-sub">四句话讲完。</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">📮</div><div class="info-card-title">一句话</div><div class="info-card-body"><a class="gl" href="glossary.html#tpar">TPAR</a>（Taxable payments annual report，承包商付款年度报告）：你年底向 ATO 汇报，这一年你付了多少钱给哪些承包商。</div></div><div class="info-card"><div class="info-card-icon">🔍</div><div class="info-card-title">为什么要报</div><div class="info-card-body">ATO 拿这份报告，去对照承包商自己报税时有没有把这笔收入申报。</div></div><div class="info-card"><div class="info-card-icon">🏗️</div><div class="info-card-title">不是所有生意都要报</div><div class="info-card-body">只有付钱给承包商做某几类服务的生意才要报，下面讲怎么判断。</div></div><div class="info-card"><div class="info-card-icon">👷</div><div class="info-card-title">员工的钱不在这里</div><div class="info-card-body">付给员工的工资，不算在 TPAR 里；员工的工资用 <a href='stp.html' style='color:var(--accent)'>STP</a> 报告。</div></div></div><div class="warn-box"><strong>⚠️ 这一页的日期：</strong>ATO 的“谁要报 TPAR”页面最后更新是 2026 年 10 月 20 日；建筑业那页是 2024 年 4 月 23 日。规则可能有更新，依赖之前请再确认。</div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">先判断</p>
+  <h2 class="section-title">我需要报 TPAR 吗？</h2>
+  <p class="section-sub">ATO 的判断方法，一步一步。</p>
+<div class="checklist"><div class="check-item"><div class="check-num">1</div><div><div class="check-title">你有没有付钱给承包商？</div><div class="check-body">TPAR 只看付给承包商（contractor）的钱，不看付给员工的。</div><a href="https://www.ato.gov.au/Business/Reports-and-returns/Taxable-payments-annual-report/Work-out-if-you-need-to-lodge-a-TPAR/" target="_blank" class="check-link">→ ATO：Work out if you need to lodge a TPAR</a></div></div><div class="check-item"><div class="check-num">2</div><div><div class="check-title">这些钱是不是付给五类服务？</div><div class="check-body">ATO 列的五类：建筑（building and construction）、清洁（cleaning）、快递和公路货运（courier and road freight）、信息科技（IT）、保安/调查/监控（security, investigation or surveillance）。这五类合称 taxable payments reporting system（TPRS）服务。</div></div></div><div class="check-item"><div class="check-num">3</div><div><div class="check-title">清洁、快递和公路货运、IT、保安：用 10% 规则</div><div class="check-body">ATO 说，如果你<strong>生意收入的 10% 或以上</strong>来自这类服务，并且这一年你为这类服务付过钱给承包商，就要报。低于 10% 就不用报。ATO 页面说，快递和公路货运的付款要合并计算。</div></div></div><div class="check-item"><div class="check-num">4</div><div><div class="check-title">建筑业：用 50% 测试</div><div class="check-body">这一类不用 10%。ATO 说，只要符合下面任何一条，就算“主要做建筑”：本财政年度你 50% 或以上的生意收入来自建筑服务；本财政年度你 50% 或以上的生意活动跟建筑服务有关；上一个财政年度你 50% 或以上的生意收入来自建筑服务。</div><a href="https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/taxable-payments-annual-report/work-out-if-you-need-to-lodge-a-tpar/building-and-construction-services" target="_blank" class="check-link">→ ATO：Building and construction services</a></div></div><div class="check-item"><div class="check-num">5</div><div><div class="check-title">两种都不符合</div><div class="check-body">那这一年很可能不用报，但 ATO 的页面最后一句是：情况没被完整覆盖时，请联系 ATO 或咨询专业人士。</div></div></div></div><div class="good-box"><strong>虚构例子（只为说明算法）：</strong>一家清洁公司，一年生意收入 $500,000，其中 $60,000 来自清洁服务。$60,000 ÷ $500,000 = 12%，达到 10%，所以如果这一年它付钱给承包商做清洁服务，就在要报的范围内。</div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">建筑业例子</p>
+  <h2 class="section-title">什么算建筑服务</h2>
+  <p class="section-sub">来自 ATO 页面的例子。</p>
+<div class="table-wrap"><table><thead><tr><th>算建筑服务</th><th>不算建筑服务</th></tr></thead><tbody><tr><td class="row-label">砌砖、水电、屋顶和排水沟、油漆、瓷砖</td><td>付给员工的钱</td></tr><tr><td class="row-label">装热水器、窗、门</td><td>电器和工具的测试和贴标（testing and tagging）</td></tr><tr><td class="row-label">橱柜、木工（含在场外做好、再装到工地的）</td><td>不带司机的设备租用（干租，dry hire），算租东西</td></tr><tr><td class="row-label">建筑设计、制图、测量、项目管理</td><td>零售店顺便做的小安装，主业不是建筑</td></tr><tr><td class="row-label">带司机的设备租用（湿租，wet hire）</td><td>主业不是建筑的公司，请承包商做基建（例如矿业公司）</td></tr></tbody></table></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">一步一步</p>
+  <h2 class="section-title">每一年要做的事</h2>
+  <p class="section-sub">按时间顺序，该做什么。</p>
+<div class="checklist"><div class="check-item"><div class="check-num">1</div><div><div class="check-title">全年记录承包商的付款</div><div class="check-body">ATO 要的是整个财政年度的合计，不是每次的。所以平时就要记：付给谁、付了多少、含多少 GST。</div></div></div><div class="check-item"><div class="check-num">2</div><div><div class="check-title">收集承包商的资料</div><div class="check-body">需要 ABN（如果知道）、名称（生意名或个人名）、地址。如果承包商的 ABN 在这一年里变了，每个 ABN 都要报。</div><a href="https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/taxable-payments-annual-report/lodge-your-tpar/tpar-contractor-details-to-report" target="_blank" class="check-link">→ ATO：TPAR contractor details to report</a></div></div><div class="check-item"><div class="check-num">3</div><div><div class="check-title">算每个承包商的三个数字</div><div class="check-body">全年总付款（含 GST 和扣的税）、你付的 GST 总额，以及没提供 ABN 而扣的税（如果有）。金额用整数元，不要小数。</div></div></div><div class="check-item"><div class="check-num">4</div><div><div class="check-title">在 8 月 28 日前提交</div><div class="check-body">可以在 Online services for business（需要 ABN 和 Digital ID）、ATO 手机应用里提交，也可以用适配的会计软件，或者交给注册税务代理。可以先存草稿，再回来提交。</div><a href="https://ato.gov.au/business/reports-and-returns/taxable-payments-annual-report/lodge-your-tpar" target="_blank" class="check-link">→ ATO：Lodge your TPAR</a></div></div><div class="check-item"><div class="check-num">5</div><div><div class="check-title">存好提交收据</div><div class="check-body">在线提交后，可以在“History”里查过去的提交和收据编号。</div></div></div><div class="check-item"><div class="check-num">6</div><div><div class="check-title">报错了怎么办</div><div class="check-body">用 ATO 的“Amend a lodged TPAR”页面更正承包商资料和金额。ATO 的提交页面没有写更正的具体步骤，要去那一页看。</div></div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">要报什么</p>
+  <h2 class="section-title">每个承包商要报的资料</h2>
+  <p class="section-sub">ATO 的清单。</p>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody><tr><td class="row-label">ABN</td><td>如果知道的话。ABN 在年内变了，每个都报</td></tr><tr><td class="row-label">名称</td><td>生意名或个人名</td></tr><tr><td class="row-label">地址</td><td>承包商的地址</td></tr><tr><td class="row-label">全年总付款</td><td>含 GST 和扣的税，整数元</td></tr><tr><td class="row-label">你付的 GST 总额</td><td>全年合计</td></tr><tr><td class="row-label">扣的税</td><td>只有承包商没提供 ABN 时才有，报这一年的合计</td></tr></tbody></table></div><div class="warn-box"><strong>⚠️ 没有 ABN 的承包商：</strong>ATO 页面说，没提供 ABN 的情况下，要报你扣的税的总额。扣多少、怎么扣，这一页没有写，要看 ATO 的扣缴（PAYG withholding）页面，我们之后会单独做一页。</div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">晚了会怎样</p>
+  <h2 class="section-title">迟交的后果</h2>
+  <p class="section-sub">来源：ATO 的迟交罚款页面。</p>
+<div class="table-wrap"><table><thead><tr><th>问题</th><th>ATO 怎么说</th></tr></thead><tbody><tr><td class="row-label">罚款叫什么</td><td>迟交罚款（failure to lodge on time penalty，FTL penalty）。ATO 页面明确说，它适用于 TPAR</td></tr><tr><td class="row-label">怎么算</td><td>每拖 28 天（不足 28 天也算一次）罚 <a class="gl" href="glossary.html#penalty-unit">1 个罚款单位</a>，最多 5 个罚款单位。这是个人和小型扣缴单位的基础金额</td></tr><tr><td class="row-label">大企业呢</td><td>中型扣缴单位乘以 2，大型扣缴单位乘以 5，重要跨国企业（significant global entity）乘以 500</td></tr><tr><td class="row-label">没有罚的例外吗</td><td>ATO 说，一般“迟交的报税表最后是退税或零”可以免罚，但这个例外<strong>不保护</strong>像 TPAR 这样的第三方资料报告</td></tr><tr><td class="row-label">ATO 的做法</td><td>2026 年 3 月 4 日的 ATO 消息说：对没交 2025 年或更早年度 TPAR 的，或者已经收到三次催交信的企业，ATO 会罚款；上一年一共罚了略多于 500 万元</td></tr></tbody></table></div><div class="good-box"><strong>罚款单位是多少钱？</strong>ATO 页面只说基础是“罚款单位的倍数”，没写金额。我之前核对到 2026 年 7 月 1 日起一个罚款单位是 $364。所以基础最高是 5 × $364 = $1,820；中型是它的 2 倍，大型是 5 倍。<strong>这个金额是我推算的，页面没直接写，请以 ATO 的“罚款单位”页面为准。</strong></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">常见误区</p>
+  <h2 class="section-title">容易搞错的地方</h2>
+  <p class="section-sub">以下每一条，都是从 ATO 页面的字面意思来的。</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“我这一年没盈利，不用报”</div><div class="info-card-body">页面没有“没盈利就免报”的说法。判断标准是你有没有付钱给承包商做相关服务，以及 10% 或 50% 的比例。</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“承包商是个人，所以不用报”</div><div class="info-card-body">页面按“付钱给承包商做某几类服务”判断，没有说个人承包商可以排除。</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“付给员工的也要报”</div><div class="info-card-body">不对。员工的工资不在 TPAR 里。</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“建筑业也是 10%”</div><div class="info-card-body">不对。建筑业用 50% 测试，其余四类才用 10%。</div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">你会看到的词</p>
+  <h2 class="section-title">白话词汇表</h2>
+  <p class="section-sub">ATO 的专业词，用人话解释。</p>
+<dl class="term"><dt><a class="gl" href="glossary.html#tpar">TPAR</a></dt><dd>承包商付款年度报告（Taxable payments annual report）。</dd><dt><a class="gl" href="glossary.html#tprs">TPRS</a></dt><dd>Taxable payments reporting system，承包商付款报告制度。</dd><dt><a class="gl" href="glossary.html#contractor">承包商（contractor）</a></dt><dd>自己做生意、给别人提供服务的人，不是员工。</dd><dt><a class="gl" href="glossary.html#abn">ABN</a></dt><dd>澳大利亚商业号码（Australian Business Number）。</dd><dt><a class="gl" href="glossary.html#gst">GST</a></dt><dd>商品及服务税（Goods and Services Tax）。</dd><dt><a class="gl" href="glossary.html#wet-dry-hire">湿租 / 干租</a></dt><dd>湿租（wet hire）：设备连司机一起租，算建筑服务。干租（dry hire）：只租设备，不算。</dd><dt><a class="gl" href="glossary.html#ftl">FTL 罚款</a></dt><dd>迟交罚款（failure to lodge on time penalty）。</dd><dt><a class="gl" href="glossary.html#penalty-unit">罚款单位</a></dt><dd>法律里用来计算罚款金额的单位（penalty unit）。</dd></dl>
+</div>
+
+
+<div class="cta-strip">
+  <h2>官方来源</h2>
+  <p class="src-list">
+    <a href="https://www.ato.gov.au/Business/Reports-and-returns/Taxable-payments-annual-report/Work-out-if-you-need-to-lodge-a-TPAR/" target="_blank">ATO — Work out if you need to lodge a TPAR</a><br><a href="https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/taxable-payments-annual-report/lodge-your-tpar/tpar-contractor-details-to-report" target="_blank">ATO — TPAR contractor details to report</a><br><a href="https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/taxable-payments-annual-report/work-out-if-you-need-to-lodge-a-tpar/building-and-construction-services" target="_blank">ATO — Building and construction services</a><br><a href="https://ato.gov.au/business/reports-and-returns/taxable-payments-annual-report/lodge-your-tpar" target="_blank">ATO — Lodge your TPAR</a><br><a href="https://www.ato.gov.au/individuals-and-families/paying-the-ato/interest-and-penalties/penalties/failure-to-lodge-on-time-penalty" target="_blank">ATO — Failure to lodge on time penalty</a><br><a href="https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/is-your-tpar-overdue-lodge-now-to-avoid-penalties" target="_blank">ATO — Is your TPAR overdue?</a>
+  </p>
+  <div class="cta-btns" style="margin-top:20px">
+    <a href="consultant_cn.html" class="btn-primary">← 全部学习笔记</a>
+    <a href="consultant_cn.html#chat" class="btn-ghost">问小竹 →</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div>🎋 竹 Digital · 墨尔本，维多利亚州</div>
+  <div style="margin-top:4px">来源：ATO — TPAR · 核对日期 2026-11-27 · 个人学习笔记，仅供学习的一般信息，不是税务或法律建议。请以 ato.gov.au 为准，或咨询注册税务代理。</div>
+</footer>
+</body></html>
