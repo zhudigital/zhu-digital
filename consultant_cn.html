@@ -230,11 +230,11 @@ body { font-family: var(--sans); background: var(--bg); color: var(--fg); line-h
 .ticker-track {
   display: flex;
   gap: 0;
-  animation: ticker-scroll 60s linear infinite;
+  animation: ticker-scroll 150s linear infinite;
   white-space: nowrap;
   width: max-content;
 }
-.ticker-track:hover { animation-play-state: paused; }
+.ticker-track:hover, .ticker-track:active { animation-play-state: paused; }
 .ticker-item {
   font-size: 12px;
   color: var(--fg2);
