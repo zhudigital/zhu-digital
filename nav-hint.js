@@ -1,0 +1,49 @@
+/* 竹 Digital · 新标签页提示（共用）：外部链接加 ↗；第一次点击时轻轻提示“关掉标签页就回来” */
+(function () {
+  var zh = (document.documentElement.lang || '').toLowerCase().indexOf('zh') === 0;
+  var MSG = zh
+    ? '已在新标签页打开。看完关掉那个标签页（电脑按 Ctrl+W），就回到这里。'
+    : 'Opened in a new tab. When you’re done, close that tab (Ctrl+W on a computer) to come back here.';
+  var CLOSE = zh ? '知道了' : 'Got it';
+  var st = document.createElement('style');
+  st.textContent =
+    'a[target="_blank"]:not(.no-arrow)::after{content:" \\2197";font-size:.8em;opacity:.65;text-decoration:none;display:inline-block}' +
+    '#zdNavHint{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9999;' +
+    'max-width:min(92vw,460px);background:var(--surface,#152233);color:var(--fg,#F1F5F9);border:1px solid var(--border2,rgba(59,130,246,.3));' +
+    'border-radius:12px;padding:12px 14px;font:14px/1.5 var(--sans,system-ui,sans-serif);box-shadow:0 8px 28px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center}' +
+    '#zdNavHint button{flex:none;border:1px solid var(--border2,rgba(59,130,246,.3));background:transparent;color:var(--accent,#60A5FA);border-radius:8px;padding:4px 10px;font:inherit;cursor:pointer}';
+  document.head.appendChild(st);
+  var shown = false;
+  try { shown = sessionStorage.getItem('zdNavHint') === '1'; } catch (e) {}
+  function show() {
+    if (shown) return;
+    shown = true;
+    try { sessionStorage.setItem('zdNavHint', '1'); } catch (e) {}
+    var box = document.createElement('div');
+    box.id = 'zdNavHint'; box.setAttribute('role', 'status');
+    var t = document.createElement('span'); t.textContent = MSG;
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = CLOSE;
+    function gone() { if (box.parentNode) box.parentNode.removeChild(box); }
+    b.addEventListener('click', gone);
+    box.appendChild(t); box.appendChild(b); document.body.appendChild(box);
+    setTimeout(gone, 9000);
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[target="_blank"]') : null;
+    if (a) show();
+  }, true);
+  /* 导航栏自动加“名词解释”入口（解释池页本身除外） */
+  try {
+    var nav = document.querySelector('nav.nav');
+    var onGloss = /glossary/.test(location.pathname);
+    if (nav && !onGloss && !nav.querySelector('a[href*="glossary"]')) {
+      var g = document.createElement('a');
+      g.href = zh ? 'glossary.html' : 'glossary-en.html';
+      g.className = 'nav-back nav-gloss no-arrow';
+      g.textContent = zh ? '\uD83D\uDCD6 名词' : '\uD83D\uDCD6 Terms';
+      g.title = zh ? '名词解释：看不懂的词在这里查' : 'Glossary: look up words you don\u2019t know';
+      var last = nav.lastElementChild;
+      nav.insertBefore(g, last);
+    }
+  } catch (e) {}
+})();

@@ -295,6 +295,9 @@ body { font-family: var(--sans); background: var(--bg); color: var(--fg); line-h
 .footer { text-align: center; padding: 32px 24px; font-size: 11px; color: var(--fg3); border-top: 1px solid var(--border); line-height: 2; }
 .footer a { color: var(--fg3); text-decoration: none; }
 .footer a:hover { color: var(--accent); }
+
+.msg-bubble a.gl { color: inherit; border-bottom: 1px dotted var(--teal); text-decoration: none; }
+.msg-bubble a.gl:hover { color: var(--teal); }
 </style>
 </head>
 <body>
@@ -339,7 +342,7 @@ body { font-family: var(--sans); background: var(--bg); color: var(--fg); line-h
     <span class="ticker-dot">◆</span>
     <span class="ticker-item">🚫 <strong>ATO（Australian Taxation Office，澳大利亚税务局）</strong>2026 年 11 月起停止接受信用卡缴税</span>
     <span class="ticker-dot">◆</span>
-    <span class="ticker-item">📋 <strong>TPAR（Taxable Payments Annual Report，承包商付款年度报告）</strong>建筑/清洁行业 8 月 28 日截止</span>
+    <span class="ticker-item">📋 <strong>TPAR（Taxable Payments Annual Report，承包商付款年度报告）</strong>付钱给承包商做建筑、清洁等服务的生意，每年 8 月 28 日前提交</span>
     <span class="ticker-dot">◆</span>
     <span class="ticker-item">📊 <strong>BAS（Business Activity Statement，商业活动报表）</strong>季度申报须在季末后 28 天内提交</span>
     <span class="ticker-dot">◆</span>
@@ -360,7 +363,7 @@ body { font-family: var(--sans); background: var(--bg); color: var(--fg); line-h
     <span class="ticker-dot">◆</span>
     <span class="ticker-item">🚫 <strong>ATO（Australian Taxation Office，澳大利亚税务局）</strong>2026 年 11 月起停止接受信用卡缴税</span>
     <span class="ticker-dot">◆</span>
-    <span class="ticker-item">📋 <strong>TPAR（Taxable Payments Annual Report，承包商付款年度报告）</strong>建筑/清洁行业 8 月 28 日截止</span>
+    <span class="ticker-item">📋 <strong>TPAR（Taxable Payments Annual Report，承包商付款年度报告）</strong>付钱给承包商做建筑、清洁等服务的生意，每年 8 月 28 日前提交</span>
     <span class="ticker-dot">◆</span>
     <span class="ticker-item">📊 <strong>BAS（Business Activity Statement，商业活动报表）</strong>季度申报须在季末后 28 天内提交</span>
     <span class="ticker-dot">◆</span>
@@ -421,12 +424,18 @@ body { font-family: var(--sans); background: var(--bg); color: var(--fg); line-h
       <div class="card-body">每次给员工发工资，工资软件就把工资、代扣税和超级年金报给 ATO，要在发薪日当天或之前报。大白话步骤、思维导图，以及出错时怎么办。</div>
       <span class="card-tag">雇员</span>
     </a>
-    <div class="card">
+    <a class="card" href="tpar.html">
       <span class="card-icon">📋</span>
       <div class="card-title">TPAR 承包商付款报告</div>
-      <div class="card-body">建筑、清洁、IT 等行业若雇用承包商，须每年 8 月 28 日前向 ATO 提交付款年度报告。</div>
+      <div class="card-body">付钱给承包商做建筑、清洁、快递和公路货运、IT、保安等服务的生意，每年 8 月 28 日前要向 ATO 报一次。谁要报、报什么、怎么交、晚了会怎样，大白话一页讲清。</div>
       <span class="card-tag">税务</span>
-    </div>
+    </a>
+    <a class="card" href="glossary.html">
+      <span class="card-icon">📖</span>
+      <div class="card-title">名词解释池</div>
+      <div class="card-body">看不懂的词，在这里查。每个词都有通俗解释、官方英文名称和官方页面链接。</div>
+      <span class="card-tag">工具</span>
+    </a>
     <a class="card" href="payday-super.html">
       <span class="card-icon">💰</span>
       <div class="card-title">Payday Super 发薪日超级年金</div>
@@ -702,13 +711,33 @@ async function sendMessage() {
   input.focus();
 }
 
+
+const GL_TERMS = [
+  ['Payday Super','payday-super'],['Single Touch Payroll','stp'],['SuperStream','superstream'],['SBSCH','sbsch'],
+  ['TPAR','tpar'],['TPRS','tprs'],['ABN','abn'],['GST','gst'],['STP','stp'],['SGC','sgc'],['NPP','npp'],['QE','qe'],['FTL','ftl'],
+  ['罚款单位','penalty-unit'],['penalty unit','penalty-unit'],['湿租','wet-dry-hire'],['干租','wet-dry-hire'],['wet hire','wet-dry-hire'],['dry hire','wet-dry-hire'],
+  ['business day','business-day']
+];
+function linkTerms(html, zh) {
+  const page = zh ? 'glossary.html' : 'glossary-en.html';
+  const seen = {};
+  const alt = GL_TERMS.slice().sort((a,b)=>b[0].length-a[0].length).map(t=>t[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+  const re = new RegExp('(?<![A-Za-z])(' + alt + ')(?![A-Za-z])', 'gi');
+  return html.replace(re, function (m) {
+    const hit = GL_TERMS.find(t => t[0].toLowerCase() === m.toLowerCase());
+    if (!hit || seen[hit[1]]) return m;
+    seen[hit[1]] = true;
+    return '<a class="gl" href="' + page + '#' + hit[1] + '" target="_blank" rel="noopener">' + m + '</a>';
+  });
+}
+
 function addMessage(role, text, extra) {
   const container = document.getElementById('chatMessages');
   const div = document.createElement('div');
   div.className = 'msg ' + role;
   div.innerHTML = `
     <div class="msg-icon">${role === 'bot' ? '🎋' : '👤'}</div>
-    <div class="msg-bubble">${escapeHtml(text).replace(/\n/g, '<br>')}</div>
+    <div class="msg-bubble">${role === 'bot' ? linkTerms(escapeHtml(text).replace(/\n/g, '<br>'), (extra && extra.lang) ? extra.lang === 'zh' : true) : escapeHtml(text).replace(/\n/g, '<br>')}</div>
   `;
   if (role === 'bot' && extra) {
     const bubble = div.querySelector('.msg-bubble');
@@ -811,5 +840,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   });
 });
 </script>
+<script src="nav-hint.js?v=2" defer></script>
 </body>
 </html>
