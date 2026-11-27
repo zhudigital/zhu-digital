@@ -713,17 +713,18 @@ function addMessage(role, text, extra) {
   if (role === 'bot' && extra) {
     const bubble = div.querySelector('.msg-bubble');
     const srcs = Array.isArray(extra.sources) ? extra.sources : [];
+    const ansZh = extra.lang ? extra.lang === 'zh' : true;
     if (srcs.length || extra.source_note) {
       const box = document.createElement('div');
       box.className = 'src-box';
       if (srcs.length) {
         const t = document.createElement('div');
         t.className = 'src-title';
-        t.textContent = '来源';
+        t.textContent = ansZh ? '来源' : 'Sources';
         box.appendChild(t);
         srcs.forEach(s => {
-          // 只放行 ATO 官网的 https 链接
-          if (typeof s.url !== 'string' || s.url.indexOf('https://www.ato.gov.au/') !== 0) return;
+          // 只放行 ATO 和 Fair Work 官网的 https 链接
+          if (typeof s.url !== 'string' || (s.url.indexOf('https://www.ato.gov.au/') !== 0 && s.url.indexOf('https://www.fairwork.gov.au/') !== 0)) return;
           const row = document.createElement('div');
           const a = document.createElement('a');
           a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
@@ -732,7 +733,7 @@ function addMessage(role, text, extra) {
           if (s.checked) {
             const d = document.createElement('span');
             d.className = 'src-date';
-            d.textContent = ' （核对于 ' + s.checked + '）';
+            d.textContent = ansZh ? ' （核对于 ' + s.checked + '）' : ' (checked ' + s.checked + ')';
             row.appendChild(d);
           }
           box.appendChild(row);
