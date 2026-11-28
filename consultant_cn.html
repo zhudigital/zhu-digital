@@ -887,7 +887,9 @@ document.addEventListener('click', function (ev) {
     var c = document.getElementById('chatMessages'), t = c && c.children[i];
     if (!t) return;
     setTimeout(function () {
-      c.scrollTop += t.getBoundingClientRect().top - c.getBoundingClientRect().top - 8;
+      var q = t.previousElementSibling;   // 对齐到提问那一条，问题在上、回答在下
+      var top = (q && q.classList.contains('user')) ? q : t;
+      c.scrollTop += top.getBoundingClientRect().top - c.getBoundingClientRect().top - 8;
       t.classList.add('zd-ret');
       setTimeout(function () { t.classList.remove('zd-ret'); }, 3500);
     }, 80);
