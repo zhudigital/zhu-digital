@@ -60,6 +60,9 @@ body { font-family: var(--sans); background: var(--bg); color: var(--fg); line-h
 .hero h1 em { font-style: italic; color: var(--accent); }
 .hero-sub { font-size: 16px; color: var(--fg2); max-width: 500px; margin: 0 auto 36px; line-height: 1.7; }
 .hero-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--teal); color: #fff; font-size: 15px; font-weight: 600; padding: 14px 28px; border-radius: 12px; text-decoration: none; border: none; cursor: pointer; transition: background .2s, transform .15s; }
+.hero-links { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+.hero-link { display:inline-flex; align-items:center; padding:10px 18px; border-radius:12px; border:1px solid var(--border2, var(--border)); color:var(--fg); font-size:14px; font-weight:600; text-decoration:none; }
+.hero-link:hover { border-color: var(--teal); color: var(--teal); }
 .hero-cta:hover { background: var(--teal-lit); transform: translateY(-2px); }
 
 /* ── Trust bar ── */
@@ -140,6 +143,9 @@ a.card { display: block; color: inherit; text-decoration: none; }
 .src-box a { color: var(--teal); text-decoration: underline; word-break: break-word; }
 .src-title { font-weight: 600; }
 .src-date { opacity: .7; }
+.src-back { margin-top: 6px; opacity: .75; }
+.gl-ext { color: inherit; border-bottom: 1px dotted var(--accent); text-decoration: none; }
+.gl-ext:hover { color: var(--accent); }
 .src-disc { margin-top: 6px; font-size: 11px; opacity: .65; line-height: 1.5; }
 .msg-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; margin-top: 2px; }
 .msg.bot .msg-icon { background: linear-gradient(135deg, var(--teal), var(--accent)); }
@@ -318,6 +324,7 @@ a.card { display: block; color: inherit; text-decoration: none; }
   <h1>Australian compliance rules —<br><em>explained in plain English</em></h1>
   <p class="hero-sub">Personal study notes on ABN, GST, BAS, Fair Work, Super, STP, TPAR, company registration, trademarks, overseas income, import duties, and investment property — compiled from official ATO, ASIC, and Fair Work public documents. Always verify with a licensed professional.</p>
   <a href="#chat" class="hero-cta">Ask Xiao Zhu →</a>
+  <div class="hero-links"><a href="glossary-en.html" class="hero-link">📖 Glossary</a><a href="toolbox-en.html" class="hero-link">🧰 Toolbox</a></div>
 </header>
 
 <!-- ── Trust bar ── -->
@@ -443,6 +450,12 @@ a.card { display: block; color: inherit; text-decoration: none; }
       <div class="card-title">Individual tax return basics</div>
       <div class="card-body">Who lodges, when, and how; how to read the 2025–26 and 2026–27 rates tables; and what happens after you lodge, in plain English.</div>
       <span class="card-tag">Tax</span>
+    </a>
+    <a class="card" href="toolbox-en.html">
+      <span class="card-icon">🧰</span>
+      <div class="card-title">Toolbox</div>
+      <div class="card-body">Need a quick calculation? The ATO's official calculators and quick tools, listed A–Z, with what each does and its limits. One tap to use.</div>
+      <span class="card-tag">Tools</span>
     </a>
     <a class="card" href="glossary-en.html">
       <span class="card-icon">📖</span>
@@ -744,6 +757,23 @@ function linkTerms(html, zh) {
   });
 }
 
+const EXT_TERMS = [
+  ['简易税务计算器','https://www.ato.gov.au/calculators-and-tools/simple-tax-calculator/'],['Simple tax calculator','https://www.ato.gov.au/calculators-and-tools/simple-tax-calculator/'],
+  ['收入税估算器','https://www.ato.gov.au/calculators-and-tools/income-tax-estimator/'],['Income tax estimator','https://www.ato.gov.au/calculators-and-tools/income-tax-estimator/'],
+  ['扣税计算器','https://www.ato.gov.au/calculators-and-tools/tax-withheld-calculator/'],['Tax withheld calculator','https://www.ato.gov.au/calculators-and-tools/tax-withheld-calculator/']
+];
+function linkExt(html) {
+  const seen = {};
+  const alt = EXT_TERMS.slice().sort((a,b)=>b[0].length-a[0].length).map(t=>t[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+  const re = new RegExp('(' + alt + ')(?![^<>]*>)', 'gi');
+  return html.replace(re, function (m) {
+    const hit = EXT_TERMS.find(t => t[0].toLowerCase() === m.toLowerCase());
+    if (!hit || seen[hit[1]]) return m;
+    seen[hit[1]] = true;
+    return '<a class="gl-ext" href="' + hit[1] + '" target="_blank" rel="noopener noreferrer">' + m + '</a>';
+  });
+}
+
 function addMessage(role, text, extra, noSave) {
 
   if (!noSave && (role === 'user' || (role === 'bot' && extra && extra.answer !== undefined || role === 'bot' && extra && extra.disclaimer))) {
@@ -759,13 +789,15 @@ function addMessage(role, text, extra, noSave) {
   div.className = 'msg ' + role;
   div.innerHTML = `
     <div class="msg-icon">${role === 'bot' ? '🎋' : '👤'}</div>
-    <div class="msg-bubble">${role === 'bot' ? linkTerms(escapeHtml(text).replace(/\n/g, '<br>'), (extra && extra.lang) ? extra.lang === 'zh' : false) : escapeHtml(text).replace(/\n/g, '<br>')}</div>
+    <div class="msg-bubble">${role === 'bot' ? linkExt(linkTerms(escapeHtml(text).replace(/\n/g, '<br>'), (extra && extra.lang) ? extra.lang === 'zh' : false)) : escapeHtml(text).replace(/\n/g, '<br>')}</div>
   `;
   if (role === 'bot' && extra) {
     const bubble = div.querySelector('.msg-bubble');
-    const srcs = Array.isArray(extra.sources) ? extra.sources : [];
+    const allSrcs = Array.isArray(extra.sources) ? extra.sources : [];
+    const srcs = allSrcs.filter(s => s.kind !== 'tool');
+    const tools = allSrcs.filter(s => s.kind === 'tool');
     const ansZh = extra.lang ? extra.lang === 'zh' : false;
-    if (srcs.length || extra.source_note) {
+    if (srcs.length || tools.length || extra.source_note) {
       const box = document.createElement('div');
       box.className = 'src-box';
       if (srcs.length) {
@@ -789,6 +821,28 @@ function addMessage(role, text, extra, noSave) {
           }
           box.appendChild(row);
         });
+      }
+      if (tools.length) {
+        const t2 = document.createElement('div');
+        t2.className = 'src-title';
+        t2.style.marginTop = srcs.length ? '8px' : '0';
+        t2.textContent = ansZh ? '工具（计算用，不是来源）' : 'Tools (for calculating, not sources)';
+        box.appendChild(t2);
+        tools.forEach(s => {
+          if (typeof s.url !== 'string' || s.url.indexOf('https://www.ato.gov.au/') !== 0) return;
+          const row = document.createElement('div');
+          const a = document.createElement('a');
+          a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.textContent = s.label || s.url;
+          row.appendChild(a);
+          box.appendChild(row);
+        });
+      }
+      if (srcs.length || tools.length) {
+        const back = document.createElement('div');
+        back.className = 'src-back';
+        back.textContent = ansZh ? '↗ 链接会在新标签页打开。看完点那个标签页上的 ✕ 关掉（电脑按 Ctrl+W），就回到小竹继续。' : '↗ Links open in a new tab. When you’re done, click the ✕ on that tab (Ctrl+W on a computer) to come back to Xiao Zhu.';
+        box.appendChild(back);
       } else {
         box.textContent = extra.source_note;
       }
@@ -895,6 +949,6 @@ document.addEventListener('click', function (ev) {
   } catch (e) {}
 })();
 </script>
-<script src="nav-hint.js?v=3" defer></script>
+<script src="nav-hint.js?v=4" defer></script>
 </body>
 </html>

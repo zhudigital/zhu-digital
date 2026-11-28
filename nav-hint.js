@@ -2,23 +2,23 @@
 (function () {
   var zh = (document.documentElement.lang || '').toLowerCase().indexOf('zh') === 0;
   var MSG = zh
-    ? '已在新标签页打开。看完关掉那个标签页（电脑按 Ctrl+W），就回到这里。'
-    : 'Opened in a new tab. When you’re done, close that tab (Ctrl+W on a computer) to come back here.';
+    ? '已在新标签页打开。看完点那个标签页上的 ✕ 关掉（电脑按 Ctrl+W），就回到这里继续。'
+    : 'Opened in a new tab. When you’re done, click the ✕ on that tab (Ctrl+W on a computer) to come back here and carry on.';
   var CLOSE = zh ? '知道了' : 'Got it';
   var st = document.createElement('style');
   st.textContent =
     'a[target="_blank"]:not(.no-arrow)::after{content:" \\2197";font-size:.8em;opacity:.65;text-decoration:none;display:inline-block}' +
+    '@media(max-width:520px){nav.nav .nav-brand span{display:none}nav.nav .nav-back{white-space:nowrap;padding-left:10px;padding-right:10px}nav.nav{gap:6px}}' +
     '#zdNavHint{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9999;' +
     'max-width:min(92vw,460px);background:var(--surface,#152233);color:var(--fg,#F1F5F9);border:1px solid var(--border2,rgba(59,130,246,.3));' +
     'border-radius:12px;padding:12px 14px;font:14px/1.5 var(--sans,system-ui,sans-serif);box-shadow:0 8px 28px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center}' +
     '#zdNavHint button{flex:none;border:1px solid var(--border2,rgba(59,130,246,.3));background:transparent;color:var(--accent,#60A5FA);border-radius:8px;padding:4px 10px;font:inherit;cursor:pointer}';
   document.head.appendChild(st);
-  var shown = false;
-  try { shown = sessionStorage.getItem('zdNavHint') === '1'; } catch (e) {}
+  var timer = null;
   function show() {
-    if (shown) return;
-    shown = true;
-    try { sessionStorage.setItem('zdNavHint', '1'); } catch (e) {}
+    var old = document.getElementById('zdNavHint');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    if (timer) clearTimeout(timer);
     var box = document.createElement('div');
     box.id = 'zdNavHint'; box.setAttribute('role', 'status');
     var t = document.createElement('span'); t.textContent = MSG;
@@ -26,7 +26,7 @@
     function gone() { if (box.parentNode) box.parentNode.removeChild(box); }
     b.addEventListener('click', gone);
     box.appendChild(t); box.appendChild(b); document.body.appendChild(box);
-    setTimeout(gone, 9000);
+    timer = setTimeout(gone, 9000);
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target && ev.target.closest ? ev.target.closest('a[target="_blank"]') : null;
@@ -44,6 +44,15 @@
       g.title = zh ? '名词解释：看不懂的词在这里查' : 'Glossary: look up words you don\u2019t know';
       var last = nav.lastElementChild;
       nav.insertBefore(g, last);
+    }
+    var onTool = /toolbox/.test(location.pathname);
+    if (nav && !onTool && !nav.querySelector('a[href*="toolbox"]')) {
+      var tl = document.createElement('a');
+      tl.href = zh ? 'toolbox.html' : 'toolbox-en.html';
+      tl.className = 'nav-back nav-tools no-arrow';
+      tl.textContent = zh ? '\uD83E\uDDF0 工具' : '\uD83E\uDDF0 Tools';
+      tl.title = zh ? '工具箱：ATO 的计算器和小工具' : 'Toolbox: ATO calculators and quick tools';
+      nav.insertBefore(tl, nav.lastElementChild);
     }
   } catch (e) {}
   /* 从聊天点进解释池：记住回去的地址；子页面左下角出现“回到小竹”按钮 */

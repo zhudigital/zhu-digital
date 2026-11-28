@@ -106,4 +106,5 @@ function run(){var v=(q.value||'').toLowerCase().trim(),n=0;E.forEach(function(e
 H.forEach(function(h){var g=h.getAttribute('data-g'),any=E.some(function(e){return e.getAttribute('data-l')===g&&e.style.display!=='none'});h.style.display=any?'':'none';[].slice.call(document.querySelectorAll('.gl-idx a')).forEach(function(a){if(a.getAttribute('data-l')===g)a.classList.toggle('dim',!any)});});document.getElementById('glnone').style.display=n?'none':'block';}
 q.addEventListener('input',run);[].slice.call(document.querySelectorAll('.gl-bar button')).forEach(function(b){b.addEventListener('click',function(){f=b.getAttribute('data-f');[].slice.call(document.querySelectorAll('.gl-bar button')).forEach(function(x){x.classList.toggle('on',x===b)});run();});});})();</script>
 <footer class="footer"><div>🎋 Zhu Digital · Melbourne, Victoria</div><div style="margin-top:4px">Personal study notes. General information for learning only, not tax or legal advice. Please check the official websites or ask a registered tax agent.</div></footer>
+<script src="nav-hint.js?v=4" defer></script>
 </body></html>
