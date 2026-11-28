@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sign-in Guide — Zhu Digital</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap">
+<style>
+:root{--bg:#0D1B2A;--bg2:#0F1F30;--surface:#152233;--surface2:#1A2B3F;--border:rgba(59,130,246,.13);--border2:rgba(59,130,246,.22);--fg:#F1F5F9;--fg2:#94A3B8;--fg3:#475569;--accent:#60A5FA;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#34D399;--green-bg:rgba(52,211,153,.08);--yellow:#FCD34D;--yellow-bg:rgba(252,211,77,.08);--red:#F87171;--red-bg:rgba(248,113,113,.08);--purple:#A78BFA;--purple-bg:rgba(167,139,250,.08);--serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}}
+:root[data-theme="light"]{--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--fg);line-height:1.7}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;background:rgba(13,27,42,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .nav{background:rgba(240,244,250,.93)}}
+:root[data-theme="light"] .nav{background:rgba(240,244,250,.93)}
+.nav-brand{text-decoration:none;color:var(--accent);font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.nav-brand span{color:var(--fg2);font-weight:400;font-size:13px}
+.nav-back{font-size:12px;color:var(--fg3);text-decoration:none;border:1px solid var(--border);padding:6px 14px;border-radius:20px;transition:color .2s,border-color .2s}
+.nav-back:hover{color:var(--accent);border-color:var(--accent)}
+.hero{max-width:760px;margin:0 auto;padding:56px 24px 40px}
+.breadcrumb{font-size:12px;color:var(--fg3);margin-bottom:20px}
+.breadcrumb a{color:var(--fg3);text-decoration:none}
+.breadcrumb a:hover{color:var(--accent)}
+.hero-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-size:clamp(26px,5vw,42px);line-height:1.2;text-wrap:balance;margin-bottom:16px}
+.hero-sub{font-size:15px;color:var(--fg2);line-height:1.8;max-width:580px;margin-bottom:28px}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap}
+.meta-pill{font-size:11px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:5px 14px;color:var(--fg2)}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px 56px}
+.section-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
+.section-title{font-family:var(--serif);font-size:clamp(20px,3.5vw,30px);text-wrap:balance;margin-bottom:8px}
+.section-sub{font-size:14px;color:var(--fg2);line-height:1.8;margin-bottom:32px}
+.divider{border:none;border-top:1px solid var(--border);margin:0 0 48px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:40px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 16px}
+.stat-val{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;margin-bottom:4px}
+.stat-label{font-size:12px;color:var(--fg2);line-height:1.5}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:32px}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+.info-card-icon{font-size:24px;margin-bottom:10px}
+.info-card-title{font-weight:600;font-size:15px;margin-bottom:6px}
+.info-card-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.checklist{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.check-item{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.check-num{width:28px;height:28px;border-radius:50%;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.25);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-variant-numeric:tabular-nums}
+.check-title{font-weight:600;font-size:14px;margin-bottom:4px}
+.check-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.check-link{display:inline-block;margin-top:6px;font-size:12px;color:var(--accent);text-decoration:none}
+.check-link:hover{text-decoration:underline}
+.warn-box{background:rgba(252,211,77,.06);border:1px solid rgba(252,211,77,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:24px}
+.warn-box strong{color:var(--yellow)}
+.good-box{background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:16px}
+.good-box strong{color:var(--green)}
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;min-width:400px}
+thead th{background:var(--surface2);padding:13px 16px;font-size:12px;font-weight:600;color:var(--fg2);text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:13px 16px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+.row-label{font-weight:600;font-size:13px;color:var(--fg2)}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px}
+.chip-green{background:var(--green-bg);color:var(--green)}
+.chip-yellow{background:var(--yellow-bg);color:var(--yellow)}
+.chip-red{background:var(--red-bg);color:var(--red)}
+.cta-strip{background:var(--surface);border-top:1px solid var(--border);padding:40px 24px;text-align:center}
+.cta-strip h2{font-family:var(--serif);font-size:clamp(18px,3vw,26px);margin-bottom:10px}
+.cta-strip p{font-size:14px;color:var(--fg2);margin-bottom:24px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:background .2s}
+.btn-primary:hover{background:var(--blue-lit)}
+.btn-ghost{background:none;color:var(--fg2);padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--border);cursor:pointer;transition:color .2s,border-color .2s}
+.btn-ghost:hover{color:var(--accent);border-color:var(--accent)}
+.footer{text-align:center;padding:28px 24px;font-size:11px;color:var(--fg3);line-height:2}
+.footer a{color:var(--fg3);text-decoration:none}
+.footer a:hover{color:var(--accent)}
+
+.mm{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 18px;margin-bottom:8px}
+.mm-center{text-align:center;margin:0 auto 18px;max-width:520px;background:rgba(96,165,250,.1);border:1px solid var(--border2);border-radius:14px;padding:14px 18px}
+.mm-center b{display:block;font-family:var(--serif);font-size:20px;color:var(--accent);margin-bottom:2px}
+.mm-center span{font-size:13px;color:var(--fg2)}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mm-branch{border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 12px 12px 0;padding:12px 14px;min-width:0}
+.mm-branch h3{font-size:14px;margin-bottom:6px}
+.mm-branch ul{list-style:none;font-size:12.5px;color:var(--fg2);line-height:1.65}
+.mm-branch li{padding-left:14px;position:relative;margin:2px 0}
+.mm-branch li::before{content:"›";position:absolute;left:2px;color:var(--accent)}
+.b1{border-color:#60A5FA}.b2{border-color:#34D399}.b3{border-color:#FCD34D}.b4{border-color:#F87171}.b5{border-color:#A78BFA}.b6{border-color:#22D3EE}
+.src-list{font-size:13px;color:var(--fg2);line-height:1.9;margin-top:6px}
+.src-list a{color:var(--accent);text-decoration:none}
+.src-list a:hover{text-decoration:underline}
+.term{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:6px 16px;font-size:13px;line-height:1.7}
+.term dt{font-weight:600;color:var(--accent)}
+.term dd{color:var(--fg2)}
+@media(max-width:520px){.term{grid-template-columns:1fr}.term dt{margin-top:8px}}
+.gl-entry{background:var(--surface);color:var(--fg);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin:0 0 14px;scroll-margin-top:84px}.gl-entry:target{border-color:var(--accent);box-shadow:0 0 0 3px var(--border2)}.gl-entry h3{margin:0 0 4px;font-size:18px}.gl-en{font-size:13px;color:var(--fg2);margin:0 0 8px}.gl-entry p{margin:0 0 8px;line-height:1.7;color:var(--fg2)}.gl-entry h3{color:var(--fg)}.gl-src{font-size:13px}.gl-src a{color:var(--accent)}.gl-chip{display:inline-block;margin:2px 6px 2px 0;padding:2px 10px;border:1px solid var(--border2);border-radius:999px;font-size:13px;color:var(--accent);text-decoration:none}.gl-rel{font-size:14px}.gl-bar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}.gl-bar input{flex:1 1 220px;min-width:0;padding:10px 14px;border-radius:10px;border:1px solid var(--border2);background:var(--surface);color:var(--fg);font:inherit}.gl-bar button{padding:8px 14px;border-radius:999px;border:1px solid var(--border2);background:transparent;color:var(--fg2);font:inherit;cursor:pointer}.gl-bar button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}.gl-h{margin:26px 0 10px;font-size:15px;color:var(--fg2);letter-spacing:.04em}.gl-none{display:none;color:var(--fg2)}.gl{color:inherit;border-bottom:1px dotted var(--accent);text-decoration:none}
+.gl-idx{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.gl-idx a,.gl-idx span{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;border:1px solid var(--border2);font-size:14px;font-weight:600;text-decoration:none}.gl-idx a{color:var(--accent);background:var(--surface)}.gl-idx a.dim{opacity:.35}.gl-idx span.off{color:var(--fg2);opacity:.3;border-style:dashed}.gl-note{margin:0 0 16px;color:var(--fg2);font-size:14px}.gl-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;scroll-margin-top:84px;font-size:22px;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:4px;letter-spacing:0}.gl-top{font-size:12px;font-weight:400;color:var(--fg2);text-decoration:none}
+.tl-meta{font-size:13px;color:var(--fg2);margin:0 0 8px}.tl-meta span{display:inline-block;margin:0 14px 4px 0}.tl-note{font-size:14px;color:var(--fg2);background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:0 0 10px}.tl-btn{display:inline-block;padding:9px 16px;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:600;text-decoration:none;margin:2px 8px 2px 0}.tl-tag{display:inline-block;font-size:12px;padding:1px 10px;border:1px solid var(--border2);border-radius:999px;color:var(--accent);margin-left:8px;vertical-align:middle;font-weight:400}.tl-box{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:14px 18px;margin:0 0 18px;color:var(--fg2);line-height:1.7}.tl-box b{color:var(--fg)}.tl-click{background:var(--bg);border:1px solid var(--border2);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin:0 0 10px;line-height:1.7}.tl-login{font-size:14px;color:var(--fg2);margin:0 0 8px}.tl-login a{color:var(--accent)}
+.lg-list{margin:8px 0 0;padding-left:1.3em}.lg-list li{margin:6px 0}.lg-warn{border-left:4px solid var(--accent);padding:10px 14px;background:var(--bg);border-radius:10px;margin:8px 0}.lg-exp{font-size:12px;border:1px solid var(--border2);border-radius:999px;padding:1px 9px;color:var(--accent);margin-right:6px;white-space:nowrap}.lg-tbl{width:100%;border-collapse:collapse;font-size:14px}.lg-tbl th,.lg-tbl td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}.lg-wrap{overflow-x:auto}
+</style>
+</head><body>
+<nav class="nav"><a href="consultant_en.html" class="nav-brand">🎋 Zhu Digital <span>· Study Notes</span></a><a href="toolbox-en.html" class="nav-back">← Toolbox</a></nav>
+<div class="hero"><div class="breadcrumb"><a href="consultant_en.html">Study Notes</a> › Sign-in guide</div>
+<div class="hero-eyebrow">Sign-in guide</div>
+<h1>First time signing in to the ATO and myGov?<br>Follow along, don’t get lost</h1>
+<p class="hero-sub">One simple route, and the pitfalls that catch people most often.</p></div>
+<div class="wrap"><div class="tl-box"><b>This is not an official myGov or ATO site and is not connected to them.</b> These are personal study notes: only what the official public pages say, plus what we ran into ourselves. <b>Only sign in at my.gov.au. Never type your username, password or codes into any other site, and never send them to anyone, this site included.</b></div><div class="gl-entry"><h3>① Write down these 4 things first (most important)</h3>Do it at sign-up, and keep it somewhere only you can see (a password manager on your phone, or on paper).<ul class="lg-list"><li><b>Your username</b>. If you forget it, click “Forgot username” on the sign-in page.</li><li><b>Which email you registered with</b>. A forgotten username is sent to that email, so you need to know which one it is.</li><li><b>Your password hint question and answer</b>. You can be asked for it when you need to recover your account.</li><li><b>The mobile number you sign in with</b>.</li></ul><p><span class="lg-exp">From the site owner's own use</span> If you often forget usernames and passwords, make sure your password hint question and answer are saved.</p></div><div class="gl-entry"><h3>② The simplest route</h3>For first-timers. Four steps, one thing at a time.<ol class="lg-list"><li>Go to my.gov.au and create a myGov account. Use an email only you can access, and choose an <b>SMS code</b> as the sign-in option (sent to an Australian mobile number).</li><li>Sign in to myGov and follow the prompts to <b>link the ATO</b>.</li><li>Enter your personal details and answer a few questions to confirm it's you.</li><li>Download the <b>ATO app</b> and follow its prompts (the ATO page says to register your device and turn on push notifications).</li></ol><p><span class="lg-exp">From the official pages</span> The ATO page lists 4 sign-in options for linking the ATO to myGov: myID (recommended on the page), a passkey, an authenticator app, or an SMS code. We suggest the SMS code because it is the simplest.</p></div><div class="gl-entry"><h3>③ Choosing a sign-in option</h3><div class="lg-wrap"><table class="lg-tbl"><tr><th>Option</th><th>For a first-timer</th></tr><tr><td>SMS code</td><td>Simplest, if you have an Australian mobile number.</td></tr><tr><td>myID（Digital ID）</td><td>Recommended by the ATO page, but it needs a lot of documents and you can get stuck if one answer is missing. Our experience: avoid.</td></tr><tr><td>Passkey</td><td>Not compulsory. If you use an iPhone and unlock it with your face, it may be the easiest (see ④).</td></tr><tr><td>Authenticator app</td><td>Use it if you have no Australian mobile number, are overseas, or have poor reception.</td></tr></table></div><div class="lg-warn">⚠️ <b>Don’t use only “Answer a secret question” as your sign-in option.</b> The ATO page says that if you do, your myGov account will be unlinked from the ATO.</div></div><div class="gl-entry"><h3>④ Pitfalls to avoid</h3><p><span class="lg-exp">From the site owner's own use</span></p><ul class="lg-list"><li><b>Face unlock on the phone is quickest, but right after setting it up, check that password sign-in is still there.</b> We found that after setting up face unlock (passcode) on the phone, the password option was removed automatically, which made signing in on a computer difficult. Look in “Sign in settings” in your myGov account.</li><li><b>Don’t delete password sign-in.</b> It is what lets you change your password online later.</li><li><b>When recovering your account, you may be asked to add a second layer of protection.</b> We chose a passkey; a passkey has two options, and we chose the one with <b>iPhone</b>, scanning with the phone and using face recognition. We didn't pick the other option; it left us confused.</li><li><b>Avoid Digital ID.</b> It asks you to upload a lot of documents and answer many details, and you can get stuck if one answer is missing.</li><li><b>Don’t keep tapping to resend codes.</b> Too many tries may temporarily restrict the account (we haven’t confirmed this on the official pages; it’s a precaution).</li><li><b>Some things can’t be done on the phone and need a computer.</b> We haven’t checked exactly which ones.</li></ul></div><div class="gl-entry"><h3>⑤ If you’re stuck signing in</h3><p><span class="lg-exp">From the official pages</span> This is what the myGov sign-in help page (updated 19 November 2026) says.</p><ul class="lg-list"><li><b>Forgot your username:</b> click “Forgot username”; it is sent to the email you registered with. (This one is from our own use.)</li><li><b>Forgot your password:</b> click “Forgot password” → enter your sign-in details → choose to get a code by email or SMS → enter the code → set a new password.</li><li><b>No code arrives:</b> check your reception, that flight mode is off, and that your phone has enough storage; check your email junk and blocked folders; restart your phone and update its software if needed.</li><li><b>Neither email nor mobile works:</b> if unusual sign-in activity is detected, your email and mobile number may be turned off as usernames. Then sign in with your unique myGov username (two letters followed by six numbers) and your current password.</li><li><b>Can’t answer your secret questions:</b> you can sign in with a Digital ID (if connected), a passkey (if you created one for myGov), or the myGov app.</li><li><b>Account locked:</b> the page says you need to create a new myGov account and relink your services; to reuse your old email address, contact the myGov helpdesk. If it isn’t locked, you can recover it with a Digital ID.</li></ul><p>Still stuck? Go to the <a href="https://my.gov.au/en/about/help/contact" target="_blank" rel="noopener noreferrer">myGov contact page</a>and find the myGov helpdesk. Check the page for phone numbers and hours.</p><p>Before you contact them, have ready: your username (if you can find it), the email and mobile number you registered with, and whatever you remember of your password and hint answers. Don’t create a new account first; let the helpdesk look at your account’s status.</p></div><div class="gl-entry"><h3>Sources and check dates</h3><ul class="lg-list"><li><a href="https://www.ato.gov.au/online-services/online-services-for-individuals-and-sole-traders/ato-online-services-and-mygov/create-a-mygov-account-and-link-it-to-the-ato" target="_blank" rel="noopener noreferrer">Create a myGov account and link it to the ATO</a> （ATO，updated 21 July 2026，checked 2026-11-28）</li><li><a href="https://my.gov.au/en/about/help/mygov-website/help-using-your-account/mygov-sign-in-help" target="_blank" rel="noopener noreferrer">myGov sign in help</a> （myGov，updated 19 November 2026，checked 2026-11-28）</li><li><a href="https://www.ato.gov.au/online-services/online-services-for-individuals-and-sole-traders/double-your-defence-with-myid-and-the-ato-app" target="_blank" rel="noopener noreferrer">Double your defence with myID and the ATO app</a> （ATO，updated 21 July 2026，checked 2026-11-28）</li></ul><p>The items marked “from the site owner’s own use” are what we ran into ourselves; the official pages don’t say them, so treat them as a guide only.</p></div></div>
+<footer class="footer"><div>🎋 Zhu Digital · Melbourne, Victoria</div><div style="margin-top:4px">Personal study notes. General information for learning only, not tax or legal advice. Please check the official websites or ask a registered tax agent.</div></footer>
+<script src="nav-hint.js?v=4" defer></script>
+</body></html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head>
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>登录指南 — 竹 Digital</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap">
+<style>
+:root{--bg:#0D1B2A;--bg2:#0F1F30;--surface:#152233;--surface2:#1A2B3F;--border:rgba(59,130,246,.13);--border2:rgba(59,130,246,.22);--fg:#F1F5F9;--fg2:#94A3B8;--fg3:#475569;--accent:#60A5FA;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#34D399;--green-bg:rgba(52,211,153,.08);--yellow:#FCD34D;--yellow-bg:rgba(252,211,77,.08);--red:#F87171;--red-bg:rgba(248,113,113,.08);--purple:#A78BFA;--purple-bg:rgba(167,139,250,.08);--serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}}
+:root[data-theme="light"]{--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--fg);line-height:1.7}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;background:rgba(13,27,42,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .nav{background:rgba(240,244,250,.93)}}
+:root[data-theme="light"] .nav{background:rgba(240,244,250,.93)}
+.nav-brand{text-decoration:none;color:var(--accent);font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.nav-brand span{color:var(--fg2);font-weight:400;font-size:13px}
+.nav-back{font-size:12px;color:var(--fg3);text-decoration:none;border:1px solid var(--border);padding:6px 14px;border-radius:20px;transition:color .2s,border-color .2s}
+.nav-back:hover{color:var(--accent);border-color:var(--accent)}
+.hero{max-width:760px;margin:0 auto;padding:56px 24px 40px}
+.breadcrumb{font-size:12px;color:var(--fg3);margin-bottom:20px}
+.breadcrumb a{color:var(--fg3);text-decoration:none}
+.breadcrumb a:hover{color:var(--accent)}
+.hero-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-size:clamp(26px,5vw,42px);line-height:1.2;text-wrap:balance;margin-bottom:16px}
+.hero-sub{font-size:15px;color:var(--fg2);line-height:1.8;max-width:580px;margin-bottom:28px}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap}
+.meta-pill{font-size:11px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:5px 14px;color:var(--fg2)}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px 56px}
+.section-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
+.section-title{font-family:var(--serif);font-size:clamp(20px,3.5vw,30px);text-wrap:balance;margin-bottom:8px}
+.section-sub{font-size:14px;color:var(--fg2);line-height:1.8;margin-bottom:32px}
+.divider{border:none;border-top:1px solid var(--border);margin:0 0 48px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:40px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 16px}
+.stat-val{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;margin-bottom:4px}
+.stat-label{font-size:12px;color:var(--fg2);line-height:1.5}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:32px}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+.info-card-icon{font-size:24px;margin-bottom:10px}
+.info-card-title{font-weight:600;font-size:15px;margin-bottom:6px}
+.info-card-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.checklist{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.check-item{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.check-num{width:28px;height:28px;border-radius:50%;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.25);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-variant-numeric:tabular-nums}
+.check-title{font-weight:600;font-size:14px;margin-bottom:4px}
+.check-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.check-link{display:inline-block;margin-top:6px;font-size:12px;color:var(--accent);text-decoration:none}
+.check-link:hover{text-decoration:underline}
+.warn-box{background:rgba(252,211,77,.06);border:1px solid rgba(252,211,77,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:24px}
+.warn-box strong{color:var(--yellow)}
+.good-box{background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:16px}
+.good-box strong{color:var(--green)}
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;min-width:400px}
+thead th{background:var(--surface2);padding:13px 16px;font-size:12px;font-weight:600;color:var(--fg2);text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:13px 16px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+.row-label{font-weight:600;font-size:13px;color:var(--fg2)}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px}
+.chip-green{background:var(--green-bg);color:var(--green)}
+.chip-yellow{background:var(--yellow-bg);color:var(--yellow)}
+.chip-red{background:var(--red-bg);color:var(--red)}
+.cta-strip{background:var(--surface);border-top:1px solid var(--border);padding:40px 24px;text-align:center}
+.cta-strip h2{font-family:var(--serif);font-size:clamp(18px,3vw,26px);margin-bottom:10px}
+.cta-strip p{font-size:14px;color:var(--fg2);margin-bottom:24px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:background .2s}
+.btn-primary:hover{background:var(--blue-lit)}
+.btn-ghost{background:none;color:var(--fg2);padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--border);cursor:pointer;transition:color .2s,border-color .2s}
+.btn-ghost:hover{color:var(--accent);border-color:var(--accent)}
+.footer{text-align:center;padding:28px 24px;font-size:11px;color:var(--fg3);line-height:2}
+.footer a{color:var(--fg3);text-decoration:none}
+.footer a:hover{color:var(--accent)}
+
+.mm{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 18px;margin-bottom:8px}
+.mm-center{text-align:center;margin:0 auto 18px;max-width:520px;background:rgba(96,165,250,.1);border:1px solid var(--border2);border-radius:14px;padding:14px 18px}
+.mm-center b{display:block;font-family:var(--serif);font-size:20px;color:var(--accent);margin-bottom:2px}
+.mm-center span{font-size:13px;color:var(--fg2)}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mm-branch{border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 12px 12px 0;padding:12px 14px;min-width:0}
+.mm-branch h3{font-size:14px;margin-bottom:6px}
+.mm-branch ul{list-style:none;font-size:12.5px;color:var(--fg2);line-height:1.65}
+.mm-branch li{padding-left:14px;position:relative;margin:2px 0}
+.mm-branch li::before{content:"›";position:absolute;left:2px;color:var(--accent)}
+.b1{border-color:#60A5FA}.b2{border-color:#34D399}.b3{border-color:#FCD34D}.b4{border-color:#F87171}.b5{border-color:#A78BFA}.b6{border-color:#22D3EE}
+.src-list{font-size:13px;color:var(--fg2);line-height:1.9;margin-top:6px}
+.src-list a{color:var(--accent);text-decoration:none}
+.src-list a:hover{text-decoration:underline}
+.term{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:6px 16px;font-size:13px;line-height:1.7}
+.term dt{font-weight:600;color:var(--accent)}
+.term dd{color:var(--fg2)}
+@media(max-width:520px){.term{grid-template-columns:1fr}.term dt{margin-top:8px}}
+.gl-entry{background:var(--surface);color:var(--fg);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin:0 0 14px;scroll-margin-top:84px}.gl-entry:target{border-color:var(--accent);box-shadow:0 0 0 3px var(--border2)}.gl-entry h3{margin:0 0 4px;font-size:18px}.gl-en{font-size:13px;color:var(--fg2);margin:0 0 8px}.gl-entry p{margin:0 0 8px;line-height:1.7;color:var(--fg2)}.gl-entry h3{color:var(--fg)}.gl-src{font-size:13px}.gl-src a{color:var(--accent)}.gl-chip{display:inline-block;margin:2px 6px 2px 0;padding:2px 10px;border:1px solid var(--border2);border-radius:999px;font-size:13px;color:var(--accent);text-decoration:none}.gl-rel{font-size:14px}.gl-bar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}.gl-bar input{flex:1 1 220px;min-width:0;padding:10px 14px;border-radius:10px;border:1px solid var(--border2);background:var(--surface);color:var(--fg);font:inherit}.gl-bar button{padding:8px 14px;border-radius:999px;border:1px solid var(--border2);background:transparent;color:var(--fg2);font:inherit;cursor:pointer}.gl-bar button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}.gl-h{margin:26px 0 10px;font-size:15px;color:var(--fg2);letter-spacing:.04em}.gl-none{display:none;color:var(--fg2)}.gl{color:inherit;border-bottom:1px dotted var(--accent);text-decoration:none}
+.gl-idx{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.gl-idx a,.gl-idx span{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;border:1px solid var(--border2);font-size:14px;font-weight:600;text-decoration:none}.gl-idx a{color:var(--accent);background:var(--surface)}.gl-idx a.dim{opacity:.35}.gl-idx span.off{color:var(--fg2);opacity:.3;border-style:dashed}.gl-note{margin:0 0 16px;color:var(--fg2);font-size:14px}.gl-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;scroll-margin-top:84px;font-size:22px;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:4px;letter-spacing:0}.gl-top{font-size:12px;font-weight:400;color:var(--fg2);text-decoration:none}
+.tl-meta{font-size:13px;color:var(--fg2);margin:0 0 8px}.tl-meta span{display:inline-block;margin:0 14px 4px 0}.tl-note{font-size:14px;color:var(--fg2);background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:0 0 10px}.tl-btn{display:inline-block;padding:9px 16px;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:600;text-decoration:none;margin:2px 8px 2px 0}.tl-tag{display:inline-block;font-size:12px;padding:1px 10px;border:1px solid var(--border2);border-radius:999px;color:var(--accent);margin-left:8px;vertical-align:middle;font-weight:400}.tl-box{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:14px 18px;margin:0 0 18px;color:var(--fg2);line-height:1.7}.tl-box b{color:var(--fg)}.tl-click{background:var(--bg);border:1px solid var(--border2);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin:0 0 10px;line-height:1.7}.tl-login{font-size:14px;color:var(--fg2);margin:0 0 8px}.tl-login a{color:var(--accent)}
+.lg-list{margin:8px 0 0;padding-left:1.3em}.lg-list li{margin:6px 0}.lg-warn{border-left:4px solid var(--accent);padding:10px 14px;background:var(--bg);border-radius:10px;margin:8px 0}.lg-exp{font-size:12px;border:1px solid var(--border2);border-radius:999px;padding:1px 9px;color:var(--accent);margin-right:6px;white-space:nowrap}.lg-tbl{width:100%;border-collapse:collapse;font-size:14px}.lg-tbl th,.lg-tbl td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}.lg-wrap{overflow-x:auto}
+</style>
+</head><body>
+<nav class="nav"><a href="consultant_cn.html" class="nav-brand">🎋 竹 Digital <span>· 学习笔记</span></a><a href="toolbox.html" class="nav-back">← 工具箱</a></nav>
+<div class="hero"><div class="breadcrumb"><a href="consultant_cn.html">学习笔记</a> › 登录指南</div>
+<div class="hero-eyebrow">登录指南</div>
+<h1>第一次登录 ATO 和 myGov？<br>跟着走，不迷路</h1>
+<p class="hero-sub">只讲一条最简单的路，和最容易踩的坑。</p></div>
+<div class="wrap"><div class="tl-box"><b>这不是 myGov 或 ATO 的官方网站，也没有关联。</b>这是个人学习笔记：只写官方公开页面上写的，和我们自己使用时遇到的。<b>请只在 my.gov.au 登录，不要把用户名、密码或验证码输进任何别的网站，也不要发给任何人，包括这个网站。</b></div><div class="gl-entry"><h3>① 先记下这 4 样（最重要）</h3>注册时就记下来，存到只有你自己能看到的地方（手机里的密码管理器，或写在纸上放好）。<ul class="lg-list"><li><b>用户名</b>。忘了就点登录页上的 “Forgot username”。</li><li><b>注册用的是哪个邮箱</b>。忘记的用户名会发到那个邮箱，所以要记得是哪一个。</li><li><b>密码提示的问题和答案</b>。账号需要恢复时，会被问到。</li><li><b>登录用的手机号</b>。</li></ul><p><span class="lg-exp">站长的实际使用经验</span> 特别是用户名和密码老是忘的人，务必把密码提示的问题和答案记好。</p></div><div class="gl-entry"><h3>② 最简单的一条路</h3>给第一次用的人。一共 4 步，每一步都只做一件事。<ol class="lg-list"><li>去 my.gov.au 建一个 myGov 账号。用只有你自己能收到的邮箱，登录方式选<b>短信验证码</b>（发到澳洲手机号）。</li><li>登录 myGov，按提示<b>链接 ATO</b>。</li><li>填个人资料，再回答几个确认你是本人的问题。</li><li>手机下载 <b>ATO app</b>，按 App 里的提示使用（ATO 页面写：下载后要注册你的设备并开启推送通知）。</li></ol><p><span class="lg-exp">官方页面写的</span> ATO 页面写，把 ATO 链接到 myGov 时，登录方式有 4 种可选：myID（页面推荐）、passkey、验证器 App、短信验证码。我们建议短信验证码，因为最简单。</p></div><div class="gl-entry"><h3>③ 登录方式怎么选</h3><div class="lg-wrap"><table class="lg-tbl"><tr><th>登录方式</th><th>对新手</th></tr><tr><td>短信验证码</td><td>最简单，有澳洲手机号就行。</td></tr><tr><td>myID（Digital ID）</td><td>官方推荐，但要准备很多资料，一处答不上来就进不去。我们的经验是避开。</td></tr><tr><td>Passkey</td><td>不是必须的。用 iPhone 又习惯刷脸的话，可能最省事（见 ④）。</td></tr><tr><td>验证器 App</td><td>没有澳洲手机号、人在海外或信号差时用。</td></tr></table></div><div class="lg-warn">⚠️ <b>不要只用 “Answer a secret question”（回答秘密问题）当登录方式。</b>ATO 页面写，改成只用它，myGov 会和 ATO 断开。</div></div><div class="gl-entry"><h3>④ 避坑清单</h3><p><span class="lg-exp">站长的实际使用经验</span></p><ul class="lg-list"><li><b>手机刷脸最快，但设置之后，马上检查密码登录还在不在。</b>我们遇到过：在手机上设了刷脸（passcode）以后，密码登录这个选项被自动去掉了，之后想在电脑上网页登录就很麻烦。到 myGov 账号里的 “Sign in settings”（登录设置）看。</li><li><b>不要把密码登录删掉。</b>它是以后在网上自己改密码的关键。</li><li><b>恢复账号时，可能被要求加一层双重保护。</b>我们选了 passkey；passkey 又有两个选项，选带 <b>iPhone</b> 的那个，用手机扫一下，用脸识别。另一个选项我们进去就懵了，没有选。</li><li><b>避开 Digital ID。</b>它要你上传一堆文件、回答很多细节，一处答不出来就卡住了。</li><li><b>别连续点重发验证码。</b>试太多次，账号可能被暂时限制（这一条我们没在官方页面核对到，稳妥起见）。</li><li><b>手机上有些事做不了，要换电脑。</b>具体是哪些，我们还没有逐项核对。</li></ul></div><div class="gl-entry"><h3>⑤ 登录卡住了怎么办</h3><p><span class="lg-exp">官方页面写的</span> 下面是 myGov 登录帮助页（2026 年 11 月 19 日更新）写的。</p><ul class="lg-list"><li><b>忘了用户名：</b>点 “Forgot username”，会发到你注册时用的邮箱。（这一条是我们的经验。）</li><li><b>忘了密码：</b>点 “Forgot password” → 输入登录信息 → 选择用邮箱还是短信收验证码 → 输入验证码 → 设置新密码。</li><li><b>收不到验证码：</b>检查手机信号、是否开了飞行模式、手机存储是否满了；查邮箱的垃圾箱和被拦截文件夹；重启手机，必要时更新系统。</li><li><b>邮箱和手机号都收不到：</b>myGov 发现异常登录活动时，会把邮箱和手机号暂时关掉不能当用户名。这时用 myGov 的<b>唯一用户名</b>（两个字母加六个数字）和你现在的密码登录。</li><li><b>秘密问题答不出来：</b>可以用 Digital ID（如果之前连接过）、passkey（如果之前创建过）或 myGov app 登录。</li><li><b>账号被锁：</b>页面写，要新建一个 myGov 账号，再重新链接各项服务；想继续用旧邮箱，要联系 myGov helpdesk。账号没被锁，可以用 Digital ID 恢复。</li></ul><p>还是不行：去 <a href="https://my.gov.au/en/about/help/contact" target="_blank" rel="noopener noreferrer">myGov 联系页</a>，找 myGov helpdesk。电话和服务时间请在页面上看。</p><p>联系前先准备好：用户名（找得到的话）、注册用的邮箱和手机号、你记得的密码和密码提示的答案。先别新建账号，让 helpdesk 先看你的账号是什么状态。</p></div><div class="gl-entry"><h3>来源和核对日期</h3><ul class="lg-list"><li><a href="https://www.ato.gov.au/online-services/online-services-for-individuals-and-sole-traders/ato-online-services-and-mygov/create-a-mygov-account-and-link-it-to-the-ato" target="_blank" rel="noopener noreferrer">Create a myGov account and link it to the ATO</a> （ATO，页面更新 21 July 2026，核对于 2026-11-28）</li><li><a href="https://my.gov.au/en/about/help/mygov-website/help-using-your-account/mygov-sign-in-help" target="_blank" rel="noopener noreferrer">myGov sign in help</a> （myGov，页面更新 19 November 2026，核对于 2026-11-28）</li><li><a href="https://www.ato.gov.au/online-services/online-services-for-individuals-and-sole-traders/double-your-defence-with-myid-and-the-ato-app" target="_blank" rel="noopener noreferrer">Double your defence with myID and the ATO app</a> （ATO，页面更新 21 July 2026，核对于 2026-11-28）</li></ul><p>“站长的实际使用经验”那几条，是我们自己使用时遇到的，官方页面没有写，请当作参考。</p></div></div>
+<footer class="footer"><div>🎋 竹 Digital · 墨尔本，维多利亚州</div><div style="margin-top:4px">个人学习笔记，仅供学习的一般信息，不是税务或法律建议。请以官方网站为准，或咨询注册税务代理。</div></footer>
+<script src="nav-hint.js?v=4" defer></script>
+</body></html>
