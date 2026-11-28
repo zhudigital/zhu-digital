@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Individual tax deductions — Zhu Digital</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap">
+<style>
+:root{--bg:#0D1B2A;--bg2:#0F1F30;--surface:#152233;--surface2:#1A2B3F;--border:rgba(59,130,246,.13);--border2:rgba(59,130,246,.22);--fg:#F1F5F9;--fg2:#94A3B8;--fg3:#475569;--accent:#60A5FA;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#34D399;--green-bg:rgba(52,211,153,.08);--yellow:#FCD34D;--yellow-bg:rgba(252,211,77,.08);--red:#F87171;--red-bg:rgba(248,113,113,.08);--purple:#A78BFA;--purple-bg:rgba(167,139,250,.08);--serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}}
+:root[data-theme="light"]{--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--fg);line-height:1.7}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;background:rgba(13,27,42,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .nav{background:rgba(240,244,250,.93)}}
+:root[data-theme="light"] .nav{background:rgba(240,244,250,.93)}
+.nav-brand{text-decoration:none;color:var(--accent);font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.nav-brand span{color:var(--fg2);font-weight:400;font-size:13px}
+.nav-back{font-size:12px;color:var(--fg3);text-decoration:none;border:1px solid var(--border);padding:6px 14px;border-radius:20px;transition:color .2s,border-color .2s}
+.nav-back:hover{color:var(--accent);border-color:var(--accent)}
+.hero{max-width:760px;margin:0 auto;padding:56px 24px 40px}
+.breadcrumb{font-size:12px;color:var(--fg3);margin-bottom:20px}
+.breadcrumb a{color:var(--fg3);text-decoration:none}
+.breadcrumb a:hover{color:var(--accent)}
+.hero-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-size:clamp(26px,5vw,42px);line-height:1.2;text-wrap:balance;margin-bottom:16px}
+.hero-sub{font-size:15px;color:var(--fg2);line-height:1.8;max-width:580px;margin-bottom:28px}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap}
+.meta-pill{font-size:11px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:5px 14px;color:var(--fg2)}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px 56px}
+.section-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
+.section-title{font-family:var(--serif);font-size:clamp(20px,3.5vw,30px);text-wrap:balance;margin-bottom:8px}
+.section-sub{font-size:14px;color:var(--fg2);line-height:1.8;margin-bottom:32px}
+.divider{border:none;border-top:1px solid var(--border);margin:0 0 48px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:40px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 16px}
+.stat-val{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;margin-bottom:4px}
+.stat-label{font-size:12px;color:var(--fg2);line-height:1.5}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:32px}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+.info-card-icon{font-size:24px;margin-bottom:10px}
+.info-card-title{font-weight:600;font-size:15px;margin-bottom:6px}
+.info-card-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.checklist{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.check-item{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.check-num{width:28px;height:28px;border-radius:50%;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.25);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-variant-numeric:tabular-nums}
+.check-title{font-weight:600;font-size:14px;margin-bottom:4px}
+.check-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.check-link{display:inline-block;margin-top:6px;font-size:12px;color:var(--accent);text-decoration:none}
+.check-link:hover{text-decoration:underline}
+.warn-box{background:rgba(252,211,77,.06);border:1px solid rgba(252,211,77,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:24px}
+.warn-box strong{color:var(--yellow)}
+.good-box{background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:16px}
+.good-box strong{color:var(--green)}
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;min-width:400px}
+thead th{background:var(--surface2);padding:13px 16px;font-size:12px;font-weight:600;color:var(--fg2);text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:13px 16px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+.row-label{font-weight:600;font-size:13px;color:var(--fg2)}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px}
+.chip-green{background:var(--green-bg);color:var(--green)}
+.chip-yellow{background:var(--yellow-bg);color:var(--yellow)}
+.chip-red{background:var(--red-bg);color:var(--red)}
+.cta-strip{background:var(--surface);border-top:1px solid var(--border);padding:40px 24px;text-align:center}
+.cta-strip h2{font-family:var(--serif);font-size:clamp(18px,3vw,26px);margin-bottom:10px}
+.cta-strip p{font-size:14px;color:var(--fg2);margin-bottom:24px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:background .2s}
+.btn-primary:hover{background:var(--blue-lit)}
+.btn-ghost{background:none;color:var(--fg2);padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--border);cursor:pointer;transition:color .2s,border-color .2s}
+.btn-ghost:hover{color:var(--accent);border-color:var(--accent)}
+.footer{text-align:center;padding:28px 24px;font-size:11px;color:var(--fg3);line-height:2}
+.footer a{color:var(--fg3);text-decoration:none}
+.footer a:hover{color:var(--accent)}
+
+.mm{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 18px;margin-bottom:8px}
+.mm-center{text-align:center;margin:0 auto 18px;max-width:520px;background:rgba(96,165,250,.1);border:1px solid var(--border2);border-radius:14px;padding:14px 18px}
+.mm-center b{display:block;font-family:var(--serif);font-size:20px;color:var(--accent);margin-bottom:2px}
+.mm-center span{font-size:13px;color:var(--fg2)}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mm-branch{border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 12px 12px 0;padding:12px 14px;min-width:0}
+.mm-branch h3{font-size:14px;margin-bottom:6px}
+.mm-branch ul{list-style:none;font-size:12.5px;color:var(--fg2);line-height:1.65}
+.mm-branch li{padding-left:14px;position:relative;margin:2px 0}
+.mm-branch li::before{content:"›";position:absolute;left:2px;color:var(--accent)}
+.b1{border-color:#60A5FA}.b2{border-color:#34D399}.b3{border-color:#FCD34D}.b4{border-color:#F87171}.b5{border-color:#A78BFA}.b6{border-color:#22D3EE}
+.src-list{font-size:13px;color:var(--fg2);line-height:1.9;margin-top:6px}
+.src-list a{color:var(--accent);text-decoration:none}
+.src-list a:hover{text-decoration:underline}
+.term{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:6px 16px;font-size:13px;line-height:1.7}
+.term dt{font-weight:600;color:var(--accent)}
+.term dd{color:var(--fg2)}
+@media(max-width:520px){.term{grid-template-columns:1fr}.term dt{margin-top:8px}}
+.gl{color:inherit;border-bottom:1px dotted var(--accent);text-decoration:none}.gl:hover{color:var(--accent)}
+@media(max-width:600px){.table-wrap table,.table-wrap thead,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;width:100%}.table-wrap thead{display:none}.table-wrap tr{padding:10px 0;border-bottom:1px solid var(--border)}.table-wrap tr:last-child{border-bottom:none}.table-wrap td{padding:2px 14px;border:none}.table-wrap td.row-label{font-weight:700;padding-bottom:4px}}
+</style>
+</head><body>
+<nav class="nav">
+  <a href="consultant_en.html" class="nav-brand">🎋 Zhu Digital <span>· Study Notes</span></a>
+  <a href="consultant_en.html" class="nav-back">← Back</a>
+</nav>
+
+<div class="hero">
+  <div class="breadcrumb"><a href="consultant_en.html">Study Notes</a> › 个人税务抵扣</div>
+  <div class="hero-eyebrow">Individuals · Tax Deductions</div>
+  <h1>Individual tax deductions:<br>what you can claim and what to keep</h1>
+  <p class="hero-sub">A tax deduction means some money you spent to earn income can, if it qualifies, be taken off your taxable income so you pay a little less tax. This page explains in plain English what you can claim, what records to keep, how working from home and car claims work, and the new standard deduction from 2026–27.</p>
+  <div class="hero-meta"><span class="meta-pill">📝 Personal study notes — verify against the official source</span><span class="meta-pill">🕐 8 min read</span><span class="meta-pill">✅ Checked against the ATO: 28 Nov 2026</span></div>
+</div>
+
+<div class="wrap">
+  <p class="section-label">Mind map</p>
+  <h2 class="section-title">Individual tax deductions on one page</h2>
+  <p class="section-sub">Start here; each part is explained below.</p>
+<div class="mm"><div class="mm-center"><b>Individual tax deductions</b><span>Money you spent on work can, if it qualifies, be taken off your taxable income</span></div><div class="mm-grid"><div class="mm-branch b1"><h3>1. Three rules</h3><ul><li>You paid, not reimbursed</li><li>Directly related to earning income</li><li>You have a record to prove it</li></ul></div><div class="mm-branch b2"><h3>2. Records</h3><ul><li>Total $300 or less: records of how you worked it out</li><li>Over $300: written evidence</li><li>Usually keep 5 years</li></ul></div><div class="mm-branch b3"><h3>3. Working from home</h3><ul><li>Fixed rate: 70 cents/hour</li><li>Real hours records</li><li>Desks, computers claimed separately</li></ul></div><div class="mm-branch b4"><h3>4. Car</h3><ul><li>88 cents per km</li><li>Up to 5,000 km</li><li>Home to work usually not claimable</li></ul></div><div class="mm-branch b5"><h3>5. Small items</h3><ul><li>$300 or less: usually claimed in full that year</li><li>Over $300: spread over years</li></ul></div><div class="mm-branch b6"><h3>6. New from 2026–27</h3><ul><li>Standard deduction up to $1,000</li><li>Automatic, no records</li><li>Not for 2025–26 returns</li></ul></div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Key numbers</p>
+  <h2 class="section-title">Deductions at a glance</h2>
+  <p class="section-sub">Source: ATO · checked 2026-11-28</p>
+<div class="stats"><div class="stat"><div class="stat-val" style="color:var(--accent);font-size:20px">3 rules</div><div class="stat-label">Golden rules: you paid,<br>related, records</div></div><div class="stat"><div class="stat-val" style="color:var(--green)">$300</div><div class="stat-label">Total at or below: no receipts,<br>but records of the calculation</div></div><div class="stat"><div class="stat-val" style="color:var(--yellow)">70c</div><div class="stat-label">Working from home per hour<br>(2024–25 and 2025–26)</div></div><div class="stat"><div class="stat-val" style="color:var(--purple)">88c</div><div class="stat-label">Car per km, up to 5,000 km<br>(2025–26)</div></div><div class="stat"><div class="stat-val" style="color:var(--red)">5 years</div><div class="stat-label">How long to keep records,<br>from when you lodge</div></div><div class="stat"><div class="stat-val" style="color:var(--accent);font-size:20px">$1,000</div><div class="stat-label">Standard deduction from 2026–27<br>(up to)</div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Plain English</p>
+  <h2 class="section-title">What is a tax deduction?</h2>
+  <p class="section-sub">Four sentences.</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">🧾</div><div class="info-card-title">In one line</div><div class="info-card-body">A <a class="gl" href="glossary-en.html#deduction">tax deduction</a> means some money you spent to earn income can be taken off your income, so your taxable income is lower and you pay a little less tax.</div></div><div class="info-card"><div class="info-card-icon">✅</div><div class="info-card-title">Three rules</div><div class="info-card-body">The ATO says: 1) you paid for it yourself and weren't reimbursed; 2) it directly relates to earning your income; 3) you have a record to prove it, such as a receipt. All three must be met.</div></div><div class="info-card"><div class="info-card-icon">🧮</div><div class="info-card-title">It reduces income, not tax directly</div><div class="info-card-body">A deduction reduces your taxable income. How much tax that saves depends on your tax rate.</div></div><div class="info-card"><div class="info-card-icon">📅</div><div class="info-card-title">Which year, which rules</div><div class="info-card-body">For 2025–26 returns, the rules on this page apply. From 1 July 2026 (the 2026–27 year) there is a new standard deduction, explained separately below.</div></div></div><div class="warn-box"><strong>⚠️ Page dates:</strong>The deductions page was updated 13 July 2026, working from home 8 June 2026, car expenses 30 May 2026, and the standard deduction page 2 November 2026. This page covers work-related expenses only; donations, income protection insurance and other categories will be added over time.</div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Three rules</p>
+  <h2 class="section-title">Which money can you deduct?</h2>
+  <p class="section-sub">Per the ATO; all three must be met.</p>
+<div class="checklist"><div class="check-item"><div class="check-num">1</div><div><div class="check-title">You paid for it yourself and weren't reimbursed</div><div class="check-body">Amounts your employer reimbursed, or someone else paid for you, can't be claimed.</div><a href="https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2026/deductions/claiming-deductions" target="_blank" class="check-link">→ ATO: Claiming deductions (2026 return)</a></div></div><div class="check-item"><div class="check-num">2</div><div><div class="check-title">It directly relates to earning your income</div><div class="check-body">Only the work-related part counts. If a car is used partly for work and partly privately, claim only the work part.</div></div></div><div class="check-item"><div class="check-num">3</div><div><div class="check-title">You have a record to prove it</div><div class="check-body">Usually a receipt or invoice; for travel or working from home, also logs, diaries or calculations. You don't send them with your return, but you must keep them in case you're asked.</div></div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Records</p>
+  <h2 class="section-title">How much record-keeping?</h2>
+  <p class="section-sub">Rules for the 2025–26 return (ATO, updated 13 July 2026).</p>
+<div class="table-wrap"><table><thead><tr><th>Situation</th><th>What the ATO page says</th></tr></thead><tbody><tr><td class="row-label">Total work expenses $300 or less</td><td>You don't need receipts or invoices, but you need records showing how you worked out the claim, such as calendar entries or a spreadsheet</td></tr><tr><td class="row-label">Total over $300</td><td>You need written evidence (a receipt or invoice) that proves the <b>full</b> amount, not just the amount over $300</td></tr><tr><td class="row-label">Not counted toward the $300</td><td>Car expenses, meal allowance expenses, award transport payment expenses and travel allowance expenses are not counted and have their own evidence rules</td></tr><tr><td class="row-label">How long to keep</td><td>Generally 5 years from when you lodge; paper or electronic</td></tr></tbody></table></div><div class="warn-box"><strong>⚠️ Change from 1 July 2026:</strong>The ATO standard deduction page says that from 1 July 2026 the $300 limit, the $150 laundry limit and the award transport exemption no longer apply. See “New from 2026–27” below.</div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Working from home</p>
+  <h2 class="section-title">How do you claim working from home?</h2>
+  <p class="section-sub">Fixed rate method (ATO, updated 8 June 2026).</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">⏱️</div><div class="info-card-title">70 cents an hour</div><div class="info-card-body">For 2024–25 and 2025–26: 70 cents for each hour you work from home. Deduction = hours × 70 cents. (2022–23 and 2023–24 was 67 cents.)</div></div><div class="info-card"><div class="info-card-icon">📦</div><div class="info-card-title">The 70 cents already includes</div><div class="info-card-body">Home and mobile internet and data, mobile and home phone use, electricity and gas for heating, cooling and lighting, stationery and computer consumables. You can't claim these again separately.</div></div><div class="info-card"><div class="info-card-icon">🪑</div><div class="info-card-title">Claimed separately</div><div class="info-card-body">Work desks, chairs and computers are claimed separately as decline in value, along with repairs and maintenance. In limited cases with a dedicated home office, occupancy expenses (such as rent or mortgage interest) and cleaning may also be claimed.</div></div><div class="info-card"><div class="info-card-icon">📝</div><div class="info-card-title">Records</div><div class="info-card-body">You need a record of your <b>actual hours</b> worked from home for the <b>whole income year</b> (timesheet, roster or diary). The ATO says an estimate of hours won't be acceptable. Also keep at least one record for each expense type the rate covers, such as one quarterly electricity bill and one stationery receipt.</div></div></div><div class="warn-box"><strong>⚠️ Common mistake:</strong>Estimating the hours. The ATO wants actual records.</div><p style="margin:14px 0 0;color:var(--fg2);font-size:14px">Want to work it out? See the <a href="toolbox-en.html#home-office" style="color:var(--accent)">Home office expenses calculator in the toolbox</a>.</p>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Car</p>
+  <h2 class="section-title">Using your own car for work</h2>
+  <p class="section-sub">Cents per kilometre method (ATO 2026 return, D1 page, updated 30 May 2026).</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">🚗</div><div class="info-card-title">88 cents a kilometre</div><div class="info-card-body">For 2025–26: 88 cents per work-related kilometre, up to 5,000 km, so at most $4,400 per car (5,000 × $0.88).</div></div><div class="info-card"><div class="info-card-icon">🧾</div><div class="info-card-title">Covers all car costs</div><div class="info-card-body">The rate includes decline in value and all other car expenses, so you can't claim other car costs on top.</div></div><div class="info-card"><div class="info-card-icon">🚫</div><div class="info-card-title">What you can't claim</div><div class="info-card-body">Normal trips between home and your regular place of work (with limited exceptions, such as where home is a base of employment); the private part of car use; motorcycles and vehicles carrying one tonne or more or nine or more passengers are not part of this item and are claimed at D2.</div></div><div class="info-card"><div class="info-card-icon">📝</div><div class="info-card-title">Records</div><div class="info-card-body">No receipts needed for this method, but you need a record of how you worked out your work kilometres, such as diary entries or a record-keeping app. The alternative logbook method needs a continuous 12-week logbook and odometer readings, plus written evidence for most expenses.</div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Small items</p>
+  <h2 class="section-title">Buying something: all at once or over years?</h2>
+  <p class="section-sub">The ATO's rule is simple.</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">💵</div><div class="info-card-title">$300 or less</div><div class="info-card-body">Generally you can claim the full cost in the year you buy it.</div></div><div class="info-card"><div class="info-card-icon">📆</div><div class="info-card-title">Over $300</div><div class="info-card-body">Generally claimed as decline in value, spread over the item's effective life.</div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">New from 2026–27</p>
+  <h2 class="section-title">The new standard deduction</h2>
+  <p class="section-sub">Big news, so it gets its own section.</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">🆕</div><div class="info-card-title">What it is</div><div class="info-card-body">A standard deduction of up to $1,000 for work-related expenses. The ATO says it applies without needing to have spent the money or kept records, and is capped at your assessable labour income.</div></div><div class="info-card"><div class="info-card-icon">📅</div><div class="info-card-title">From which year</div><div class="info-card-body">The 2026–27 income year, from 1 July 2026. The ATO says clearly: <b>it doesn't apply to your 2025–26 tax return</b> (not available for Tax Time 2025–26).</div></div><div class="info-card"><div class="info-card-icon">👤</div><div class="info-card-title">Who</div><div class="info-card-body">Individuals who are Australian residents for tax and earn assessable labour income (such as wages, director fees, office holder payments, parental leave pay). It doesn't apply if you only earn other income, such as dividends or business income.</div></div><div class="info-card"><div class="info-card-icon">⚙️</div><div class="info-card-title">How you get it</div><div class="info-card-body">The ATO says it applies automatically when you're eligible and you don't need to do anything. It reduces taxable income; it isn't a tax offset or rebate.</div></div></div><div class="warn-box"><strong>⚠️ If you also claim actual expenses:</strong>The ATO page says that if you don't claim eligible work-related expenses you receive the full standard deduction; if you do claim them, the standard deduction is reduced dollar for dollar, potentially to nil. Union fees and professional association memberships don't reduce it. <b>How the two fit together in detail is covered in the ATO's guidance (LCR 2026/D5), which is currently a draft; please rely on the ATO's final guidance.</b></div><div class="good-box"><strong>Legal status:</strong>The <em>Treasury Laws Amendment (Tax Reform No. 1) Act 2026</em> (No. 49 of 2026, dated 26 June 2026 on the Federal Register of Legislation) includes Schedule 4, titled “Standard deduction for work-related expenses”. The $1,000 amount and the 2026–27 start are as the ATO page states.<br><a href="https://www.legislation.gov.au/C2026A00049" target="_blank">Federal Register of Legislation: the Act</a></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Common mix-ups</p>
+  <h2 class="section-title">Easy things to get wrong</h2>
+  <p class="section-sub">Each point follows the ATO page's wording.</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“I can claim the $1,000 on my 2025–26 return”</div><div class="info-card-body">No. The ATO says the standard deduction doesn't apply to 2025–26 returns; it starts in 2026–27.</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“No receipt, so I can claim whatever I like”</div><div class="info-card-body">Only if your total is $300 or less, and you still need records of how you worked it out. Over $300 needs written evidence for the whole amount.</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“Working from home, I'll estimate my hours”</div><div class="info-card-body">The ATO says an estimate of hours won't be acceptable; you need actual records.</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“On top of the 70 cents I can claim my internet and electricity”</div><div class="info-card-body">The 70 cents already includes internet and data, phone, electricity and gas, stationery and consumables. No second claim.</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“I drive to work every day, so every kilometre counts”</div><div class="info-card-body">Normal trips between home and your regular workplace generally can't be claimed; only work-related trips count.</div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Words you'll see</p>
+  <h2 class="section-title">Plain-English glossary</h2>
+  <p class="section-sub">ATO terms, explained simply.</p>
+<dl class="term"><dt><a class="gl" href="glossary-en.html#deduction">Tax deduction</a></dt><dd>Money spent to earn income that qualifies to be taken off taxable income.</dd><dt><a class="gl" href="glossary-en.html#work-related-expenses">Work-related expenses</a></dt><dd>What an employee spends on work, not reimbursed; it must meet the three rules to be claimed.</dd><dt><a class="gl" href="glossary-en.html#decline-in-value">Decline in value</a></dt><dd>As an item wears out its value falls; the ATO lets you claim that part over the years.</dd><dt><a class="gl" href="glossary-en.html#fixed-rate-method">Fixed rate method</a></dt><dd>One way to claim working from home: hours worked from home × a fixed rate (now 70 cents).</dd><dt><a class="gl" href="glossary-en.html#cents-per-km">Cents per kilometre method</a></dt><dd>One way to claim using your own car for work trips: work kilometres × a fixed rate (88 cents in 2025–26), up to 5,000 km.</dd><dt><a class="gl" href="glossary-en.html#standard-deduction">Standard deduction</a></dt><dd>The up to $1,000 work-related expense deduction from 2026–27, which the ATO says applies automatically.</dd></dl>
+</div>
+
+
+<div class="cta-strip">
+  <h2>Official sources</h2>
+  <p class="src-list">
+    <a href="https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2026/deductions/claiming-deductions" target="_blank">ATO — myTax 2026: Claiming deductions</a><br><a href="https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/standard-deduction-for-work-related-expenses" target="_blank">ATO — Standard deduction for work-related expenses</a><br><a href="https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/working-from-home-expenses/fixed-rate-method" target="_blank">ATO — Fixed rate method (working from home)</a><br><a href="https://www.ato.gov.au/forms-and-instructions/tax-return-for-individuals-2026/deduction-questions-d1-d10-individual-tax-return-2026/d1-work-related-car-expenses-2026" target="_blank">ATO — D1 Work-related car expenses 2026</a><br><a href="https://www.legislation.gov.au/C2026A00049" target="_blank">Federal Register of Legislation — Treasury Laws Amendment (Tax Reform No. 1) Act 2026</a><br><span style="opacity:.8">Tools (not sources): <a href="https://www.ato.gov.au/calculators-and-tools/home-office-expenses-calculator" target="_blank">ATO Home office expenses calculator</a> · <a href="https://www.ato.gov.au/online-services/online-services-for-individuals-and-sole-traders/ato-app/using-mydeductions/mydeductions" target="_blank">myDeductions (ATO app)</a></span>
+  </p>
+  <div class="cta-btns" style="margin-top:20px">
+    <a href="consultant_en.html" class="btn-primary">← All study notes</a>
+    <a href="consultant_en.html#chat" class="btn-ghost">Ask Xiao Zhu →</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div>🎋 Zhu Digital · Melbourne, Victoria</div>
+  <div style="margin-top:4px">Source: ATO — individual tax deductions · checked 28 Nov 2026 · Personal study notes. General information for learning only, not tax or legal advice. Please check ato.gov.au or ask a registered tax agent.</div>
+</footer>
+<script src="nav-hint.js?v=4" defer></script>
+</body></html>

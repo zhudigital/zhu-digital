@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head>
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>个人税务抵扣 — 竹 Digital</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap">
+<style>
+:root{--bg:#0D1B2A;--bg2:#0F1F30;--surface:#152233;--surface2:#1A2B3F;--border:rgba(59,130,246,.13);--border2:rgba(59,130,246,.22);--fg:#F1F5F9;--fg2:#94A3B8;--fg3:#475569;--accent:#60A5FA;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#34D399;--green-bg:rgba(52,211,153,.08);--yellow:#FCD34D;--yellow-bg:rgba(252,211,77,.08);--red:#F87171;--red-bg:rgba(248,113,113,.08);--purple:#A78BFA;--purple-bg:rgba(167,139,250,.08);--serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}}
+:root[data-theme="light"]{--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--fg);line-height:1.7}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;background:rgba(13,27,42,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .nav{background:rgba(240,244,250,.93)}}
+:root[data-theme="light"] .nav{background:rgba(240,244,250,.93)}
+.nav-brand{text-decoration:none;color:var(--accent);font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.nav-brand span{color:var(--fg2);font-weight:400;font-size:13px}
+.nav-back{font-size:12px;color:var(--fg3);text-decoration:none;border:1px solid var(--border);padding:6px 14px;border-radius:20px;transition:color .2s,border-color .2s}
+.nav-back:hover{color:var(--accent);border-color:var(--accent)}
+.hero{max-width:760px;margin:0 auto;padding:56px 24px 40px}
+.breadcrumb{font-size:12px;color:var(--fg3);margin-bottom:20px}
+.breadcrumb a{color:var(--fg3);text-decoration:none}
+.breadcrumb a:hover{color:var(--accent)}
+.hero-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-size:clamp(26px,5vw,42px);line-height:1.2;text-wrap:balance;margin-bottom:16px}
+.hero-sub{font-size:15px;color:var(--fg2);line-height:1.8;max-width:580px;margin-bottom:28px}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap}
+.meta-pill{font-size:11px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:5px 14px;color:var(--fg2)}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px 56px}
+.section-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
+.section-title{font-family:var(--serif);font-size:clamp(20px,3.5vw,30px);text-wrap:balance;margin-bottom:8px}
+.section-sub{font-size:14px;color:var(--fg2);line-height:1.8;margin-bottom:32px}
+.divider{border:none;border-top:1px solid var(--border);margin:0 0 48px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:40px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 16px}
+.stat-val{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;margin-bottom:4px}
+.stat-label{font-size:12px;color:var(--fg2);line-height:1.5}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:32px}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+.info-card-icon{font-size:24px;margin-bottom:10px}
+.info-card-title{font-weight:600;font-size:15px;margin-bottom:6px}
+.info-card-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.checklist{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.check-item{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.check-num{width:28px;height:28px;border-radius:50%;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.25);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-variant-numeric:tabular-nums}
+.check-title{font-weight:600;font-size:14px;margin-bottom:4px}
+.check-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.check-link{display:inline-block;margin-top:6px;font-size:12px;color:var(--accent);text-decoration:none}
+.check-link:hover{text-decoration:underline}
+.warn-box{background:rgba(252,211,77,.06);border:1px solid rgba(252,211,77,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:24px}
+.warn-box strong{color:var(--yellow)}
+.good-box{background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:16px}
+.good-box strong{color:var(--green)}
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;min-width:400px}
+thead th{background:var(--surface2);padding:13px 16px;font-size:12px;font-weight:600;color:var(--fg2);text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:13px 16px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+.row-label{font-weight:600;font-size:13px;color:var(--fg2)}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px}
+.chip-green{background:var(--green-bg);color:var(--green)}
+.chip-yellow{background:var(--yellow-bg);color:var(--yellow)}
+.chip-red{background:var(--red-bg);color:var(--red)}
+.cta-strip{background:var(--surface);border-top:1px solid var(--border);padding:40px 24px;text-align:center}
+.cta-strip h2{font-family:var(--serif);font-size:clamp(18px,3vw,26px);margin-bottom:10px}
+.cta-strip p{font-size:14px;color:var(--fg2);margin-bottom:24px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:background .2s}
+.btn-primary:hover{background:var(--blue-lit)}
+.btn-ghost{background:none;color:var(--fg2);padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--border);cursor:pointer;transition:color .2s,border-color .2s}
+.btn-ghost:hover{color:var(--accent);border-color:var(--accent)}
+.footer{text-align:center;padding:28px 24px;font-size:11px;color:var(--fg3);line-height:2}
+.footer a{color:var(--fg3);text-decoration:none}
+.footer a:hover{color:var(--accent)}
+
+.mm{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 18px;margin-bottom:8px}
+.mm-center{text-align:center;margin:0 auto 18px;max-width:520px;background:rgba(96,165,250,.1);border:1px solid var(--border2);border-radius:14px;padding:14px 18px}
+.mm-center b{display:block;font-family:var(--serif);font-size:20px;color:var(--accent);margin-bottom:2px}
+.mm-center span{font-size:13px;color:var(--fg2)}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mm-branch{border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 12px 12px 0;padding:12px 14px;min-width:0}
+.mm-branch h3{font-size:14px;margin-bottom:6px}
+.mm-branch ul{list-style:none;font-size:12.5px;color:var(--fg2);line-height:1.65}
+.mm-branch li{padding-left:14px;position:relative;margin:2px 0}
+.mm-branch li::before{content:"›";position:absolute;left:2px;color:var(--accent)}
+.b1{border-color:#60A5FA}.b2{border-color:#34D399}.b3{border-color:#FCD34D}.b4{border-color:#F87171}.b5{border-color:#A78BFA}.b6{border-color:#22D3EE}
+.src-list{font-size:13px;color:var(--fg2);line-height:1.9;margin-top:6px}
+.src-list a{color:var(--accent);text-decoration:none}
+.src-list a:hover{text-decoration:underline}
+.term{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:6px 16px;font-size:13px;line-height:1.7}
+.term dt{font-weight:600;color:var(--accent)}
+.term dd{color:var(--fg2)}
+@media(max-width:520px){.term{grid-template-columns:1fr}.term dt{margin-top:8px}}
+.gl{color:inherit;border-bottom:1px dotted var(--accent);text-decoration:none}.gl:hover{color:var(--accent)}
+@media(max-width:600px){.table-wrap table,.table-wrap thead,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;width:100%}.table-wrap thead{display:none}.table-wrap tr{padding:10px 0;border-bottom:1px solid var(--border)}.table-wrap tr:last-child{border-bottom:none}.table-wrap td{padding:2px 14px;border:none}.table-wrap td.row-label{font-weight:700;padding-bottom:4px}}
+</style>
+</head><body>
+<nav class="nav">
+  <a href="consultant_cn.html" class="nav-brand">🎋 竹 Digital <span>· 学习笔记</span></a>
+  <a href="consultant_cn.html" class="nav-back">← 返回</a>
+</nav>
+
+<div class="hero">
+  <div class="breadcrumb"><a href="consultant_cn.html">学习笔记</a> › 个人税务抵扣</div>
+  <div class="hero-eyebrow">个人 · 税务抵扣</div>
+  <h1>个人税务抵扣：<br>哪些钱能扣、怎么留记录</h1>
+  <p class="hero-sub">税务抵扣（deduction）是：你为了赚钱花的某些钱，符合条件就可以从应税收入里扣掉，要交的税就少一点。这一页用大白话讲：哪些钱能扣、记录怎么留、居家办公和车辆怎么算，还有 2026–27 年度新增的标准抵扣。</p>
+  <div class="hero-meta"><span class="meta-pill">📝 个人学习笔记——请以官方为准</span><span class="meta-pill">🕐 约 8 分钟</span><span class="meta-pill">✅ 已对照 ATO 核对：2026-11-28</span></div>
+</div>
+
+<div class="wrap">
+  <p class="section-label">思维导图</p>
+  <h2 class="section-title">一页看懂个人税务抵扣</h2>
+  <p class="section-sub">先看这里，下面每一块再详细讲。</p>
+<div class="mm"><div class="mm-center"><b>个人税务抵扣</b><span>花在工作上的钱，符合条件就可以从应税收入里扣掉一部分</span></div><div class="mm-grid"><div class="mm-branch b1"><h3>1. 三条规则</h3><ul><li>自己付了钱，没被报销</li><li>和赚取收入直接相关</li><li>有记录能证明</li></ul></div><div class="mm-branch b2"><h3>2. 记录</h3><ul><li>合计 $300 以下：记录怎么算的</li><li>超过 $300：要书面证据</li><li>一般保存 5 年</li></ul></div><div class="mm-branch b3"><h3>3. 居家办公</h3><ul><li>固定费率：70 分/小时</li><li>要有真实工时记录</li><li>桌椅电脑另算</li></ul></div><div class="mm-branch b4"><h3>4. 车辆</h3><ul><li>每公里 88 分</li><li>最多 5,000 公里</li><li>上下班一般不能扣</li></ul></div><div class="mm-branch b5"><h3>5. 小额物品</h3><ul><li>$300 或以下一般当年扣完</li><li>超过 $300 分年扣</li></ul></div><div class="mm-branch b6"><h3>6. 2026–27 新变化</h3><ul><li>最高 $1,000 标准抵扣</li><li>自动给，不用记录</li><li>2025–26 报税不适用</li></ul></div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">关键数字</p>
+  <h2 class="section-title">个人抵扣一眼看完</h2>
+  <p class="section-sub">来源：ATO · 核对日期 2026-11-28</p>
+<div class="stats"><div class="stat"><div class="stat-val" style="color:var(--accent);font-size:20px">3 条</div><div class="stat-label">黄金规则：<br>自己付、相关、有记录</div></div><div class="stat"><div class="stat-val" style="color:var(--green)">$300</div><div class="stat-label">合计以下：不用收据，<br>但要有计算记录</div></div><div class="stat"><div class="stat-val" style="color:var(--yellow)">70 分</div><div class="stat-label">居家办公每小时<br>（2024–25 和 2025–26）</div></div><div class="stat"><div class="stat-val" style="color:var(--purple)">88 分</div><div class="stat-label">车辆每公里，最多 5,000 公里<br>（2025–26）</div></div><div class="stat"><div class="stat-val" style="color:var(--red)">5 年</div><div class="stat-label">记录一般保存的时间，<br>从你报税那天算起</div></div><div class="stat"><div class="stat-val" style="color:var(--accent);font-size:20px">$1,000</div><div class="stat-label">2026–27 起的标准抵扣<br>（最高）</div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">说人话</p>
+  <h2 class="section-title">税务抵扣到底是什么？</h2>
+  <p class="section-sub">四句话讲完。</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">🧾</div><div class="info-card-title">一句话</div><div class="info-card-body"><a class="gl" href="glossary.html#deduction">税务抵扣（deduction）</a>就是：你为了赚钱花的某些钱，可以从收入里扣掉，应税收入变少，要交的税就少一点。</div></div><div class="info-card"><div class="info-card-icon">✅</div><div class="info-card-title">三条规则</div><div class="info-card-body">ATO 说：一，你自己付了钱，没被别人报销；二，这笔钱和你赚收入直接相关；三，你有记录能证明，比如收据。三条都要符合。</div></div><div class="info-card"><div class="info-card-icon">🧮</div><div class="info-card-title">扣的是收入，不是税</div><div class="info-card-body">抵扣减少的是“应税收入”，不是直接减税。扣掉多少税，要看你的税率。</div></div><div class="info-card"><div class="info-card-icon">📅</div><div class="info-card-title">哪一年用哪套规则</div><div class="info-card-body">2025–26 年度的报税，用现在的规则；2026–27 年度（2026 年 7 月 1 日起）多了一个标准抵扣，下面单独讲。</div></div></div><div class="warn-box"><strong>⚠️ 页面日期：</strong>报税抵扣页面更新于 2026 年 7 月 13 日，居家办公页面更新于 2026 年 6 月 8 日，车辆页面更新于 2026 年 5 月 30 日，标准抵扣页面更新于 2026 年 11 月 2 日。本页只讲工作相关开支；捐款、收入保障保险等其他种类，后续会陆续补充。</div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">三条规则</p>
+  <h2 class="section-title">哪些钱可以扣？</h2>
+  <p class="section-sub">按 ATO 的页面，三条都要符合。</p>
+<div class="checklist"><div class="check-item"><div class="check-num">1</div><div><div class="check-title">你自己付了钱，而且没被报销</div><div class="check-body">雇主报销了的、别人替你付的，不能扣。</div><a href="https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2026/deductions/claiming-deductions" target="_blank" class="check-link">→ ATO：Claiming deductions（2026 年报税）</a></div></div><div class="check-item"><div class="check-num">2</div><div><div class="check-title">和赚取收入直接相关</div><div class="check-body">用在工作上的部分才能扣；私人用的部分不能扣。比如车子一部分上班用、一部分私人用，只能扣和工作相关的那部分。</div></div></div><div class="check-item"><div class="check-num">3</div><div><div class="check-title">你有记录能证明</div><div class="check-body">通常是收据或发票；旅行、居家办公这类，还要有日志、日记或计算。记录不用寄给 ATO，但要留着，以后被问到要拿得出来。</div></div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">记录</p>
+  <h2 class="section-title">记录要留到什么程度？</h2>
+  <p class="section-sub">2025–26 年度报税的规则（ATO，2026 年 7 月 13 日更新）。</p>
+<div class="table-wrap"><table><thead><tr><th>情况</th><th>ATO 页面怎么说</th></tr></thead><tbody><tr><td class="row-label">工作相关开支合计 $300 或以下</td><td>不需要收据或发票，但要有记录显示你怎么算出这个金额，比如日历记录或电子表格</td></tr><tr><td class="row-label">合计超过 $300</td><td>要有书面证据（收据或发票），而且要证明<b>整个</b>金额，不只是超过 $300 的那部分</td></tr><tr><td class="row-label">不算进这 $300 的</td><td>车辆开支、餐费津贴、award 交通付款、旅行津贴相关的开支，不算进 $300，各有自己的证据规则</td></tr><tr><td class="row-label">保存多久</td><td>一般从你报税那天起保存 5 年；纸质或电子都可以</td></tr></tbody></table></div><div class="warn-box"><strong>⚠️ 2026 年 7 月 1 日起有变化：</strong>ATO 标准抵扣页面写：从 2026 年 7 月 1 日起，这个 $300 的限额、$150 的洗衣费限额，和 award 交通费的豁免，都不再适用。下面“2026–27 新变化”单独讲。</div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">居家办公</p>
+  <h2 class="section-title">在家工作怎么扣？</h2>
+  <p class="section-sub">固定费率法（ATO，2026 年 6 月 8 日更新）。</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">⏱️</div><div class="info-card-title">每小时 70 分</div><div class="info-card-body">2024–25 和 2025–26 年度，每个居家工作小时 70 分。扣款 = 在家工作的小时数 × 70 分。（2022–23 和 2023–24 是 67 分。）</div></div><div class="info-card"><div class="info-card-icon">📦</div><div class="info-card-title">这 70 分已经包含</div><div class="info-card-body">家里和手机的网络流量、手机和座机使用、取暖制冷和照明的电费和燃气费、文具和电脑耗材。这些不能再单独扣一次。</div></div><div class="info-card"><div class="info-card-icon">🪑</div><div class="info-card-title">要另外扣的</div><div class="info-card-body">工作用的桌子、椅子、电脑等，是另外按“折旧（decline in value）”扣的，修理和维护也一样。有专用家庭办公室的少数情况，租金或房贷利息、清洁费也可能另算。</div></div><div class="info-card"><div class="info-card-icon">📝</div><div class="info-card-title">记录要求</div><div class="info-card-body">要有<b>整个收入年度</b>在家工作的<b>真实小时数</b>（工时表、排班表或日记）。ATO 写明：估算的小时数不被接受。另外每一类这 70 分包含的开支，至少留一份记录，比如一张季度电费单、一张文具收据。</div></div></div><div class="warn-box"><strong>⚠️ 常见错误：</strong>把小时数估算一下就报。ATO 要的是真实记录。</div><p style="margin:14px 0 0;color:var(--fg2);font-size:14px">想算一算？见<a href="toolbox.html#home-office" style="color:var(--accent)">工具箱里的“居家办公开支计算器”</a>。</p>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">车辆</p>
+  <h2 class="section-title">开自己的车去工作，怎么扣？</h2>
+  <p class="section-sub">每公里法（ATO 2026 年报税 D1 页面，2026 年 5 月 30 日更新）。</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">🚗</div><div class="info-card-title">每公里 88 分</div><div class="info-card-body">2025–26 年度，每个工作相关公里 88 分，最多 5,000 公里，所以一辆车最高 $4,400（5,000 × $0.88）。</div></div><div class="info-card"><div class="info-card-icon">🧾</div><div class="info-card-title">已经包含所有车费</div><div class="info-card-body">这个费率包含折旧在内的所有车辆开支，所以不能在上面再扣别的车费。</div></div><div class="info-card"><div class="info-card-icon">🚫</div><div class="info-card-title">不能扣的</div><div class="info-card-body">正常的家到固定工作地点的往返（有少数例外，比如家是你的工作基地）；车子的私人使用部分；摩托车、载重 1 吨以上或 9 座以上的车，不算在这一项，要在 D2 申报。</div></div><div class="info-card"><div class="info-card-icon">📝</div><div class="info-card-title">记录要求</div><div class="info-card-body">每公里法不用收据，但要有记录显示你怎么算出工作公里数，比如日记或记录 App。另一种“行车日志法（logbook method）”，要连续 12 周的行程日志和里程表读数，大部分开支要书面证据。</div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">小额物品</p>
+  <h2 class="section-title">买东西，一次扣完还是分年扣？</h2>
+  <p class="section-sub">ATO 的说法很简单。</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">💵</div><div class="info-card-title">$300 或以下</div><div class="info-card-body">一般可以在买的那一年全额扣掉。</div></div><div class="info-card"><div class="info-card-icon">📆</div><div class="info-card-title">超过 $300</div><div class="info-card-body">通常按“折旧（decline in value）”，分很多年扣，要看这件东西的使用年限。</div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">2026–27 新变化</p>
+  <h2 class="section-title">新增的“标准抵扣”（standard deduction）</h2>
+  <p class="section-sub">这是大新闻，所以单独讲。</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">🆕</div><div class="info-card-title">是什么</div><div class="info-card-body">最高 $1,000 的工作相关开支“标准抵扣”。ATO 说它不需要你真的花过钱，也不需要保存记录；以你的“应税劳务收入（assessable labour income）”为上限。</div></div><div class="info-card"><div class="info-card-icon">📅</div><div class="info-card-title">哪一年开始</div><div class="info-card-body">2026–27 年度，也就是 2026 年 7 月 1 日起。ATO 明确写：<b>不适用于 2025–26 年度的报税</b>（Tax Time 2025–26 不能用）。</div></div><div class="info-card"><div class="info-card-icon">👤</div><div class="info-card-title">谁能用</div><div class="info-card-body">是澳洲税务居民、有应税劳务收入（比如工资、董事费、office holder 付款、育儿假付款）的个人。只有股息、生意收入等其他收入的人不适用。</div></div><div class="info-card"><div class="info-card-icon">⚙️</div><div class="info-card-title">怎么领</div><div class="info-card-body">ATO 说符合条件时自动适用，你不用做什么。它减少的是应税收入，不是退税或税务抵免。</div></div></div><div class="warn-box"><strong>⚠️ 如果你也报了实际开支：</strong>ATO 页面写：如果你不报符合条件的工作相关开支，就拿到完整的标准抵扣；如果你报了，这个标准抵扣会一块钱一块钱地减少，最低可能减到零。工会费和专业协会会费不会减少它。<b>两者怎么配合的细节，ATO 的相关指引（LCR 2026/D5）目前是草稿，请以 ATO 的最终指引为准。</b></div><div class="good-box"><strong>法律状态：</strong>《Treasury Laws Amendment (Tax Reform No. 1) Act 2026》（2026 年第 49 号，法律登记册上的日期是 2026 年 6 月 26 日）的附表 4（Schedule 4），标题就是“标准抵扣（Standard deduction for work-related expenses）”。$1,000 的金额和 2026–27 的起始年，以 ATO 页面为准。<br><a href="https://www.legislation.gov.au/C2026A00049" target="_blank">联邦立法登记册：这份法案</a></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">容易搞错</p>
+  <h2 class="section-title">容易搞错的地方</h2>
+  <p class="section-sub">每一条都按 ATO 页面的说法。</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“2025–26 年报税也能领 $1,000”</div><div class="info-card-body">不能。ATO 写明标准抵扣不适用于 2025–26 年度的报税，从 2026–27 年度开始。</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“没收据也可以随便报”</div><div class="info-card-body">合计 $300 或以下才可以不要收据，但仍要有记录显示怎么算的。超过 $300 要书面证据，而且要证明整个金额。</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“在家工作，工时估一下就行”</div><div class="info-card-body">ATO 说，估算的小时数不被接受，要有真实记录。</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“70 分之外，网费和电费也可以再扣”</div><div class="info-card-body">70 分已经包含网络流量、电话、电费燃气费、文具和耗材，不能再单独扣一次。</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“每天开车上班，每公里都能扣”</div><div class="info-card-body">正常的家到工作地点往返，一般不能扣；只扣和工作相关的行程。</div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">名词解释</p>
+  <h2 class="section-title">你会看到的词</h2>
+  <p class="section-sub">ATO 的词，用大白话说一遍。</p>
+<dl class="term"><dt><a class="gl" href="glossary.html#deduction">税务抵扣（deduction）</a></dt><dd>为了赚收入花的、符合条件的钱，可以从应税收入里扣掉。</dd><dt><a class="gl" href="glossary.html#work-related-expenses">工作相关开支（work-related expenses）</a></dt><dd>员工因为工作自己花的、没被报销的钱，要符合三条规则才能扣。</dd><dt><a class="gl" href="glossary.html#decline-in-value">折旧（decline in value）</a></dt><dd>一件东西随着使用慢慢变旧、价值下降，ATO 允许你分年扣掉这部分。</dd><dt><a class="gl" href="glossary.html#fixed-rate-method">固定费率法（fixed rate method）</a></dt><dd>居家办公的一种算法：在家工作的小时数 × 固定费率（现在是 70 分）。</dd><dt><a class="gl" href="glossary.html#cents-per-km">每公里法（cents per kilometre method）</a></dt><dd>开自己的车做工作相关行程的一种算法：工作公里数 × 固定费率（2025–26 是 88 分），最多 5,000 公里。</dd><dt><a class="gl" href="glossary.html#standard-deduction">标准抵扣（standard deduction）</a></dt><dd>2026–27 年度起的、最高 $1,000 的工作相关开支抵扣，ATO 说自动适用。</dd></dl>
+</div>
+
+
+<div class="cta-strip">
+  <h2>官方来源</h2>
+  <p class="src-list">
+    <a href="https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2026/deductions/claiming-deductions" target="_blank">ATO — myTax 2026: Claiming deductions</a><br><a href="https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/standard-deduction-for-work-related-expenses" target="_blank">ATO — Standard deduction for work-related expenses</a><br><a href="https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/working-from-home-expenses/fixed-rate-method" target="_blank">ATO — Fixed rate method (working from home)</a><br><a href="https://www.ato.gov.au/forms-and-instructions/tax-return-for-individuals-2026/deduction-questions-d1-d10-individual-tax-return-2026/d1-work-related-car-expenses-2026" target="_blank">ATO — D1 Work-related car expenses 2026</a><br><a href="https://www.legislation.gov.au/C2026A00049" target="_blank">Federal Register of Legislation — Treasury Laws Amendment (Tax Reform No. 1) Act 2026</a><br><span style="opacity:.8">工具（不是来源）：<a href="https://www.ato.gov.au/calculators-and-tools/home-office-expenses-calculator" target="_blank">ATO 居家办公开支计算器</a> · <a href="https://www.ato.gov.au/online-services/online-services-for-individuals-and-sole-traders/ato-app/using-mydeductions/mydeductions" target="_blank">myDeductions（ATO app）</a></span>
+  </p>
+  <div class="cta-btns" style="margin-top:20px">
+    <a href="consultant_cn.html" class="btn-primary">← 全部学习笔记</a>
+    <a href="consultant_cn.html#chat" class="btn-ghost">问小竹 →</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div>🎋 竹 Digital · 墨尔本，维多利亚州</div>
+  <div style="margin-top:4px">来源：ATO — 个人税务抵扣 · 核对日期 2026-11-28 · 个人学习笔记，仅供学习的一般信息，不是税务或法律建议。请以 ato.gov.au 为准，或咨询注册税务代理。</div>
+</footer>
+<script src="nav-hint.js?v=4" defer></script>
+</body></html>
