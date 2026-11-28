@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PAYG withholding — Zhu Digital</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap">
+<style>
+:root{--bg:#0D1B2A;--bg2:#0F1F30;--surface:#152233;--surface2:#1A2B3F;--border:rgba(59,130,246,.13);--border2:rgba(59,130,246,.22);--fg:#F1F5F9;--fg2:#94A3B8;--fg3:#475569;--accent:#60A5FA;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#34D399;--green-bg:rgba(52,211,153,.08);--yellow:#FCD34D;--yellow-bg:rgba(252,211,77,.08);--red:#F87171;--red-bg:rgba(248,113,113,.08);--purple:#A78BFA;--purple-bg:rgba(167,139,250,.08);--serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}}
+:root[data-theme="light"]{--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--fg);line-height:1.7}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;background:rgba(13,27,42,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .nav{background:rgba(240,244,250,.93)}}
+:root[data-theme="light"] .nav{background:rgba(240,244,250,.93)}
+.nav-brand{text-decoration:none;color:var(--accent);font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.nav-brand span{color:var(--fg2);font-weight:400;font-size:13px}
+.nav-back{font-size:12px;color:var(--fg3);text-decoration:none;border:1px solid var(--border);padding:6px 14px;border-radius:20px;transition:color .2s,border-color .2s}
+.nav-back:hover{color:var(--accent);border-color:var(--accent)}
+.hero{max-width:760px;margin:0 auto;padding:56px 24px 40px}
+.breadcrumb{font-size:12px;color:var(--fg3);margin-bottom:20px}
+.breadcrumb a{color:var(--fg3);text-decoration:none}
+.breadcrumb a:hover{color:var(--accent)}
+.hero-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-size:clamp(26px,5vw,42px);line-height:1.2;text-wrap:balance;margin-bottom:16px}
+.hero-sub{font-size:15px;color:var(--fg2);line-height:1.8;max-width:580px;margin-bottom:28px}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap}
+.meta-pill{font-size:11px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:5px 14px;color:var(--fg2)}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px 56px}
+.section-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
+.section-title{font-family:var(--serif);font-size:clamp(20px,3.5vw,30px);text-wrap:balance;margin-bottom:8px}
+.section-sub{font-size:14px;color:var(--fg2);line-height:1.8;margin-bottom:32px}
+.divider{border:none;border-top:1px solid var(--border);margin:0 0 48px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:40px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 16px}
+.stat-val{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;margin-bottom:4px}
+.stat-label{font-size:12px;color:var(--fg2);line-height:1.5}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:32px}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+.info-card-icon{font-size:24px;margin-bottom:10px}
+.info-card-title{font-weight:600;font-size:15px;margin-bottom:6px}
+.info-card-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.checklist{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.check-item{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.check-num{width:28px;height:28px;border-radius:50%;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.25);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-variant-numeric:tabular-nums}
+.check-title{font-weight:600;font-size:14px;margin-bottom:4px}
+.check-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.check-link{display:inline-block;margin-top:6px;font-size:12px;color:var(--accent);text-decoration:none}
+.check-link:hover{text-decoration:underline}
+.warn-box{background:rgba(252,211,77,.06);border:1px solid rgba(252,211,77,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:24px}
+.warn-box strong{color:var(--yellow)}
+.good-box{background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:16px}
+.good-box strong{color:var(--green)}
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;min-width:400px}
+thead th{background:var(--surface2);padding:13px 16px;font-size:12px;font-weight:600;color:var(--fg2);text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:13px 16px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+.row-label{font-weight:600;font-size:13px;color:var(--fg2)}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px}
+.chip-green{background:var(--green-bg);color:var(--green)}
+.chip-yellow{background:var(--yellow-bg);color:var(--yellow)}
+.chip-red{background:var(--red-bg);color:var(--red)}
+.cta-strip{background:var(--surface);border-top:1px solid var(--border);padding:40px 24px;text-align:center}
+.cta-strip h2{font-family:var(--serif);font-size:clamp(18px,3vw,26px);margin-bottom:10px}
+.cta-strip p{font-size:14px;color:var(--fg2);margin-bottom:24px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:background .2s}
+.btn-primary:hover{background:var(--blue-lit)}
+.btn-ghost{background:none;color:var(--fg2);padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--border);cursor:pointer;transition:color .2s,border-color .2s}
+.btn-ghost:hover{color:var(--accent);border-color:var(--accent)}
+.footer{text-align:center;padding:28px 24px;font-size:11px;color:var(--fg3);line-height:2}
+.footer a{color:var(--fg3);text-decoration:none}
+.footer a:hover{color:var(--accent)}
+
+.mm{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 18px;margin-bottom:8px}
+.mm-center{text-align:center;margin:0 auto 18px;max-width:520px;background:rgba(96,165,250,.1);border:1px solid var(--border2);border-radius:14px;padding:14px 18px}
+.mm-center b{display:block;font-family:var(--serif);font-size:20px;color:var(--accent);margin-bottom:2px}
+.mm-center span{font-size:13px;color:var(--fg2)}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mm-branch{border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 12px 12px 0;padding:12px 14px;min-width:0}
+.mm-branch h3{font-size:14px;margin-bottom:6px}
+.mm-branch ul{list-style:none;font-size:12.5px;color:var(--fg2);line-height:1.65}
+.mm-branch li{padding-left:14px;position:relative;margin:2px 0}
+.mm-branch li::before{content:"›";position:absolute;left:2px;color:var(--accent)}
+.b1{border-color:#60A5FA}.b2{border-color:#34D399}.b3{border-color:#FCD34D}.b4{border-color:#F87171}.b5{border-color:#A78BFA}.b6{border-color:#22D3EE}
+.src-list{font-size:13px;color:var(--fg2);line-height:1.9;margin-top:6px}
+.src-list a{color:var(--accent);text-decoration:none}
+.src-list a:hover{text-decoration:underline}
+.term{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:6px 16px;font-size:13px;line-height:1.7}
+.term dt{font-weight:600;color:var(--accent)}
+.term dd{color:var(--fg2)}
+@media(max-width:520px){.term{grid-template-columns:1fr}.term dt{margin-top:8px}}
+.gl{color:inherit;border-bottom:1px dotted var(--accent);text-decoration:none}.gl:hover{color:var(--accent)}
+@media(max-width:600px){.table-wrap table,.table-wrap thead,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;width:100%}.table-wrap thead{display:none}.table-wrap tr{padding:10px 0;border-bottom:1px solid var(--border)}.table-wrap tr:last-child{border-bottom:none}.table-wrap td{padding:2px 14px;border:none}.table-wrap td.row-label{font-weight:700;padding-bottom:4px}}
+</style>
+</head><body>
+<nav class="nav">
+  <a href="consultant_en.html" class="nav-brand">🎋 Zhu Digital <span>· Study Notes</span></a>
+  <a href="consultant_en.html" class="nav-back">← Back</a>
+</nav>
+
+<div class="hero">
+  <div class="breadcrumb"><a href="consultant_en.html">Study Notes</a> › PAYG withholding</div>
+  <div class="hero-eyebrow">Employer Obligations · PAYG Withholding</div>
+  <h1>PAYG withholding: withhold part of<br>certain payments and pay it to the ATO</h1>
+  <p class="hero-sub">PAYG withholding (pay as you go withholding) means that when you pay employees and some others, you withhold part as tax and pay it to the ATO for them. This page explains in plain English who to withhold from, how much, what about suppliers with no ABN, how to register, and how to report and pay.</p>
+  <div class="hero-meta"><span class="meta-pill">📝 Personal study notes — verify against the official source</span><span class="meta-pill">🕐 10 min read</span><span class="meta-pill">✅ Checked against the ATO: 28 Nov 2026</span></div>
+</div>
+
+<div class="wrap">
+  <p class="section-label">Mind map</p>
+  <h2 class="section-title">PAYG withholding on one page</h2>
+  <p class="section-sub">Start here, then read each part in detail below.</p>
+<div class="mm"><div class="mm-center"><b>PAYG withholding</b><span>Withhold part of certain payments as tax and pay it to the ATO</span></div><div class="mm-grid"><div class="mm-branch b1"><h3>1. What it is</h3><ul><li>Pay as you go (PAYG) withholding</li><li>Withhold part of a payment as tax</li><li>Report and pay withheld amounts to the ATO on time</li></ul></div><div class="mm-branch b2"><h3>2. Who to withhold from</h3><ul><li>Employees: generally yes</li><li>Directors: yes</li><li>Suppliers who don't quote an ABN: yes</li><li>Contractors: generally no, unless a voluntary agreement</li></ul></div><div class="mm-branch b3"><h3>3. How much</h3><ul><li>Use the ATO's tax tables</li><li>Or the ATO's tax withheld calculator</li><li>Employee completes a TFN declaration first</li></ul></div><div class="mm-branch b4"><h3>4. Supplier with no ABN</h3><ul><li>Over $75 (excl. GST): withhold</li><li>BAS label W4 says 47%</li><li>A list of payments you don't withhold from</li></ul></div><div class="mm-branch b5"><h3>5. Register</h3><ul><li>Before the first payment you withhold from</li><li>Online services for business, or an agent</li></ul></div><div class="mm-branch b6"><h3>6. Report and pay</h3><ul><li>Report through STP</li><li>BAS W labels</li><li>Pay on your small, medium or large withholder cycle</li></ul></div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Key numbers</p>
+  <h2 class="section-title">PAYG withholding at a glance</h2>
+  <p class="section-sub">Source: ATO · checked 28 Nov 2026</p>
+<div class="stats"><div class="stat"><div class="stat-val" style="color:var(--accent);font-size:20px">$75</div><div class="stat-label">Supplier with no ABN:<br>withhold if over this<br>(excl. GST)</div></div><div class="stat"><div class="stat-val" style="color:var(--red)">47%</div><div class="stat-label">BAS label W4: share of the<br>invoice with no ABN</div></div><div class="stat"><div class="stat-val" style="color:var(--green)">$25,000</div><div class="stat-label">Small withholder:<br>withheld in a year, up to</div></div><div class="stat"><div class="stat-val" style="color:var(--yellow)">$1m</div><div class="stat-label">Top of medium;<br>above is a large withholder</div></div><div class="stat"><div class="stat-val" style="color:var(--purple)">28 days</div><div class="stat-label">Employee who applied<br>for a TFN to provide it</div></div><div class="stat"><div class="stat-val" style="color:var(--accent)">17 Jun 2026</div><div class="stat-label">Tax tables last updated;<br>2026–27 tables updated</div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">In plain English</p>
+  <h2 class="section-title">What is PAYG withholding?</h2>
+  <p class="section-sub">Four short points.</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">✂️</div><div class="info-card-title">In one line</div><div class="info-card-body"><a class="gl" href="glossary-en.html#payg-withholding">PAYG withholding</a> (pay as you go withholding): when you pay employees and some others, you withhold part as tax and pay it to the ATO for them. The ATO page says to pay all withheld amounts to the ATO.</div></div><div class="info-card"><div class="info-card-icon">👤</div><div class="info-card-title">Who it applies to</div><div class="info-card-body">The ATO page says employees generally; directors and businesses that don't quote an ABN are on the most common list too.</div></div><div class="info-card"><div class="info-card-icon">🧾</div><div class="info-card-title">What about contractors</div><div class="info-card-body">The ATO says generally no, unless you enter a voluntary agreement to withhold.</div></div><div class="info-card"><div class="info-card-icon">🙅</div><div class="info-card-title">The owner's own drawings</div><div class="info-card-body">Drawings from a sole trader or partnership business aren't wages, so you don't withhold from them.</div></div></div><div class="warn-box"><strong>⚠️ Page dates:</strong>The ATO's “payments you need to withhold from” page was updated 11 June 2025, the withholding cycles page 21 November 2025, and the tax tables page 17 June 2026. Rules may have changed, so please re-check before relying on this.</div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Work it out</p>
+  <h2 class="section-title">Do I need to withhold?</h2>
+  <p class="section-sub">Following the ATO page's categories, step by step.</p>
+<div class="checklist"><div class="check-item"><div class="check-num">1</div><div><div class="check-title">Is the person an employee?</div><div class="check-body">The ATO: if your worker is an employee, you generally have to withhold amounts from their payments. Employees complete a TFN declaration first (see below).</div><a href="https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/payg-withholding/payments-you-need-to-withhold-from" target="_blank" class="check-link">→ ATO: Payments you need to withhold from</a></div></div><div class="check-item"><div class="check-num">2</div><div><div class="check-title">Is the person a contractor?</div><div class="check-body">The ATO: generally no withholding, unless you enter a voluntary agreement. Whether someone is an employee or a contractor depends on the real working relationship; disguising an employee as a contractor is unlawful (sham contracting).</div></div></div><div class="check-item"><div class="check-num">3</div><div><div class="check-title">Is it a supplier who didn't quote an ABN?</div><div class="check-body">The ATO: if a supplier doesn't quote an ABN and the total payment is more than $75 (excluding GST), you generally withhold at the top rate and pay it to the ATO.</div><a href="https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/payg-withholding/payments-you-need-to-withhold-from/withholding-from-suppliers/withholding-if-abn-not-provided" target="_blank" class="check-link">→ ATO: Withholding if ABN not provided</a></div></div><div class="check-item"><div class="check-num">4</div><div><div class="check-title">Is it a payment you don't withhold from?</div><div class="check-body">See the list in the “no ABN” section below. You need to keep records showing why you didn't withhold.</div><a href="https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/payg-withholding/payments-you-need-to-withhold-from/withholding-from-suppliers/payments-you-don-t-withhold-from" target="_blank" class="check-link">→ ATO: Payments you don't withhold from</a></div></div><div class="check-item"><div class="check-num">5</div><div><div class="check-title">Is it the owner's own drawings?</div><div class="check-body">Sole trader or partnership drawings aren't wages, so no withholding.</div></div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">How much</p>
+  <h2 class="section-title">How do I know how much to withhold?</h2>
+  <p class="section-sub">The ATO provides tables and a calculator.</p>
+<div class="checklist"><div class="check-item"><div class="check-num">1</div><div><div class="check-title">Use the ATO tax tables</div><div class="check-body">The ATO's <a class="gl" href="glossary-en.html#tax-tables">tax tables</a> include weekly, fortnightly, monthly and daily/casual tables, plus Medicare, super, termination payment and study and training support loan tables; Schedules 1 to 15 cover specific payee groups and payment types.</div><a href="https://www.ato.gov.au/rates/tax-tables/" target="_blank" class="check-link">→ ATO: About tax tables</a></div></div><div class="check-item"><div class="check-num">2</div><div><div class="check-title">Or use the tax withheld calculator</div><div class="check-body">The ATO has a tax withheld calculator that works out how much to withhold.</div></div></div><div class="check-item"><div class="check-num">3</div><div><div class="check-title">The 2026–27 tables are updated</div><div class="check-body">The ATO says tax cuts from the Treasury Laws Amendment (More Cost of Living Relief) Act 2025 apply to 2026–27, which updated all 15 schedules and 12 tax tables from 1 July 2026. We don't copy the tax amounts on this page; please use the ATO's tables.</div></div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">The employee's part</p>
+  <h2 class="section-title">TFN declaration: the employee completes first</h2>
+  <p class="section-sub">Source: the ATO's TFN declaration page.</p>
+<div class="table-wrap"><table><thead><tr><th>Situation</th><th>What the ATO says</th></tr></thead><tbody><tr><td class="row-label">Who completes one</td><td>Every employee needs a TFN declaration, which you use to work out how much to withhold</td></tr><tr><td class="row-label">What the employer does</td><td>Lodge the TFN declaration details with the ATO (unless the employee used the ATO's online commencement forms); keep the completed declaration in your own records and don't send it to the ATO</td></tr><tr><td class="row-label">Employee gives no TFN</td><td>Withhold at the top rate plus Medicare if the employee hasn't supplied a <a class="gl" href="glossary-en.html#tfn">TFN</a>, hasn't claimed an exemption and hasn't said they've applied for one</td></tr><tr><td class="row-label">Employee says they've applied</td><td>They have 28 days to provide it; if still none, the top rate plus Medicare applies</td></tr><tr><td class="row-label">Wrong TFN</td><td>If told a resident payee quoted an incorrect TFN, withhold at the top rate until a correct one is provided</td></tr><tr><td class="row-label">Under 18</td><td>Nil withholding if the person is under 18, gave no TFN declaration and is paid no more than $350 a week, $700 a fortnight or $1,517 a month (one-off payments use the monthly figure)</td></tr><tr><td class="row-label">Withholding declaration</td><td>Needed only if the employee wants less withheld (e.g. a tax offset) or to report changes to their tax-free threshold, residency or HELP-type debts; a valid TFN declaration must already be in place</td></tr></tbody></table></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Suppliers with no ABN</p>
+  <h2 class="section-title">Supplier didn't quote an ABN: when to withhold</h2>
+  <p class="section-sub">Source: the ATO's two supplier pages and the BAS page.</p>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>What the ATO says</th></tr></thead><tbody><tr><td class="row-label">When to withhold</td><td>Supplier quotes no ABN and the total payment is over $75 (excluding GST): you generally withhold at the top rate and pay it to the ATO</td></tr><tr><td class="row-label">How much</td><td>The supplier page says only “top rate”, with no percentage. The BAS page's label W4 says: from 1 July 2017, withhold 47% of the invoice from suppliers who did not quote an ABN</td></tr><tr><td class="row-label">What to give them</td><td>Give the supplier a PAYG payment summary (withholding where ABN not quoted) when you pay the net amount or as soon as possible; keep a copy for your annual report</td></tr><tr><td class="row-label">GST credits</td><td>The ATO says you can't claim GST input tax credits on withheld payments; keep those records separate</td></tr><tr><td class="row-label">Supplier says they've applied for an ABN</td><td>You can offer to hold payment until they quote it, but must not pay in full on the understanding that the ABN will come later</td></tr></tbody></table></div><div class="good-box"><strong>Payments you don't withhold from (the ATO's list):</strong>1) Totals of $75 or less (excl. GST); splitting a larger supply doesn't count. 2) Supplies that aren't business transactions, such as private or domestic supplies or hobbies. 3) Payments to suppliers whose entire income is exempt (religious institutions, schools, charities, public and non-profit private hospitals and similar), with no dollar limit. 4) Suppliers not carrying on an enterprise, usually small activities run from home. 5) Other cases: under-18s paid $350 or less a week, supplies through an agent who quoted their ABN, and supplies wholly input taxed under GST. The supplier should generally give you a written statement, which you keep for 5 years.</div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Register first</p>
+  <h2 class="section-title">Register before your first withholding</h2>
+  <p class="section-sub">Source: business.gov.au and the ATO.</p>
+<div class="checklist"><div class="check-item"><div class="check-num">1</div><div><div class="check-title">Register before the first payment you withhold from</div><div class="check-body">business.gov.au says you must register for PAYG withholding before you make the first payment you withhold tax from.</div><a href="https://www.business.gov.au/Registrations/Register-for-taxes/Register-for-pay-as-you-go-PAYG-withholding" target="_blank" class="check-link">→ business.gov.au: Register for PAYG withholding</a></div></div><div class="check-item"><div class="check-num">2</div><div><div class="check-title">How to register</div><div class="check-body">If your business has an active ABN, register in the ATO's Online services for business, or ask your tax or BAS agent to register for you.</div></div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Report and pay</p>
+  <h2 class="section-title">Reporting and paying withheld amounts</h2>
+  <p class="section-sub">Three things: report through STP, fill in the BAS, pay on your cycle.</p>
+<div class="checklist"><div class="check-item"><div class="check-num">1</div><div><div class="check-title">Report through STP</div><div class="check-body">The ATO: withheld amounts must be reported through <a href="stp-en.html" style="color:var(--accent)">STP</a> (Single Touch Payroll), and you must finalise your STP reporting in your payroll software. Payment summaries and an annual report are needed only for amounts you did not report and finalise through STP.</div><a href="https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/payg-withholding/paying-and-reporting-withheld-amounts" target="_blank" class="check-link">→ ATO: Paying and reporting withheld amounts</a></div></div><div class="check-item"><div class="check-num">2</div><div><div class="check-title">Fill in the W labels on the BAS</div><div class="check-body">In the PAYG tax withheld section of the <a class="gl" href="glossary-en.html#bas">BAS</a>: W1 (total gross payments, even if no tax was withheld), W2 (amounts withheld from W1 payments), W4 (amounts withheld where no ABN was quoted), W3 (other amounts withheld, such as investment income with no TFN and some payments to foreign residents). W5 = W2 + W4 + W3, not including W1. The ATO page also says if you report through STP you no longer need to report W1 on the BAS.</div><a href="https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/pay-as-you-go-payg-withholding" target="_blank" class="check-link">→ ATO: PAYG withholding on the BAS</a></div></div><div class="check-item"><div class="check-num">3</div><div><div class="check-title">Pay on your cycle</div><div class="check-body">The ATO groups withholders: small ($25,000 or less withheld a year) notify and pay quarterly; medium (over $25,000 up to $1 million) monthly; large (over $1 million) pay electronically within 6 to 8 days of a withholding event such as paying staff. Exact dates: go by the date shown on your activity statement.</div><a href="https://www.ato.gov.au/business/payg-withholding/paying-and-reporting-withheld-amounts/when-to-pay-and-report-on-activity-statements" target="_blank" class="check-link">→ ATO: When to pay and report</a></div></div></div><div class="warn-box"><strong>⚠️ What the pages don't say:</strong>These ATO pages don't list specific quarterly or monthly due dates, or what happens when a due date falls on a weekend. Check your activity statement, or call the ATO on 13 28 65.</div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">BAS labels</p>
+  <h2 class="section-title">W1 to W5 at a glance</h2>
+  <p class="section-sub">From the ATO's activity statement instructions.</p>
+<div class="table-wrap"><table><thead><tr><th>Label</th><th>What goes in it</th></tr></thead><tbody><tr><td class="row-label">W1</td><td>Total gross payments subject to withholding, even if no tax was withheld; excludes salary sacrifice, super contributions and some foreign resident payments</td></tr><tr><td class="row-label">W2</td><td>Amounts withheld from W1 payments. If you have no other withholding, go straight to W5</td></tr><tr><td class="row-label">W3</td><td>Other amounts withheld: investment distributions with no TFN, interest, dividends or royalties to foreign residents, departing Australia super payments, and some payments to foreign residents for entertainment, sport, construction or casino junkets</td></tr><tr><td class="row-label">W4</td><td>Amounts withheld from suppliers who did not quote an ABN</td></tr><tr><td class="row-label">W5</td><td>W2 + W4 + W3, not including W1; copy it to label 4 in the Summary section and report the total at label 9</td></tr></tbody></table></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Common mix-ups</p>
+  <h2 class="section-title">Easy things to get wrong</h2>
+  <p class="section-sub">Each point follows the ATO page's wording.</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“Contractors never need withholding”</div><div class="info-card-body">Generally not, but with a voluntary agreement you do; and suppliers (including small businesses) who don't quote an ABN need withholding above $75.</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“I'm a sole trader, so I withhold on my own drawings”</div><div class="info-card-body">No. Sole trader and partnership drawings aren't wages.</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“Nil tax withheld, so no STP reporting”</div><div class="info-card-body">The STP page notes that payments with nil withholding are still reported through STP.</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“I can pay the withheld amounts later”</div><div class="info-card-body">The ATO says to pay all withheld amounts, by your cycle: quarterly, monthly, or for large withholders 6 to 8 days.</div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Words you'll see</p>
+  <h2 class="section-title">Plain-English glossary</h2>
+  <p class="section-sub">ATO terms, explained simply.</p>
+<dl class="term"><dt><a class="gl" href="glossary-en.html#payg-withholding">PAYG withholding</a></dt><dd>Pay as you go withholding.</dd><dt><a class="gl" href="glossary-en.html#tfn">TFN</a></dt><dd>Tax file number.</dd><dt><a class="gl" href="glossary-en.html#tfn-declaration">TFN declaration</a></dt><dd>The form an employee gives the employer.</dd><dt><a class="gl" href="glossary-en.html#withholder">Withholder</a></dt><dd>An employer or payer who withholds tax and pays it to the ATO.</dd><dt><a class="gl" href="glossary-en.html#bas">BAS</a></dt><dd>Business activity statement.</dd><dt><a class="gl" href="glossary-en.html#tax-tables">Tax tables</a></dt><dd>The ATO's withholding tables and formulas.</dd><dt><a class="gl" href="glossary-en.html#stp">STP</a></dt><dd>Single Touch Payroll.</dd><dt><a class="gl" href="glossary-en.html#abn">ABN</a></dt><dd>Australian Business Number.</dd></dl>
+</div>
+
+
+<div class="cta-strip">
+  <h2>Official sources</h2>
+  <p class="src-list">
+    <a href="https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/payg-withholding/payments-you-need-to-withhold-from" target="_blank">ATO — Payments you need to withhold from</a><br><a href="https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/payg-withholding/payments-you-need-to-withhold-from/withholding-from-suppliers/withholding-if-abn-not-provided" target="_blank">ATO — Withholding if ABN not provided</a><br><a href="https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/payg-withholding/payments-you-need-to-withhold-from/withholding-from-suppliers/payments-you-don-t-withhold-from" target="_blank">ATO — Payments you don't withhold from</a><br><a href="https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/payg-withholding/payments-you-need-to-withhold-from/payments-to-employees/tax-file-number-and-withholding-declarations" target="_blank">ATO — Tax file number and withholding declarations</a><br><a href="https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/pay-as-you-go-payg-withholding" target="_blank">ATO — PAYG withholding on the BAS</a><br><a href="https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/payg-withholding/paying-and-reporting-withheld-amounts" target="_blank">ATO — Paying and reporting withheld amounts</a><br><a href="https://www.ato.gov.au/business/payg-withholding/paying-and-reporting-withheld-amounts/when-to-pay-and-report-on-activity-statements" target="_blank">ATO — When to pay and report on activity statements</a><br><a href="https://www.ato.gov.au/rates/tax-tables/" target="_blank">ATO — About tax tables</a><br><a href="https://www.business.gov.au/Registrations/Register-for-taxes/Register-for-pay-as-you-go-PAYG-withholding" target="_blank">business.gov.au — Register for PAYG withholding</a>
+  </p>
+  <div class="cta-btns" style="margin-top:20px">
+    <a href="consultant_en.html" class="btn-primary">← All study notes</a>
+    <a href="consultant_en.html#chat" class="btn-ghost">Ask Xiao Zhu →</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div>🎋 Zhu Digital · Melbourne, Victoria</div>
+  <div style="margin-top:4px">Source: ATO — PAYG withholding · checked 28 Nov 2026 · Personal study notes. General information for learning only, not tax or legal advice. Please check ato.gov.au or ask a registered tax agent.</div>
+</footer>
+<script src="nav-hint.js?v=3" defer></script>
+</body></html>
