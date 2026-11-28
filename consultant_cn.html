@@ -124,6 +124,7 @@ body { font-family: var(--sans); background: var(--bg); color: var(--fg); line-h
   gap: 16px;
 }
 .msg { display: flex; gap: 10px; align-items: flex-start; }
+.msg.zd-ret .msg-bubble { outline: 2px solid var(--accent); outline-offset: 3px; transition: outline-color .4s; }
 .msg.user { flex-direction: row-reverse; }
 .msg-bubble {
   max-width: 75%;
@@ -436,6 +437,12 @@ body { font-family: var(--sans); background: var(--bg); color: var(--fg); line-h
       <div class="card-body">付钱给员工等人的时候，先扣一部分税交给 ATO。谁要扣、扣多少、没报 ABN 的供应商怎么办、怎么登记、怎么报和交，大白话一页讲清。</div>
       <span class="card-tag">税务</span>
     </a>
+    <a class="card" href="individual-return.html">
+      <span class="card-icon">🗓️</span>
+      <div class="card-title">个人报税基础</div>
+      <div class="card-body">谁要报税、几时报、怎么报，2025–26 和 2026–27 的税率表怎么读，报完以后怎么办，大白话一页看懂。</div>
+      <span class="card-tag">税务</span>
+    </a>
     <a class="card" href="glossary.html">
       <span class="card-icon">📖</span>
       <div class="card-title">名词解释池</div>
@@ -722,7 +729,9 @@ const GL_TERMS = [
   ['Payday Super','payday-super'],['Single Touch Payroll','stp'],['SuperStream','superstream'],['SBSCH','sbsch'],
   ['PAYG withholding','payg-withholding'],['TPAR','tpar'],['TFN','tfn'],['BAS','bas'],['TPRS','tprs'],['ABN','abn'],['GST','gst'],['STP','stp'],['SGC','sgc'],['NPP','npp'],['QE','qe'],['FTL','ftl'],
   ['罚款单位','penalty-unit'],['penalty unit','penalty-unit'],['湿租','wet-dry-hire'],['干租','wet-dry-hire'],['wet hire','wet-dry-hire'],['dry hire','wet-dry-hire'],
-  ['business day','business-day']
+  ['business day','business-day'],
+  ['income statement','income-statement'],['notice of assessment','noa'],['NOA','noa'],['myTax','mytax'],['Medicare levy','medicare-levy'],['tax-free threshold','tax-free-threshold'],['tax tables','tax-tables'],
+  ['收入报表','income-statement'],['评税通知书','noa'],['免税额','tax-free-threshold'],['医疗保险税','medicare-levy'],['扣税表','tax-tables']
 ];
 function linkTerms(html, zh) {
   const page = zh ? 'glossary.html' : 'glossary-en.html';
@@ -856,10 +865,32 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 });
 
 // ── 刷新或从解释池回来时，恢复这个标签页里的聊天记录 ──
+// ── 点击聊天里的名词链接时，记住是第几条消息；回来后滚到那条并高亮 / remember which message the term link was in, scroll back to it ──
+document.addEventListener('click', function (ev) {
+  var a = ev.target && ev.target.closest ? ev.target.closest('#chatMessages a.gl') : null;
+  if (!a) return;
+  var m = a.closest('.msg'), c = document.getElementById('chatMessages');
+  try { sessionStorage.setItem('zdReturnMsg', String(Array.prototype.indexOf.call(c.children, m))); } catch (e) {}
+}, true);
 (function restoreChat() {
   try {
     const arr = JSON.parse(sessionStorage.getItem('zdChat_zh') || '[]');
     arr.forEach(m => addMessage(m.role, m.text, m.extra, true));
+  } catch (e) {}
+})();
+// 回来以后：滚到刚才点名词的那条回答，并短暂高亮
+(function restorePos() {
+  try {
+    var i = parseInt(sessionStorage.getItem('zdReturnMsg'), 10);
+    sessionStorage.removeItem('zdReturnMsg');
+    if (isNaN(i) || i < 0) return;
+    var c = document.getElementById('chatMessages'), t = c && c.children[i];
+    if (!t) return;
+    setTimeout(function () {
+      c.scrollTop += t.getBoundingClientRect().top - c.getBoundingClientRect().top - 8;
+      t.classList.add('zd-ret');
+      setTimeout(function () { t.classList.remove('zd-ret'); }, 3500);
+    }, 80);
   } catch (e) {}
 })();
 </script>

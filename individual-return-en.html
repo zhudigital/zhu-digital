@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Individual tax return basics — Zhu Digital</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap">
+<style>
+:root{--bg:#0D1B2A;--bg2:#0F1F30;--surface:#152233;--surface2:#1A2B3F;--border:rgba(59,130,246,.13);--border2:rgba(59,130,246,.22);--fg:#F1F5F9;--fg2:#94A3B8;--fg3:#475569;--accent:#60A5FA;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#34D399;--green-bg:rgba(52,211,153,.08);--yellow:#FCD34D;--yellow-bg:rgba(252,211,77,.08);--red:#F87171;--red-bg:rgba(248,113,113,.08);--purple:#A78BFA;--purple-bg:rgba(167,139,250,.08);--serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}}
+:root[data-theme="light"]{--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--fg);line-height:1.7}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;background:rgba(13,27,42,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .nav{background:rgba(240,244,250,.93)}}
+:root[data-theme="light"] .nav{background:rgba(240,244,250,.93)}
+.nav-brand{text-decoration:none;color:var(--accent);font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.nav-brand span{color:var(--fg2);font-weight:400;font-size:13px}
+.nav-back{font-size:12px;color:var(--fg3);text-decoration:none;border:1px solid var(--border);padding:6px 14px;border-radius:20px;transition:color .2s,border-color .2s}
+.nav-back:hover{color:var(--accent);border-color:var(--accent)}
+.hero{max-width:760px;margin:0 auto;padding:56px 24px 40px}
+.breadcrumb{font-size:12px;color:var(--fg3);margin-bottom:20px}
+.breadcrumb a{color:var(--fg3);text-decoration:none}
+.breadcrumb a:hover{color:var(--accent)}
+.hero-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-size:clamp(26px,5vw,42px);line-height:1.2;text-wrap:balance;margin-bottom:16px}
+.hero-sub{font-size:15px;color:var(--fg2);line-height:1.8;max-width:580px;margin-bottom:28px}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap}
+.meta-pill{font-size:11px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:5px 14px;color:var(--fg2)}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px 56px}
+.section-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
+.section-title{font-family:var(--serif);font-size:clamp(20px,3.5vw,30px);text-wrap:balance;margin-bottom:8px}
+.section-sub{font-size:14px;color:var(--fg2);line-height:1.8;margin-bottom:32px}
+.divider{border:none;border-top:1px solid var(--border);margin:0 0 48px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:40px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 16px}
+.stat-val{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;margin-bottom:4px}
+.stat-label{font-size:12px;color:var(--fg2);line-height:1.5}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:32px}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+.info-card-icon{font-size:24px;margin-bottom:10px}
+.info-card-title{font-weight:600;font-size:15px;margin-bottom:6px}
+.info-card-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.checklist{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.check-item{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.check-num{width:28px;height:28px;border-radius:50%;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.25);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-variant-numeric:tabular-nums}
+.check-title{font-weight:600;font-size:14px;margin-bottom:4px}
+.check-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.check-link{display:inline-block;margin-top:6px;font-size:12px;color:var(--accent);text-decoration:none}
+.check-link:hover{text-decoration:underline}
+.warn-box{background:rgba(252,211,77,.06);border:1px solid rgba(252,211,77,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:24px}
+.warn-box strong{color:var(--yellow)}
+.good-box{background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:16px}
+.good-box strong{color:var(--green)}
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;min-width:400px}
+thead th{background:var(--surface2);padding:13px 16px;font-size:12px;font-weight:600;color:var(--fg2);text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:13px 16px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+.row-label{font-weight:600;font-size:13px;color:var(--fg2)}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px}
+.chip-green{background:var(--green-bg);color:var(--green)}
+.chip-yellow{background:var(--yellow-bg);color:var(--yellow)}
+.chip-red{background:var(--red-bg);color:var(--red)}
+.cta-strip{background:var(--surface);border-top:1px solid var(--border);padding:40px 24px;text-align:center}
+.cta-strip h2{font-family:var(--serif);font-size:clamp(18px,3vw,26px);margin-bottom:10px}
+.cta-strip p{font-size:14px;color:var(--fg2);margin-bottom:24px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:background .2s}
+.btn-primary:hover{background:var(--blue-lit)}
+.btn-ghost{background:none;color:var(--fg2);padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--border);cursor:pointer;transition:color .2s,border-color .2s}
+.btn-ghost:hover{color:var(--accent);border-color:var(--accent)}
+.footer{text-align:center;padding:28px 24px;font-size:11px;color:var(--fg3);line-height:2}
+.footer a{color:var(--fg3);text-decoration:none}
+.footer a:hover{color:var(--accent)}
+
+.mm{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 18px;margin-bottom:8px}
+.mm-center{text-align:center;margin:0 auto 18px;max-width:520px;background:rgba(96,165,250,.1);border:1px solid var(--border2);border-radius:14px;padding:14px 18px}
+.mm-center b{display:block;font-family:var(--serif);font-size:20px;color:var(--accent);margin-bottom:2px}
+.mm-center span{font-size:13px;color:var(--fg2)}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mm-branch{border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 12px 12px 0;padding:12px 14px;min-width:0}
+.mm-branch h3{font-size:14px;margin-bottom:6px}
+.mm-branch ul{list-style:none;font-size:12.5px;color:var(--fg2);line-height:1.65}
+.mm-branch li{padding-left:14px;position:relative;margin:2px 0}
+.mm-branch li::before{content:"›";position:absolute;left:2px;color:var(--accent)}
+.b1{border-color:#60A5FA}.b2{border-color:#34D399}.b3{border-color:#FCD34D}.b4{border-color:#F87171}.b5{border-color:#A78BFA}.b6{border-color:#22D3EE}
+.src-list{font-size:13px;color:var(--fg2);line-height:1.9;margin-top:6px}
+.src-list a{color:var(--accent);text-decoration:none}
+.src-list a:hover{text-decoration:underline}
+.term{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:6px 16px;font-size:13px;line-height:1.7}
+.term dt{font-weight:600;color:var(--accent)}
+.term dd{color:var(--fg2)}
+@media(max-width:520px){.term{grid-template-columns:1fr}.term dt{margin-top:8px}}
+.gl{color:inherit;border-bottom:1px dotted var(--accent);text-decoration:none}.gl:hover{color:var(--accent)}
+@media(max-width:600px){.table-wrap table,.table-wrap thead,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;width:100%}.table-wrap thead{display:none}.table-wrap tr{padding:10px 0;border-bottom:1px solid var(--border)}.table-wrap tr:last-child{border-bottom:none}.table-wrap td{padding:2px 14px;border:none}.table-wrap td.row-label{font-weight:700;padding-bottom:4px}}
+</style>
+</head><body>
+<nav class="nav">
+  <a href="consultant_en.html" class="nav-brand">🎋 Zhu Digital <span>· Study Notes</span></a>
+  <a href="consultant_en.html" class="nav-back">← Back</a>
+</nav>
+
+<div class="hero">
+  <div class="breadcrumb"><a href="consultant_en.html">Study Notes</a> › 个人报税基础</div>
+  <div class="hero-eyebrow">Individuals · Tax Return Basics</div>
+  <h1>Individual tax return basics:<br>who lodges, when, and how</h1>
+  <p class="hero-sub">An individual tax return is where you tell the ATO each year what you earned and what tax you have already paid, so it can work out whether you owe tax or get a refund. This page explains in plain English who lodges, when, how, how to read the rates table, and what happens afterwards.</p>
+  <div class="hero-meta"><span class="meta-pill">📝 Personal study notes — verify against the official source</span><span class="meta-pill">🕐 10 min read</span><span class="meta-pill">✅ Checked against the ATO: 28 Nov 2026</span></div>
+</div>
+
+<div class="wrap">
+  <p class="section-label">Mind map</p>
+  <h2 class="section-title">Individual tax return on one page</h2>
+  <p class="section-sub">Start here, then read each block below.</p>
+<div class="mm"><div class="mm-center"><b>Individual tax return</b><span>Tell the ATO what you earned and what tax you have already paid, to work out a bill or a refund</span></div><div class="mm-grid"><div class="mm-branch b1"><h3>1. Who lodges</h3><ul><li>Residents who had tax withheld</li><li>Taxable income over $18,200 (full-year resident)</li><li>Business, losses and more</li><li>Full list is on the ATO page</li></ul></div><div class="mm-branch b2"><h3>2. When</h3><ul><li>Income year: 1 July to 30 June</li><li>Self-lodgers: by 31 October</li><li>Agents: engage them before 31 October</li><li>Pay a tax bill by 21 November</li></ul></div><div class="mm-branch b3"><h3>3. Before you lodge</h3><ul><li>Wait for income statement “Tax ready”</li><li>Bank account details</li><li>Records of deductions</li><li>Spouse income, private health insurance (if any)</li></ul></div><div class="mm-branch b4"><h3>4. How</h3><ul><li>myTax (pre-fills most details)</li><li>Registered tax agent</li><li>Tax Help</li><li>Paper</li></ul></div><div class="mm-branch b5"><h3>5. Rates</h3><ul><li>Residents: nil up to $18,200</li><li>2026–27 first rate 15% (was 16%)</li><li>Medicare levy 2% is extra</li></ul></div><div class="mm-branch b6"><h3>6. After lodging</h3><ul><li>Notice of assessment (NOA)</li><li>About 10 business days online</li><li>Amend a mistake, generally within 2 years</li></ul></div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Key numbers</p>
+  <h2 class="section-title">Individual tax return at a glance</h2>
+  <p class="section-sub">Source: the ATO · checked 28 Nov 2026</p>
+<div class="stats"><div class="stat"><div class="stat-val" style="color:var(--accent);font-size:20px">31 Oct</div><div class="stat-label">Due date for self-lodgers<br>(next business day if a weekend)</div></div><div class="stat"><div class="stat-val" style="color:var(--green)">$18,200</div><div class="stat-label">Tax-free threshold for residents:<br>nil tax up to this</div></div><div class="stat"><div class="stat-val" style="color:var(--yellow)">2%</div><div class="stat-label">Medicare levy:<br>not in the rates table</div></div><div class="stat"><div class="stat-val" style="color:var(--purple)">15%</div><div class="stat-label">First rate in 2026–27;<br>it was 16% in 2025–26</div></div><div class="stat"><div class="stat-val" style="color:var(--red)">2 years</div><div class="stat-label">Generally how long individuals<br>have to amend</div></div><div class="stat"><div class="stat-val" style="color:var(--accent);font-size:20px">~10 business days</div><div class="stat-label">To get your notice of assessment<br>after lodging online</div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">In plain English</p>
+  <h2 class="section-title">What is an individual tax return?</h2>
+  <p class="section-sub">Four short points.</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">📋</div><div class="info-card-title">In one line</div><div class="info-card-body">A tax return covers the income year, 1 July to 30 June. From it the ATO issues a notice of assessment showing the tax on your taxable income, credits for tax already paid, and whether you owe money or get a refund.</div></div><div class="info-card"><div class="info-card-icon">🧾</div><div class="info-card-title">Who lodges</div><div class="info-card-body">Not everyone. It depends on which of the ATO's situations you fall under. A common one: you are an Australian resident and tax was withheld from your income.</div></div><div class="info-card"><div class="info-card-icon">📅</div><div class="info-card-title">When</div><div class="info-card-body">Self-lodgers: by 31 October. With a registered tax agent you can lodge later, but you must engage them before 31 October.</div></div><div class="info-card"><div class="info-card-icon">🖥️</div><div class="info-card-title">How</div><div class="info-card-body">Online through myTax (the ATO pre-fills most details), or use a tax agent, Tax Help, or paper.</div></div></div><div class="warn-box"><strong>⚠️ Page dates:</strong>The ATO's “who needs to lodge” page was updated on 30 May 2026, the preparing page on 27 April 2026, and the tax rates page on 13 August 2026. The thresholds below are for the 2025–26 return. Rules may have changed, so please check again before relying on them.</div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Who lodges</p>
+  <h2 class="section-title">Do I need to lodge?</h2>
+  <p class="section-sub">From the ATO's “Work out if you need to lodge” page, showing the common situations only.</p>
+<p style="margin:0 0 14px;color:var(--fg2);font-size:14px">If any one of these applies, you must lodge (thresholds for the 2025–26 income year):</p><div class="table-wrap"><table><thead><tr><th>Situation</th><th>What the ATO says</th></tr></thead><tbody><tr><td class="row-label">Tax was withheld</td><td>You were an Australian resident and paid tax through PAYG withholding or instalments, or had tax withheld from payments you received (excluding mining payments)</td></tr><tr><td class="row-label">Full-year resident, higher income</td><td>Not eligible for the seniors and pensioners tax offset (SAPTO), no payment from the government allowances list, and taxable income over $18,200</td></tr><tr><td class="row-label">Received government allowances or payments</td><td>Not eligible for SAPTO, received a payment from the ATO's allowances and payments list (question 5), and taxable income over $22,575</td></tr><tr><td class="row-label">Under 18</td><td>Under 18 on 30 June 2026 and income that wasn't salary or wages was over $416</td></tr><tr><td class="row-label">Foreign resident</td><td>Australian taxable income with no final non-resident withholding tax withheld: from $1</td></tr><tr><td class="row-label">Business</td><td>You carried on a business</td></tr><tr><td class="row-label">Losses</td><td>You made a loss (including a capital loss) or can claim a loss from a previous year</td></tr><tr><td class="row-label">Working holiday visa</td><td>417 or 462 visa and Australian-source taxable income of $45,001 or more</td></tr><tr><td class="row-label">Reportable fringe benefits or employer super</td><td>A reportable fringe benefits amount or reportable employer super contributions on your income statement or payment summary</td></tr><tr><td class="row-label">Child support</td><td>You are a liable parent, or a parent entitled to child support under an assessment: generally you lodge, with exceptions (see the ATO page)</td></tr></tbody></table></div><div class="good-box"><strong>If none of these apply:</strong>You don't need to lodge. The ATO says you should still lodge a Non-lodgment advice, with a few exceptions: for example you have already told the ATO you don't need to lodge in future years, or you are a 417/462 working holiday maker with Australian income under $45,001.</div><div class="warn-box"><strong>⚠️ Common situations only:</strong>The ATO's full list is longer (for example excess super contributions and some trust distributions). Check each point, or ask a registered tax agent.<br><a href="https://www.ato.gov.au/forms-and-instructions/tax-return-for-individuals-2026/completing-the-individual-tax-return-2026/do-you-need-to-lodge-a-tax-return-2026" target="_blank" class="check-link">→ ATO: Work out if you need to lodge</a></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Step by step</p>
+  <h2 class="section-title">From getting ready to lodging</h2>
+  <p class="section-sub">In the order the ATO pages follow.</p>
+<div class="checklist"><div class="check-item"><div class="check-num">1</div><div><div class="check-title">Wait for your <a class="gl" href="glossary-en.html#income-statement">income statement</a> to be “Tax ready”</div><div class="check-body">The ATO: your employer marks your income statement “Tax ready” once it is finalised. Until then don't rely on the figures, because your employer may change them. Employers have until 14 July to finalise; 31 July is not an employer deadline, it is the point after which you should contact your employer if the statement still isn't Tax ready. The ATO's warning: don't lodge before it is Tax ready, or you may need to amend your return.</div><a href="https://www.ato.gov.au/individuals-and-families/jobs-and-employment-types/working-as-an-employee/access-your-income-statement" target="_blank" class="check-link">→ ATO: Access your income statement</a></div></div><div class="check-item"><div class="check-num">2</div><div><div class="check-title">Get your information together</div><div class="check-body">The ATO suggests: bank account details, employer income statements or payment summaries, Centrelink payment summaries, and records for the deductions you claim; also your spouse's income and private health insurance details, if you have them.</div><a href="https://www.ato.gov.au/individuals-and-families/your-tax-return/before-you-prepare-your-tax-return/preparing-your-tax-return" target="_blank" class="check-link">→ ATO: Preparing your tax return</a></div></div><div class="check-item"><div class="check-num">3</div><div><div class="check-title">Choose how to lodge</div><div class="check-body">Online through <a class="gl" href="glossary-en.html#mytax">myTax</a>: the ATO pre-fills most details and you link the ATO to your myGov account. Or use a tax agent, Tax Help, or paper.</div></div></div><div class="check-item"><div class="check-num">4</div><div><div class="check-title">Lodge by the due date; pay a bill by 21 November</div><div class="check-body">Self-lodgers: by 31 October, and if it falls on a weekend, the next business day. With a registered tax agent you can lodge after 31 October, but must engage them before then. If you lodge your own return between 1 July and 31 October and it produces a tax bill, payment is due 21 November.</div></div></div></div><div class="warn-box"><strong>⚠️ If you missed the due date:</strong>The ATO page only says to lodge as soon as you can, and doesn't give late penalty details. See the ATO's failure to lodge penalty page or ask a registered tax agent.</div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Tax rates</p>
+  <h2 class="section-title">Resident individual tax rates</h2>
+  <p class="section-sub">Source: the ATO's rates page (updated 13 August 2026). For residents entitled to the full tax-free threshold.</p>
+<p style="margin:0 0 10px;font-weight:700">2026–27</p><div class="table-wrap"><table><thead><tr><th>Taxable income</th><th>Tax on this income</th></tr></thead><tbody><tr><td class="row-label">0 – $18,200</td><td>Nil</td></tr><tr><td class="row-label">$18,201 – $45,000</td><td>15c for each $1 over $18,200</td></tr><tr><td class="row-label">$45,001 – $135,000</td><td>$4,020 plus 30c for each $1 over $45,000</td></tr><tr><td class="row-label">$135,001 – $190,000</td><td>$31,020 plus 37c for each $1 over $135,000</td></tr><tr><td class="row-label">$190,001 and over</td><td>$51,370 plus 45c for each $1 over $190,000</td></tr></tbody></table></div><p style="margin:22px 0 10px;font-weight:700">2025–26</p><div class="table-wrap"><table><thead><tr><th>Taxable income</th><th>Tax on this income</th></tr></thead><tbody><tr><td class="row-label">0 – $18,200</td><td>Nil</td></tr><tr><td class="row-label">$18,201 – $45,000</td><td>16c for each $1 over $18,200</td></tr><tr><td class="row-label">$45,001 – $135,000</td><td>$4,288 plus 30c for each $1 over $45,000</td></tr><tr><td class="row-label">$135,001 – $190,000</td><td>$31,288 plus 37c for each $1 over $135,000</td></tr><tr><td class="row-label">$190,001 and over</td><td>$51,638 plus 45c for each $1 over $190,000</td></tr></tbody></table></div><div class="warn-box"><strong>⚠️ Not in the table:</strong>The ATO page says these rates don't include the 2% <a class="gl" href="glossary-en.html#medicare-levy">Medicare levy</a> or the Medicare levy surcharge. Tax offsets and other items aren't in the table either.</div><div class="good-box"><strong>How to read the table (an example only, not your tax):</strong>2026–27, taxable income $60,000: it falls in the $45,001–$135,000 band, so $4,020 + ($60,000 − $45,000) × 30% = $4,020 + $4,500 = <b>$8,520</b>. The 2% Medicare levy is $1,200, so $9,720 together. For the same $60,000 in 2025–26 it is $4,288 + $4,500 = $8,788, or $9,988 with the $1,200 Medicare levy. The example has no tax offsets or other items.</div><p style="margin:14px 0 0;color:var(--fg2);font-size:14px">The ATO says the tax cuts are now law: from 1 July 2026 the 16% rate falls to 15%, and from 1 July 2027 it falls to 14%.<br><a href="https://www.ato.gov.au/about-ato/new-legislation/in-detail/individuals/personal-income-tax-new-tax-cuts-for-every-Australian-taxpayer" target="_blank" class="check-link">→ ATO: Personal income tax — new tax cuts</a></p>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">After you lodge</p>
+  <h2 class="section-title">Notice of assessment and amendments</h2>
+  <p class="section-sub">Sources: the ATO's notice of assessment page (updated 3 November 2026) and time limits page (updated 24 April 2026).</p>
+<div class="checklist"><div class="check-item"><div class="check-num">1</div><div><div class="check-title">You get your <a class="gl" href="glossary-en.html#noa">notice of assessment</a></div><div class="check-body">The ATO sends it to your myGov inbox (if the ATO is linked). It shows how your tax was worked out: the tax you owe, the credits for tax already paid, and whether you owe money or get a refund.</div><a href="https://www.ato.gov.au/individuals-and-families/your-tax-return/your-notice-of-assessment" target="_blank" class="check-link">→ ATO: Your notice of assessment</a></div></div><div class="check-item"><div class="check-num">2</div><div><div class="check-title">How long it takes</div><div class="check-body">The ATO's processing times: lodged online through myTax, about 10 business days; through a tax agent, about 10 business days; on paper, about 90 business days from receipt. The page doesn't say how long refunds take; if it takes longer than these times, see the ATO's explanation of why a return may be delayed.</div></div></div><div class="check-item"><div class="check-num">3</div><div><div class="check-title">Check it</div><div class="check-body">Compare the notice with what you submitted. If you made a mistake, amend your return; if something still looks wrong, contact the ATO with your notice and a copy of your return.</div></div></div><div class="check-item"><div class="check-num">4</div><div><div class="check-title">Made a mistake? You can amend</div><div class="check-body">The ATO: individuals generally have 2 years to amend, starting the day after the notice of assessment is sent. Outside that, you may need to lodge an objection; in exceptional cases such as fraud the ATO can amend outside the time limit.</div><a href="https://www.ato.gov.au/individuals-and-families/your-tax-return/amend-your-tax-return/time-limits-on-amendments" target="_blank" class="check-link">→ ATO: Time limits on amendments</a></div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Common mix-ups</p>
+  <h2 class="section-title">Easy things to get wrong</h2>
+  <p class="section-sub">Each point follows the ATO page's wording.</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“My income is low, so I don't need to lodge”</div><div class="info-card-body">The ATO page lists “resident with tax withheld” as a reason to lodge, and thresholds differ between people. Check each point, not one number.</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“My employer reported through STP, so I don't need to lodge”</div><div class="info-card-body">The employer's STP report is the employer's side; the ATO turns it into your income statement. Whether you lodge depends on the points under “Do I need to lodge?”.</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“The income statement isn't ready, I'll lodge anyway”</div><div class="info-card-body">The ATO warns: don't lodge before it is Tax ready, or you may need to amend.</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“If I don't need to lodge, I do nothing”</div><div class="info-card-body">You should usually still lodge a Non-lodgment advice, unless one of the ATO's exceptions applies.</div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">Words you'll see</p>
+  <h2 class="section-title">Plain-English glossary</h2>
+  <p class="section-sub">ATO terms, explained simply.</p>
+<dl class="term"><dt><a class="gl" href="glossary-en.html#income-statement">Income statement</a></dt><dd>Your income and tax details that your employer reports to the ATO through STP; you view it in myGov. “Tax ready” means your employer has finalised it.</dd><dt><a class="gl" href="glossary-en.html#noa">Notice of assessment (NOA)</a></dt><dd>The notice the ATO sends after working out your return: how the tax was worked out, and a bill or a refund.</dd><dt><a class="gl" href="glossary-en.html#tax-free-threshold">Tax-free threshold</a></dt><dd>For residents, the first $18,200 of taxable income has nil tax.</dd><dt><a class="gl" href="glossary-en.html#medicare-levy">Medicare levy</a></dt><dd>The 2% that is worked out separately from the rates table.</dd><dt><a class="gl" href="glossary-en.html#mytax">myTax</a></dt><dd>The ATO's online tool for lodging, which pre-fills most details.</dd><dt><a class="gl" href="glossary-en.html#tfn">TFN</a></dt><dd>Tax file number.</dd></dl>
+</div>
+
+
+<div class="cta-strip">
+  <h2>Official sources</h2>
+  <p class="src-list">
+    <a href="https://www.ato.gov.au/forms-and-instructions/tax-return-for-individuals-2026/completing-the-individual-tax-return-2026/do-you-need-to-lodge-a-tax-return-2026" target="_blank">ATO — Work out if you need to lodge (2026)</a><br><a href="https://www.ato.gov.au/individuals-and-families/your-tax-return/before-you-prepare-your-tax-return/preparing-your-tax-return" target="_blank">ATO — Preparing your tax return</a><br><a href="https://www.ato.gov.au/individuals-and-families/jobs-and-employment-types/working-as-an-employee/access-your-income-statement" target="_blank">ATO — Access your income statement</a><br><a href="https://www.ato.gov.au/rates/individual-income-tax-rates/" target="_blank">ATO — Individual income tax rates</a><br><a href="https://www.ato.gov.au/about-ato/new-legislation/in-detail/individuals/personal-income-tax-new-tax-cuts-for-every-Australian-taxpayer" target="_blank">ATO — Personal income tax: new tax cuts</a><br><a href="https://www.ato.gov.au/individuals-and-families/your-tax-return/your-notice-of-assessment" target="_blank">ATO — Your notice of assessment</a><br><a href="https://www.ato.gov.au/individuals-and-families/your-tax-return/amend-your-tax-return/time-limits-on-amendments" target="_blank">ATO — Time limits on amendments</a>
+  </p>
+  <div class="cta-btns" style="margin-top:20px">
+    <a href="consultant_en.html" class="btn-primary">← All study notes</a>
+    <a href="consultant_en.html#chat" class="btn-ghost">Ask Xiao Zhu →</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div>🎋 Zhu Digital · Melbourne, Victoria</div>
+  <div style="margin-top:4px">Source: ATO — individual tax returns · checked 28 Nov 2026 · Personal study notes. General information for learning only, not tax or legal advice. Please check ato.gov.au or ask a registered tax agent.</div>
+</footer>
+<script src="nav-hint.js?v=3" defer></script>
+</body></html>

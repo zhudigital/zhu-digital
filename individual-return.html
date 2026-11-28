@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head>
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>个人报税基础 — 竹 Digital</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap">
+<style>
+:root{--bg:#0D1B2A;--bg2:#0F1F30;--surface:#152233;--surface2:#1A2B3F;--border:rgba(59,130,246,.13);--border2:rgba(59,130,246,.22);--fg:#F1F5F9;--fg2:#94A3B8;--fg3:#475569;--accent:#60A5FA;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#34D399;--green-bg:rgba(52,211,153,.08);--yellow:#FCD34D;--yellow-bg:rgba(252,211,77,.08);--red:#F87171;--red-bg:rgba(248,113,113,.08);--purple:#A78BFA;--purple-bg:rgba(167,139,250,.08);--serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}}
+:root[data-theme="light"]{--bg:#F0F4FA;--bg2:#E4EBF7;--surface:#FFF;--surface2:#F8FAFC;--border:rgba(37,99,235,.13);--border2:rgba(37,99,235,.25);--fg:#0F172A;--fg2:#334155;--fg3:#64748B;--accent:#1D4ED8;--blue:#1D4ED8;--blue-lit:#2563EB;--green:#059669;--green-bg:rgba(5,150,105,.07);--yellow:#B45309;--yellow-bg:rgba(180,83,9,.06);--red:#DC2626;--red-bg:rgba(220,38,38,.06);--purple:#7C3AED;--purple-bg:rgba(124,58,237,.06);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--fg);line-height:1.7}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;background:rgba(13,27,42,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .nav{background:rgba(240,244,250,.93)}}
+:root[data-theme="light"] .nav{background:rgba(240,244,250,.93)}
+.nav-brand{text-decoration:none;color:var(--accent);font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.nav-brand span{color:var(--fg2);font-weight:400;font-size:13px}
+.nav-back{font-size:12px;color:var(--fg3);text-decoration:none;border:1px solid var(--border);padding:6px 14px;border-radius:20px;transition:color .2s,border-color .2s}
+.nav-back:hover{color:var(--accent);border-color:var(--accent)}
+.hero{max-width:760px;margin:0 auto;padding:56px 24px 40px}
+.breadcrumb{font-size:12px;color:var(--fg3);margin-bottom:20px}
+.breadcrumb a{color:var(--fg3);text-decoration:none}
+.breadcrumb a:hover{color:var(--accent)}
+.hero-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-size:clamp(26px,5vw,42px);line-height:1.2;text-wrap:balance;margin-bottom:16px}
+.hero-sub{font-size:15px;color:var(--fg2);line-height:1.8;max-width:580px;margin-bottom:28px}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap}
+.meta-pill{font-size:11px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:5px 14px;color:var(--fg2)}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px 56px}
+.section-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
+.section-title{font-family:var(--serif);font-size:clamp(20px,3.5vw,30px);text-wrap:balance;margin-bottom:8px}
+.section-sub{font-size:14px;color:var(--fg2);line-height:1.8;margin-bottom:32px}
+.divider{border:none;border-top:1px solid var(--border);margin:0 0 48px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:40px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 16px}
+.stat-val{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;margin-bottom:4px}
+.stat-label{font-size:12px;color:var(--fg2);line-height:1.5}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:32px}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+.info-card-icon{font-size:24px;margin-bottom:10px}
+.info-card-title{font-weight:600;font-size:15px;margin-bottom:6px}
+.info-card-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.checklist{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.check-item{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.check-num{width:28px;height:28px;border-radius:50%;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.25);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-variant-numeric:tabular-nums}
+.check-title{font-weight:600;font-size:14px;margin-bottom:4px}
+.check-body{font-size:13px;color:var(--fg2);line-height:1.7}
+.check-link{display:inline-block;margin-top:6px;font-size:12px;color:var(--accent);text-decoration:none}
+.check-link:hover{text-decoration:underline}
+.warn-box{background:rgba(252,211,77,.06);border:1px solid rgba(252,211,77,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:24px}
+.warn-box strong{color:var(--yellow)}
+.good-box{background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.2);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--fg2);line-height:1.75;margin-top:16px}
+.good-box strong{color:var(--green)}
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;min-width:400px}
+thead th{background:var(--surface2);padding:13px 16px;font-size:12px;font-weight:600;color:var(--fg2);text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:13px 16px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+.row-label{font-weight:600;font-size:13px;color:var(--fg2)}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px}
+.chip-green{background:var(--green-bg);color:var(--green)}
+.chip-yellow{background:var(--yellow-bg);color:var(--yellow)}
+.chip-red{background:var(--red-bg);color:var(--red)}
+.cta-strip{background:var(--surface);border-top:1px solid var(--border);padding:40px 24px;text-align:center}
+.cta-strip h2{font-family:var(--serif);font-size:clamp(18px,3vw,26px);margin-bottom:10px}
+.cta-strip p{font-size:14px;color:var(--fg2);margin-bottom:24px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:background .2s}
+.btn-primary:hover{background:var(--blue-lit)}
+.btn-ghost{background:none;color:var(--fg2);padding:12px 24px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--border);cursor:pointer;transition:color .2s,border-color .2s}
+.btn-ghost:hover{color:var(--accent);border-color:var(--accent)}
+.footer{text-align:center;padding:28px 24px;font-size:11px;color:var(--fg3);line-height:2}
+.footer a{color:var(--fg3);text-decoration:none}
+.footer a:hover{color:var(--accent)}
+
+.mm{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 18px;margin-bottom:8px}
+.mm-center{text-align:center;margin:0 auto 18px;max-width:520px;background:rgba(96,165,250,.1);border:1px solid var(--border2);border-radius:14px;padding:14px 18px}
+.mm-center b{display:block;font-family:var(--serif);font-size:20px;color:var(--accent);margin-bottom:2px}
+.mm-center span{font-size:13px;color:var(--fg2)}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mm-branch{border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 12px 12px 0;padding:12px 14px;min-width:0}
+.mm-branch h3{font-size:14px;margin-bottom:6px}
+.mm-branch ul{list-style:none;font-size:12.5px;color:var(--fg2);line-height:1.65}
+.mm-branch li{padding-left:14px;position:relative;margin:2px 0}
+.mm-branch li::before{content:"›";position:absolute;left:2px;color:var(--accent)}
+.b1{border-color:#60A5FA}.b2{border-color:#34D399}.b3{border-color:#FCD34D}.b4{border-color:#F87171}.b5{border-color:#A78BFA}.b6{border-color:#22D3EE}
+.src-list{font-size:13px;color:var(--fg2);line-height:1.9;margin-top:6px}
+.src-list a{color:var(--accent);text-decoration:none}
+.src-list a:hover{text-decoration:underline}
+.term{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:6px 16px;font-size:13px;line-height:1.7}
+.term dt{font-weight:600;color:var(--accent)}
+.term dd{color:var(--fg2)}
+@media(max-width:520px){.term{grid-template-columns:1fr}.term dt{margin-top:8px}}
+.gl{color:inherit;border-bottom:1px dotted var(--accent);text-decoration:none}.gl:hover{color:var(--accent)}
+@media(max-width:600px){.table-wrap table,.table-wrap thead,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;width:100%}.table-wrap thead{display:none}.table-wrap tr{padding:10px 0;border-bottom:1px solid var(--border)}.table-wrap tr:last-child{border-bottom:none}.table-wrap td{padding:2px 14px;border:none}.table-wrap td.row-label{font-weight:700;padding-bottom:4px}}
+</style>
+</head><body>
+<nav class="nav">
+  <a href="consultant_cn.html" class="nav-brand">🎋 竹 Digital <span>· 学习笔记</span></a>
+  <a href="consultant_cn.html" class="nav-back">← 返回</a>
+</nav>
+
+<div class="hero">
+  <div class="breadcrumb"><a href="consultant_cn.html">学习笔记</a> › 个人报税基础</div>
+  <div class="hero-eyebrow">个人 · 报税基础</div>
+  <h1>个人报税基础：<br>谁要报、几时报、怎么报</h1>
+  <p class="hero-sub">个人报税表（tax return）是你每年告诉 ATO：这一年赚了多少、已经交了多少税，ATO 据此算出你该补税还是退税。这一页用大白话讲：谁要报、几时报、怎么报、税率表怎么读、报完以后怎么办。</p>
+  <div class="hero-meta"><span class="meta-pill">📝 个人学习笔记——请以官方为准</span><span class="meta-pill">🕐 约 10 分钟</span><span class="meta-pill">✅ 已对照 ATO 核对：2026-11-28</span></div>
+</div>
+
+<div class="wrap">
+  <p class="section-label">思维导图</p>
+  <h2 class="section-title">一页看懂个人报税</h2>
+  <p class="section-sub">先看这里，下面每一块再详细讲。</p>
+<div class="mm"><div class="mm-center"><b>个人报税表</b><span>告诉 ATO 这一年赚了多少、已经交了多少税，算出补税还是退税</span></div><div class="mm-grid"><div class="mm-branch b1"><h3>1. 谁要报</h3><ul><li>有被预扣税的居民</li><li>应税收入超过 $18,200（全年居民）</li><li>做生意、有亏损等</li><li>完整清单看 ATO 页面</li></ul></div><div class="mm-branch b2"><h3>2. 什么时候</h3><ul><li>收入年度：7月1日–6月30日</li><li>自己报：10月31日前</li><li>代理：要在10月31日前委托</li><li>补税要在11月21日前交</li></ul></div><div class="mm-branch b3"><h3>3. 报之前</h3><ul><li>等收入报表“Tax ready”</li><li>银行账户</li><li>扣款记录</li><li>配偶收入、私人医疗保险（如有）</li></ul></div><div class="mm-branch b4"><h3>4. 怎么报</h3><ul><li>myTax（会预填大部分资料）</li><li>税务代理</li><li>Tax Help</li><li>纸质表格</li></ul></div><div class="mm-branch b5"><h3>5. 税率</h3><ul><li>居民 $18,200 以内免税</li><li>2026–27 第一档 15%（以前 16%）</li><li>医疗保险税 2% 另算</li></ul></div><div class="mm-branch b6"><h3>6. 报完以后</h3><ul><li>评税通知书（NOA）</li><li>网上约 10 个工作日</li><li>报错了可以修改，一般 2 年内</li></ul></div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">关键数字</p>
+  <h2 class="section-title">个人报税一眼看完</h2>
+  <p class="section-sub">来源：ATO · 核对日期 2026-11-28</p>
+<div class="stats"><div class="stat"><div class="stat-val" style="color:var(--accent);font-size:20px">10月31日</div><div class="stat-label">自己报税的截止日<br>（周末顺延到下一个工作日）</div></div><div class="stat"><div class="stat-val" style="color:var(--green)">$18,200</div><div class="stat-label">居民的免税额：<br>以内税为零</div></div><div class="stat"><div class="stat-val" style="color:var(--yellow)">2%</div><div class="stat-label">医疗保险税：<br>税率表不含它，另外算</div></div><div class="stat"><div class="stat-val" style="color:var(--purple)">15%</div><div class="stat-label">2026–27 的第一档；<br>2025–26 是 16%</div></div><div class="stat"><div class="stat-val" style="color:var(--red)">2年</div><div class="stat-label">评税通知书之后，<br>个人一般可修改的期限</div></div><div class="stat"><div class="stat-val" style="color:var(--accent);font-size:20px">约10个工作日</div><div class="stat-label">网上报税后，<br>收到评税通知书</div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">说人话</p>
+  <h2 class="section-title">个人报税表到底是什么？</h2>
+  <p class="section-sub">四句话讲完。</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">📋</div><div class="info-card-title">一句话</div><div class="info-card-body">报税表（tax return）覆盖“收入年度（income year）”，也就是 7月1日到6月30日。ATO 根据你报的内容，出一份评税通知书，上面写你的应税收入要交多少税、已经交过的税抵扣多少，最后是你要补钱还是退钱。</div></div><div class="info-card"><div class="info-card-icon">🧾</div><div class="info-card-title">谁要报</div><div class="info-card-body">不是所有人都要报，要看你属于 ATO 列的哪几种情况。常见的一种是：你是澳洲税务居民，而且收入被预扣过税。</div></div><div class="info-card"><div class="info-card-icon">📅</div><div class="info-card-title">几时报</div><div class="info-card-body">自己报的，10月31日前。找注册税务代理的，可以晚一点，但要在10月31日前委托他们。</div></div><div class="info-card"><div class="info-card-icon">🖥️</div><div class="info-card-title">怎么报</div><div class="info-card-body">用 myTax 网上报，ATO 会把大部分资料预填好；也可以找税务代理、Tax Help，或者用纸质表格。</div></div></div><div class="warn-box"><strong>⚠️ 页面日期：</strong>谁要报税的页面更新于 2026 年 5 月 30 日，报税准备页面更新于 2026 年 4 月 27 日，税率页面更新于 2026 年 8 月 13 日。下面的门槛数字是 2025–26 年度报税表的。规则可能已有变化，依赖之前请再确认。</div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">谁要报</p>
+  <h2 class="section-title">我要不要报税？</h2>
+  <p class="section-sub">按 ATO 的“Work out if you need to lodge”页面，只挑常见的情况。</p>
+<p style="margin:0 0 14px;color:var(--fg2);font-size:14px">下面任何一条符合，就要报（这是 2025–26 年度的门槛）：</p><div class="table-wrap"><table><thead><tr><th>情况</th><th>ATO 页面怎么说</th></tr></thead><tbody><tr><td class="row-label">有被预扣税</td><td>你是澳洲居民，并且通过 PAYG（预扣税或分期缴税）交过税，或者收到的付款被扣过税（采矿付款除外）</td></tr><tr><td class="row-label">全年居民，收入较高</td><td>没有资格享受老年人及养老金受益人税务抵免（SAPTO），没领政府津贴，应税收入超过 $18,200</td></tr><tr><td class="row-label">领了政府津贴或付款</td><td>没有资格享受 SAPTO，领了 ATO 列表里（第 5 项）的政府津贴或付款，应税收入超过 $22,575</td></tr><tr><td class="row-label">18岁以下</td><td>到 2026 年 6 月 30 日不满 18 岁，而且收入不是工资，超过 $416</td></tr><tr><td class="row-label">外国居民</td><td>有澳洲应税收入，而且没有被扣过“最终非居民预扣税”：$1 起就要报</td></tr><tr><td class="row-label">做生意</td><td>你经营过生意（carried on a business）</td></tr><tr><td class="row-label">有亏损</td><td>有亏损（包括资本亏损），或者可以使用以前年度的亏损</td></tr><tr><td class="row-label">打工度假签证</td><td>417 或 462 签证，澳洲来源的应税收入 $45,001 或以上</td></tr><tr><td class="row-label">有应申报福利或雇主超级年金</td><td>收入报表或付款摘要上有应申报福利（reportable fringe benefits）或应申报雇主超级年金（reportable employer super contributions）</td></tr><tr><td class="row-label">儿童抚养费</td><td>你是儿童抚养费（child support）评估里的付款方或收款方，一般要报；有例外，请看 ATO 页面</td></tr></tbody></table></div><div class="good-box"><strong>都不符合的话：</strong>不用报。但 ATO 说，你通常还是应该交一份“不报税通知”（Non-lodgment advice），有几种例外：比如你已经告诉过 ATO 以后每年都不用报，或者你是 417/462 签证而且澳洲收入不到 $45,001。</div><div class="warn-box"><strong>⚠️ 这里只是常见情况：</strong>ATO 页面的完整清单更长（比如超级年金超额缴纳、信托分配等）。请逐条对照，或者问注册税务代理。<br><a href="https://www.ato.gov.au/forms-and-instructions/tax-return-for-individuals-2026/completing-the-individual-tax-return-2026/do-you-need-to-lodge-a-tax-return-2026" target="_blank" class="check-link">→ ATO：Work out if you need to lodge</a></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">一步一步</p>
+  <h2 class="section-title">从准备到报税</h2>
+  <p class="section-sub">按 ATO 页面的顺序。</p>
+<div class="checklist"><div class="check-item"><div class="check-num">1</div><div><div class="check-title">等<a class="gl" href="glossary.html#income-statement">收入报表</a>变成“Tax ready”</div><div class="check-body">ATO：雇主把你的收入报表标成“Tax ready”，才算定稿；在这之前别依赖里面的数字，雇主可能会改。雇主有到 7月14日的期限去定稿；7月31日不是雇主的期限，而是：过了这天还不是“Tax ready”，你就可以联系雇主。ATO 的提醒：别在没“Tax ready”之前报，否则可能要修改。</div><a href="https://www.ato.gov.au/individuals-and-families/jobs-and-employment-types/working-as-an-employee/access-your-income-statement" target="_blank" class="check-link">→ ATO：Access your income statement</a></div></div><div class="check-item"><div class="check-num">2</div><div><div class="check-title">备好资料</div><div class="check-body">ATO 页面建议备好：银行账户资料、雇主的收入报表或付款摘要、Centrelink 付款摘要、你要申报的扣款的记录；如果有的话，还有配偶的收入和私人医疗保险资料。</div><a href="https://www.ato.gov.au/individuals-and-families/your-tax-return/before-you-prepare-your-tax-return/preparing-your-tax-return" target="_blank" class="check-link">→ ATO：Preparing your tax return</a></div></div><div class="check-item"><div class="check-num">3</div><div><div class="check-title">选方式</div><div class="check-body">用 <a class="gl" href="glossary.html#mytax">myTax</a> 网上报，ATO 会把大部分资料预填好，需要把 ATO 链接到你的 myGov 账户；也可以找税务代理、Tax Help，或者用纸质表格。</div></div></div><div class="check-item"><div class="check-num">4</div><div><div class="check-title">在期限前报，补税在11月21日前交</div><div class="check-body">自己报的，10月31日前；10月31日如果是周末，顺延到下一个工作日。找注册税务代理的，可以晚于10月31日报，但要在10月31日前委托他们。7月1日到10月31日之间自己报，如果要补税，付款期限是11月21日。</div></div></div></div><div class="warn-box"><strong>⚠️ 错过了期限怎么办：</strong>ATO 页面只说“尽快报”（lodge as soon as you can），没有在这一页写迟交的罚款细节。需要的话，请看 ATO 的迟交罚款页面，或者问注册税务代理。</div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">税率</p>
+  <h2 class="section-title">居民的个人所得税率</h2>
+  <p class="section-sub">来源：ATO 税率页面（更新于 2026 年 8 月 13 日）。适用于享受全额免税额（tax-free threshold）的居民。</p>
+<p style="margin:0 0 10px;font-weight:700">2026–27 年度</p><div class="table-wrap"><table><thead><tr><th>应税收入</th><th>这部分收入要交的税</th></tr></thead><tbody><tr><td class="row-label">0 – $18,200</td><td>零</td></tr><tr><td class="row-label">$18,201 – $45,000</td><td>超过 $18,200 的部分，每 $1 交 15 分</td></tr><tr><td class="row-label">$45,001 – $135,000</td><td>$4,020，加超过 $45,000 的部分每 $1 交 30 分</td></tr><tr><td class="row-label">$135,001 – $190,000</td><td>$31,020，加超过 $135,000 的部分每 $1 交 37 分</td></tr><tr><td class="row-label">$190,001 以上</td><td>$51,370，加超过 $190,000 的部分每 $1 交 45 分</td></tr></tbody></table></div><p style="margin:22px 0 10px;font-weight:700">2025–26 年度</p><div class="table-wrap"><table><thead><tr><th>应税收入</th><th>这部分收入要交的税</th></tr></thead><tbody><tr><td class="row-label">0 – $18,200</td><td>零</td></tr><tr><td class="row-label">$18,201 – $45,000</td><td>超过 $18,200 的部分，每 $1 交 16 分</td></tr><tr><td class="row-label">$45,001 – $135,000</td><td>$4,288，加超过 $45,000 的部分每 $1 交 30 分</td></tr><tr><td class="row-label">$135,001 – $190,000</td><td>$31,288，加超过 $135,000 的部分每 $1 交 37 分</td></tr><tr><td class="row-label">$190,001 以上</td><td>$51,638，加超过 $190,000 的部分每 $1 交 45 分</td></tr></tbody></table></div><div class="warn-box"><strong>⚠️ 表里没有这些：</strong>ATO 页面写明，这些税率不包括 2% 的<a class="gl" href="glossary.html#medicare-levy">医疗保险税</a>（Medicare levy），也不包括医疗保险税附加（surcharge）。税务抵免（tax offsets）和其他项目也不在表里。</div><div class="good-box"><strong>怎么读这张表（只是例子，不是你的税）：</strong>2026–27 年度，应税收入 $60,000：落在 $45,001–$135,000 这一档，所以 $4,020 + （$60,000 − $45,000）× 30% = $4,020 + $4,500 = <b>$8,520</b>。医疗保险税 2% 是 $1,200，两项合计 $9,720。同样 $60,000，2025–26 年度是 $4,288 + $4,500 = $8,788，加医疗保险税 $1,200 是 $9,988。这个例子不含任何税务抵免和其他项目。</div><p style="margin:14px 0 0;color:var(--fg2);font-size:14px">ATO 说，减税已经成为法律：2026年7月1日起，16% 降到 15%；2027年7月1日起，15% 再降到 14%。<br><a href="https://www.ato.gov.au/about-ato/new-legislation/in-detail/individuals/personal-income-tax-new-tax-cuts-for-every-Australian-taxpayer" target="_blank" class="check-link">→ ATO：Personal income tax — new tax cuts</a></p>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">报完以后</p>
+  <h2 class="section-title">评税通知书和修改</h2>
+  <p class="section-sub">来源：ATO 评税通知书页面（更新于 2026 年 11 月 3 日）和修改期限页面（更新于 2026 年 4 月 24 日）。</p>
+<div class="checklist"><div class="check-item"><div class="check-num">1</div><div><div class="check-title">收到<a class="gl" href="glossary.html#noa">评税通知书</a></div><div class="check-body">ATO 把它发到你的 myGov 收件箱（需要已链接 ATO）。上面写你的税是怎么算的：要交多少税、已经交过多少、最后是补钱还是退钱。</div><a href="https://www.ato.gov.au/individuals-and-families/your-tax-return/your-notice-of-assessment" target="_blank" class="check-link">→ ATO：Your notice of assessment</a></div></div><div class="check-item"><div class="check-num">2</div><div><div class="check-title">多久能收到</div><div class="check-body">ATO 给的处理时间：网上用 myTax 报，约 10 个工作日；通过税务代理，约 10 个工作日；纸质表格，约 90 个工作日（从收到算起）。这一页没有写退款要等多久；超过这个时间，请看 ATO 页面上“为什么被延误”的说明。</div></div></div><div class="check-item"><div class="check-num">3</div><div><div class="check-title">核对</div><div class="check-body">把评税通知书和你报的内容对一对。有错，去修改；有问题，联系 ATO（准备好评税通知书和报税表副本）。</div></div></div><div class="check-item"><div class="check-num">4</div><div><div class="check-title">报错了：可以修改</div><div class="check-body">ATO：个人一般有 2 年时间修改，从评税通知书发出的第二天开始算。过了期限，如果还想改，可能要走异议（objection）程序；有欺诈等特殊情况，ATO 可以在期限外修改。</div><a href="https://www.ato.gov.au/individuals-and-families/your-tax-return/amend-your-tax-return/time-limits-on-amendments" target="_blank" class="check-link">→ ATO：Time limits on amendments</a></div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">容易搞错</p>
+  <h2 class="section-title">容易搞错的地方</h2>
+  <p class="section-sub">每一条都按 ATO 页面的说法。</p>
+<div class="info-grid"><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“我收入很低，不用报”</div><div class="info-card-body">ATO 页面把“居民而且被预扣过税”列为要报的原因之一，门槛也因人而异。请逐条对照，别只看一个数字。</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“雇主报过 STP 了，我就不用报”</div><div class="info-card-body">雇主通过 STP 报的是雇主那边的资料，ATO 把它做成你的收入报表。你自己的报税表，要看上面“谁要报”那几条。</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“收入报表还没好，先报再说”</div><div class="info-card-body">ATO 提醒：没“Tax ready”之前别报，否则可能要修改。</div></div><div class="info-card"><div class="info-card-icon">❌</div><div class="info-card-title">“不用报就什么都不用做”</div><div class="info-card-body">通常还应该交一份“不报税通知”（Non-lodgment advice），除非属于 ATO 列的例外。</div></div></div>
+</div>
+
+<hr class="divider" style="margin:48px 24px 48px">
+
+<div class="wrap">
+  <p class="section-label">名词解释</p>
+  <h2 class="section-title">你会看到的词</h2>
+  <p class="section-sub">ATO 的词，用大白话说一遍。</p>
+<dl class="term"><dt><a class="gl" href="glossary.html#income-statement">收入报表（income statement）</a></dt><dd>雇主通过 STP 报给 ATO 的你的收入和扣税资料，在 myGov 里看。“Tax ready”表示雇主已定稿。</dd><dt><a class="gl" href="glossary.html#noa">评税通知书（notice of assessment，NOA）</a></dt><dd>ATO 算完你的报税表后发给你的通知，写明税怎么算的，补还是退。</dd><dt><a class="gl" href="glossary.html#tax-free-threshold">免税额（tax-free threshold）</a></dt><dd>居民第一个 $18,200 的应税收入税为零。</dd><dt><a class="gl" href="glossary.html#medicare-levy">医疗保险税（Medicare levy）</a></dt><dd>税率表之外另算的 2%。</dd><dt><a class="gl" href="glossary.html#mytax">myTax</a></dt><dd>ATO 的网上报税工具，会预填大部分资料。</dd><dt><a class="gl" href="glossary.html#tfn">TFN（税号）</a></dt><dd>Tax file number。</dd></dl>
+</div>
+
+
+<div class="cta-strip">
+  <h2>官方来源</h2>
+  <p class="src-list">
+    <a href="https://www.ato.gov.au/forms-and-instructions/tax-return-for-individuals-2026/completing-the-individual-tax-return-2026/do-you-need-to-lodge-a-tax-return-2026" target="_blank">ATO — Work out if you need to lodge (2026)</a><br><a href="https://www.ato.gov.au/individuals-and-families/your-tax-return/before-you-prepare-your-tax-return/preparing-your-tax-return" target="_blank">ATO — Preparing your tax return</a><br><a href="https://www.ato.gov.au/individuals-and-families/jobs-and-employment-types/working-as-an-employee/access-your-income-statement" target="_blank">ATO — Access your income statement</a><br><a href="https://www.ato.gov.au/rates/individual-income-tax-rates/" target="_blank">ATO — Individual income tax rates</a><br><a href="https://www.ato.gov.au/about-ato/new-legislation/in-detail/individuals/personal-income-tax-new-tax-cuts-for-every-Australian-taxpayer" target="_blank">ATO — Personal income tax: new tax cuts</a><br><a href="https://www.ato.gov.au/individuals-and-families/your-tax-return/your-notice-of-assessment" target="_blank">ATO — Your notice of assessment</a><br><a href="https://www.ato.gov.au/individuals-and-families/your-tax-return/amend-your-tax-return/time-limits-on-amendments" target="_blank">ATO — Time limits on amendments</a>
+  </p>
+  <div class="cta-btns" style="margin-top:20px">
+    <a href="consultant_cn.html" class="btn-primary">← 全部学习笔记</a>
+    <a href="consultant_cn.html#chat" class="btn-ghost">问小竹 →</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div>🎋 竹 Digital · 墨尔本，维多利亚州</div>
+  <div style="margin-top:4px">来源：ATO — 个人报税 · 核对日期 2026-11-28 · 个人学习笔记，仅供学习的一般信息，不是税务或法律建议。请以 ato.gov.au 为准，或咨询注册税务代理。</div>
+</footer>
+<script src="nav-hint.js?v=3" defer></script>
+</body></html>
